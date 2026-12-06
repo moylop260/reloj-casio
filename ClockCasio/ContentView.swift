@@ -10,7 +10,7 @@ struct ContentView: View {
             GeometryReader { geo in
                 WatchFace(count: counter.count, seconds: counter.seconds, width: geo.size.width - 24)
                     .frame(width: geo.size.width - 24)
-                    .position(x: geo.size.width / 2, y: geo.size.height * 0.42)
+                    .position(x: geo.size.width / 2, y: geo.size.height * 0.44)
             }
             VStack {
                 Spacer()

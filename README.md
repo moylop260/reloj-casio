@@ -1,4 +1,4 @@
-# clock-casio
+# reloj-casio
 
 A tiny iPhone tally counter dressed up as a retro digital watch.
 

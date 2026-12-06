@@ -20,7 +20,7 @@ targets:
     info:
       path: ClockCasio/Info.plist
       properties:
-        CFBundleDisplayName: Clock Casio
+        CFBundleDisplayName: Reloj Casio
         UILaunchScreen: {}
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: true
@@ -37,7 +37,7 @@ targets:
     info:
       path: ClockCasioWidget/Info.plist
       properties:
-        CFBundleDisplayName: Clock Casio
+        CFBundleDisplayName: Reloj Casio
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

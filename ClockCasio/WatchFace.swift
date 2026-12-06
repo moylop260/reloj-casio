@@ -1,6 +1,24 @@
 import SwiftUI
 
-/// A retro digital-watch body around the LCD.
+/// Rectangle with cut corners, like the resin case of an F-91W.
+struct CutCornerShape: Shape {
+    var cut: CGFloat
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: r.minX + cut, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX - cut, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.minY + cut))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY - cut))
+        p.addLine(to: CGPoint(x: r.maxX - cut, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX + cut, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: r.maxY - cut))
+        p.addLine(to: CGPoint(x: r.minX, y: r.minY + cut))
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// A retro digital watch (strap, resin case, printed dial) around the LCD.
 struct WatchFace: View {
     let count: Int
     let seconds: Int
@@ -8,49 +26,123 @@ struct WatchFace: View {
     let width: CGFloat
 
     private var u: CGFloat { width / 100 }
-    private let lcd = Color(red: 0.71, green: 0.75, blue: 0.64)
-    private let resin = Color(red: 0.11, green: 0.11, blue: 0.12)
-    private let accent = Color(red: 0.16, green: 0.42, blue: 0.80)
+    private let lcd = Color(red: 0.74, green: 0.76, blue: 0.70)
+    private let ink = Color(red: 0.10, green: 0.12, blue: 0.10)
+    private let resin = Color(red: 0.13, green: 0.13, blue: 0.14)
+    private let strapColor = Color(red: 0.10, green: 0.10, blue: 0.11)
+    private let blue = Color(red: 0.18, green: 0.36, blue: 0.75)
+    private let gold = Color(red: 0.93, green: 0.74, blue: 0.20)
+    private let red = Color(red: 0.85, green: 0.15, blue: 0.15)
 
     var body: some View {
-        VStack(spacing: u * 2.5) {
-            HStack {
-                Text("CASIO").font(.system(size: u * 6.5, weight: .heavy)).foregroundColor(.white)
-                Spacer()
-                Text("F-91W").font(.system(size: u * 4, weight: .semibold)).foregroundColor(.white.opacity(0.85))
-            }
-            HStack {
-                label("LIGHT")
-                Spacer()
-                Text("ALARM CHRONOGRAPH").font(.system(size: u * 3, weight: .semibold)).foregroundColor(accent)
-                Spacer()
-                label("MODE")
-            }
-            VStack(alignment: .leading, spacing: u * 2) {
-                Text("UTC").font(.system(size: u * 4, weight: .bold, design: .monospaced))
-                    .foregroundColor(Color(red: 0.10, green: 0.12, blue: 0.10))
-                LCDTime(count: count, seconds: seconds, unit: u)
-            }
-            .padding(u * 4)
-            .background(lcd)
-            .cornerRadius(u * 1.5)
-            .overlay(RoundedRectangle(cornerRadius: u * 1.5).stroke(accent, lineWidth: u * 0.8))
-            HStack {
-                Text("WATER").foregroundColor(accent)
-                Text("WR").foregroundColor(.red)
-                Text("RESIST").foregroundColor(accent)
-                Spacer()
-                label("ALARM ON·OFF/24HR")
-            }
-            .font(.system(size: u * 3.2, weight: .bold))
+        ZStack {
+            strap
+            sideButtons
+            caseBody
         }
-        .padding(u * 5)
-        .background(resin)
-        .cornerRadius(u * 9)
-        .overlay(RoundedRectangle(cornerRadius: u * 9).stroke(Color.white.opacity(0.18), lineWidth: u * 0.5))
+        .frame(width: width, height: u * 170)
     }
 
-    private func label(_ s: String) -> some View {
-        Text(s).font(.system(size: u * 2.6, weight: .semibold)).foregroundColor(.white.opacity(0.7))
+    // MARK: Strap and case
+
+    private var strap: some View {
+        VStack(spacing: u * 5) {
+            ForEach(0..<16, id: \.self) { _ in
+                Capsule().fill(Color.black.opacity(0.55)).frame(width: u * 34, height: u * 0.8)
+            }
+        }
+        .frame(width: u * 62, height: u * 170)
+        .background(strapColor)
+        .cornerRadius(u * 3)
+    }
+
+    private var sideButtons: some View {
+        HStack {
+            VStack(spacing: u * 22) { pusher; pusher }
+            Spacer()
+            pusher.offset(y: u * 14)
+        }
+        .frame(width: u * 99)
+    }
+
+    private var pusher: some View {
+        RoundedRectangle(cornerRadius: u)
+            .fill(LinearGradient(colors: [.white, .gray, .white], startPoint: .top, endPoint: .bottom))
+            .frame(width: u * 4, height: u * 6)
+    }
+
+    private var caseBody: some View {
+        dial
+            .padding(u * 6)
+            .background(CutCornerShape(cut: u * 9).fill(resin))
+            .overlay(CutCornerShape(cut: u * 9).stroke(Color.white.opacity(0.10), lineWidth: u * 0.5))
+            .frame(width: u * 94)
+    }
+
+    // MARK: Printed dial
+
+    private var dial: some View {
+        VStack(spacing: u * 1.8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("CASIO").font(.system(size: u * 6.2, weight: .heavy)).foregroundColor(.white)
+                Spacer()
+                Text("F-91W").font(.system(size: u * 4.6, weight: .heavy)).italic().foregroundColor(gold)
+            }
+            .padding(.horizontal, u * 6)
+            blueLine
+            HStack(spacing: u * 1.5) {
+                arrow(left: true)
+                print("LIGHT", .white)
+                Spacer()
+                print("ALARM CHRONOGRAPH", gold, size: 3.2)
+            }
+            .padding(.horizontal, u * 2)
+            VStack(alignment: .leading, spacing: u * 1.5) {
+                Text("UTC").font(.system(size: u * 4, weight: .bold, design: .monospaced)).foregroundColor(ink)
+                LCDTime(count: count, seconds: seconds, unit: u * 0.82)
+            }
+            .padding(.horizontal, u * 3.5)
+            .padding(.vertical, u * 3)
+            .frame(maxWidth: .infinity)
+            .background(lcd)
+            .cornerRadius(u * 2)
+            HStack(spacing: u * 1.5) {
+                arrow(left: true)
+                print("MODE", .white)
+                Spacer()
+                print("ALARM ON·OFF/24HR", .white)
+                arrow(left: false)
+            }
+            .padding(.horizontal, u * 2)
+            blueLine
+            HStack {
+                Text("WATER").foregroundColor(.white)
+                Spacer()
+                Text("WR").italic().foregroundColor(red)
+                    .padding(.horizontal, u * 3).padding(.vertical, u * 0.6)
+                    .overlay(RoundedRectangle(cornerRadius: u * 2).stroke(blue, lineWidth: u * 0.6))
+                Spacer()
+                Text("RESIST").foregroundColor(.white)
+            }
+            .font(.system(size: u * 4.2, weight: .heavy))
+            .padding(.horizontal, u * 3)
+        }
+        .padding(u * 3.5)
+        .background(Color.black)
+        .cornerRadius(u * 7)
+        .overlay(RoundedRectangle(cornerRadius: u * 7).inset(by: u * 1.2).stroke(blue, lineWidth: u * 0.9))
+    }
+
+    private var blueLine: some View {
+        Rectangle().fill(blue).frame(height: u * 0.7).padding(.horizontal, u * 2.5)
+    }
+
+    private func print(_ s: String, _ color: Color, size: CGFloat = 2.8) -> some View {
+        Text(s).font(.system(size: u * size, weight: .bold)).foregroundColor(color).lineLimit(1).fixedSize()
+    }
+
+    private func arrow(left: Bool) -> some View {
+        Image(systemName: left ? "arrowtriangle.left.fill" : "arrowtriangle.right.fill")
+            .font(.system(size: u * 2.2)).foregroundColor(red)
     }
 }
