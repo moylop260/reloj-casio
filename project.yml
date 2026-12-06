@@ -1,0 +1,45 @@
+name: ClockCasio
+options:
+  bundleIdPrefix: com.moy
+  deploymentTarget:
+    iOS: "16.2"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  ClockCasio:
+    type: application
+    platform: iOS
+    sources: [ClockCasio, Shared]
+    dependencies:
+      - target: ClockCasioWidget
+        embed: true
+    info:
+      path: ClockCasio/Info.plist
+      properties:
+        CFBundleDisplayName: Clock Casio
+        UILaunchScreen: {}
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moy.contador
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ClockCasioWidget:
+    type: app-extension
+    platform: iOS
+    sources: [ClockCasioWidget, Shared]
+    info:
+      path: ClockCasioWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Clock Casio
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moy.contador.widget
