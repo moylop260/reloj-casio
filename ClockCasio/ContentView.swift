@@ -143,7 +143,7 @@ struct SimulatedIsland: View {
             Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
             Text(":")
             Text(String(format: "%02d", seconds))
-            Text(" hrs").font(.system(size: 9, weight: .bold)).foregroundColor(.white.opacity(0.8))
+            Text(" h").font(.system(size: 9, weight: .bold)).foregroundColor(.white.opacity(0.8))
         }
         .font(.system(size: 13, weight: .bold).monospacedDigit())
         .foregroundColor(.white)

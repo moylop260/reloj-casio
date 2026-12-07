@@ -12,7 +12,7 @@ struct ClockCasioWidgetBundle: WidgetBundle {
 struct ClockText: View {
     let state: CounterAttributes.ContentState
     let font: Font
-    /// Smaller font for the "hrs" unit after the time.
+    /// Smaller font for the "h" unit after the time.
     let unitFont: Font
 
     private var minutes: Int { state.count % 100 }
@@ -38,7 +38,7 @@ struct ClockText: View {
                         .frame(width: 200, alignment: .trailing)
                 }
                 .clipped()
-            Text(" hrs").font(unitFont).foregroundColor(.white.opacity(0.8))
+            Text(" h").font(unitFont).foregroundColor(.white.opacity(0.8))
         }
         .font(font.monospacedDigit())
         .lineLimit(1)
