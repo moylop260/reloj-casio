@@ -63,51 +63,64 @@ struct ContentView: View {
                     .scaleEffect(pulse ? 1.25 : 1, anchor: .top)
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
-                VStack {
-                    Spacer()
-                    dock.padding(.horizontal, 12).padding(.bottom, 12)
+                // The first three dock icons of the picture are the controls,
+                // in the order of the HIDE, WR and RESET labels of the dial.
+                // Each keeps its own artwork and gets a small corner badge.
+                dockControl("eye.fill", glyph: Self.green, fill: .white, column: 0, in: geo.size) { hidden = false }
+                dockControl("power", glyph: .white, fill: Self.red, column: 1, in: geo.size) { counter.shutdown() }
+                dockControl("arrow.counterclockwise", glyph: Self.blue, fill: .white, column: 2, in: geo.size) {
+                    counter.reset()
+                    // A double tap in the hand and a bounce of the island tell
+                    // the reset apart from a normal count.
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    withAnimation(.easeOut(duration: 0.15)) { pulse = true }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
+                    }
                 }
             }
         }
         .ignoresSafeArea()
     }
 
-    /// A home-screen style dock with the app's controls, in the same order
-    /// as the HIDE, WR and RESET labels of the watch dial.
-    private var dock: some View {
-        HStack(spacing: 28) {
-            dockButton("eye", glyph: .white, fill: Self.green) { hidden = false }
-            dockButton("power", glyph: .white, fill: Self.red) { counter.shutdown() }
-            dockButton("arrow.counterclockwise", glyph: Self.blue, fill: [.white, Color(white: 0.93)]) {
-                counter.reset()
-                // A double tap in the hand and a bounce of the island tell
-                // the reset apart from a normal count.
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
-                withAnimation(.easeOut(duration: 0.15)) { pulse = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
-                }
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 38, style: .continuous))
-    }
-
-    private static let green = [Color(red: 0.40, green: 0.90, blue: 0.45), Color(red: 0.08, green: 0.72, blue: 0.25)]
-    private static let red = [Color(red: 1.0, green: 0.38, blue: 0.45), Color(red: 0.93, green: 0.14, blue: 0.24)]
+    private static let green = Color(red: 0.10, green: 0.68, blue: 0.25)
+    private static let red = Color(red: 0.98, green: 0.23, blue: 0.19)
     private static let blue = Color(red: 0.10, green: 0.50, blue: 0.95)
 
-    /// A button shaped and coloured like a home-screen icon.
-    private func dockButton(_ symbol: String, glyph: Color, fill: [Color], action: @escaping () -> Void) -> some View {
-        RoundedRectangle(cornerRadius: 15, style: .continuous)
-            .fill(LinearGradient(colors: fill, startPoint: .top, endPoint: .bottom))
-            .frame(width: 64, height: 64)
-            // Soft shadow hugging the edge, so the button stands out slightly.
-            .shadow(color: .black.opacity(0.45), radius: 3)
-            .overlay(Image(systemName: symbol).font(.system(size: 32, weight: .bold)).foregroundColor(glyph))
-            .contentShape(Rectangle())
-            .onTapGesture(perform: action)
+    // Geometry of the bundled picture, as fractions of its width and height.
+    private static let pictureRatio: CGFloat = 1320.0 / 2868.0
+    private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091]
+    private static let dockIconY: CGFloat = 0.9205
+    private static let dockIconSide: CGFloat = 0.154      // of the width
+    private static let badgeOffsetX: CGFloat = 0.0673     // of the width, from the icon centre
+    private static let badgeY: CGFloat = 0.8875
+    private static let badgeSide: CGFloat = 0.072         // of the width
+
+    /// A tappable dock icon of the picture with a notification-style badge
+    /// on its top-right corner, where iOS draws the unread count.
+    private func dockControl(_ symbol: String, glyph: Color, fill: Color, column: Int, in size: CGSize,
+                             action: @escaping () -> Void) -> some View {
+        // The picture is scaled to fill and centred, like the Image above.
+        let scale = max(size.width, size.height * Self.pictureRatio)
+        let pictureHeight = scale / Self.pictureRatio
+        let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
+        let iconX = left + scale * Self.dockIconX[column]
+        let iconY = top + pictureHeight * Self.dockIconY
+        let side = scale * Self.dockIconSide
+        let badge = scale * Self.badgeSide
+        return ZStack {
+            Color.clear
+                .frame(width: side * 1.25, height: side * 1.35)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: action)
+                .position(x: iconX, y: iconY)
+            Circle().fill(fill)
+                .frame(width: badge, height: badge)
+                .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
+                .overlay(Image(systemName: symbol).font(.system(size: badge * 0.56, weight: .bold)).foregroundColor(glyph))
+                .position(x: iconX + scale * Self.badgeOffsetX, y: top + pictureHeight * Self.badgeY)
+                .allowsHitTesting(false)
+        }
     }
 }
 
