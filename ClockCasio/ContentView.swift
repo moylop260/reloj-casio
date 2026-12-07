@@ -71,13 +71,11 @@ struct ContentView: View {
                     .padding(.top, 11)
                 lcdIcons(in: geo.size)
                 // Dock icons of the picture are the controls. Each keeps its
-                // own artwork; three of them get a small corner badge.
+                // own artwork; two of them get a small corner badge. The second
+                // icon of the dock does nothing.
                 // Phone, without a badge: leaves for the real Phone app. The
                 // counter keeps running behind, in the real island.
-                dockControl(nil, column: 0, in: geo.size) {
-                    if let url = URL(string: "mobilephone://") { UIApplication.shared.open(url) }
-                }
-                dockControl("power", glyph: .white, fill: Self.red, column: 1, in: geo.size) { counter.shutdown() }
+                dockControl(nil, column: 0, in: geo.size) { openPhone() }
                 dockControl("arrow.counterclockwise", glyph: Self.blue, fill: .white, column: 2, in: geo.size) {
                     counter.reset()
                     // A double tap in the hand and a bounce of the island tell
@@ -100,7 +98,6 @@ struct ContentView: View {
     }
 
     private static let purple = Color(red: 0.55, green: 0.30, blue: 0.85)
-    private static let red = Color(red: 0.98, green: 0.23, blue: 0.19)
     private static let blue = Color(red: 0.10, green: 0.50, blue: 0.95)
 
     // Geometry of the bundled picture, as fractions of its width and height.
@@ -174,6 +171,34 @@ struct ContentView: View {
             Text(value).font(.system(size: side * 0.24, weight: .heavy, design: .monospaced)).foregroundColor(color)
         }
         .lineLimit(1).fixedSize()
+    }
+
+    /// Leaves for the real Phone app. iOS has no public way to open it without
+    /// dialling, so this tries what a side-loaded app can: the Phone URL
+    /// scheme, then the system workspace, and as a last resort it just sends
+    /// this app to the background, which lands on the real home screen.
+    private func openPhone() {
+        Log.write("phone: tap")
+        let app = UIApplication.shared
+        let fallBack = {
+            let workspace = (NSClassFromString("LSApplicationWorkspace") as? NSObject.Type)?
+                .perform(NSSelectorFromString("defaultWorkspace"))?.takeUnretainedValue() as? NSObject
+            let open = NSSelectorFromString("openApplicationWithBundleID:")
+            if let workspace, workspace.responds(to: open) {
+                Log.write("phone: workspace")
+                _ = workspace.perform(open, with: "com.apple.mobilephone")
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+                guard app.applicationState == .active else { return }
+                Log.write("phone: suspend")
+                app.perform(NSSelectorFromString("suspend"))
+            }
+        }
+        guard let url = URL(string: "mobilephone://") else { return fallBack() }
+        app.open(url, options: [:]) { ok in
+            Log.write("phone: url \(ok)")
+            if !ok { fallBack() }
+        }
     }
 
     /// A tappable dock icon of the picture, optionally with a notification-style
