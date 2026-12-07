@@ -101,15 +101,15 @@ struct WatchFace: View {
             }
             .padding(.horizontal, u * 2)
             VStack(alignment: .leading, spacing: u * 1.5) {
-                HStack(spacing: u * 2) {
+                HStack(alignment: .bottom, spacing: u * 2) {
                     HStack(spacing: u * 1.5) {
                         Image(systemName: "bell.fill").font(.system(size: u * 2.6)).foregroundColor(ink)
                         alarm("2:06am", darkGreen)
                         alarm("10:01pm", darkRed)
                     }
                     Spacer()
-                    Text("-25°").foregroundColor(red)
-                    Text("+37°").foregroundColor(green)
+                    temperature("MIN", "-25°", red)
+                    temperature("MAX", "+37°", green)
                 }
                 .font(.system(size: u * 4.4, weight: .heavy, design: .monospaced))
                 LCDTime(count: count, seconds: seconds, unit: u * 0.92)
@@ -145,6 +145,14 @@ struct WatchFace: View {
         .background(Color.black)
         .cornerRadius(u * 7)
         .overlay(RoundedRectangle(cornerRadius: u * 7).inset(by: u * 1.2).stroke(blue, lineWidth: u * 0.9))
+    }
+
+    private func temperature(_ label: String, _ value: String, _ color: Color) -> some View {
+        VStack(spacing: -u * 0.6) {
+            Text(label).font(.system(size: u * 2.2, weight: .heavy)).foregroundColor(ink)
+            Text(value).foregroundColor(color)
+        }
+        .fixedSize()
     }
 
     private func alarm(_ text: String, _ color: Color) -> some View {
