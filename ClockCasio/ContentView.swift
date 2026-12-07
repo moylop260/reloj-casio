@@ -11,6 +11,7 @@ struct ContentView: View {
     /// The budget of swipes as last painted on its badge: the badge does not
     /// follow the budget, it is repainted only on a tap of its icon.
     @AppStorage("shownSwipesLeft") private var shownSwipesLeft = Counter.initialDivisor * Counter.swipesPerDivisorStep
+    @State private var showingAlarms = false
     @State private var editingDivisor = false
     @State private var divisorText = ""
 
@@ -21,9 +22,11 @@ struct ContentView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             homeScreen
+            if showingAlarms { alarms }
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 30).onEnded { g in
+            guard !showingAlarms else { return }
             let dy = g.translation.height
             // A sideways swipe leaves the count alone and only spends budget.
             counter.step(abs(dy) > abs(g.translation.width) ? (dy < 0 ? 1 : -1) : 0)
@@ -71,6 +74,7 @@ struct ContentView: View {
                     .resizable().interpolation(.high).scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
                 lcdIcons(in: geo.size)
+                iconButton(slot: 0, in: geo.size) { showingAlarms = true }
                 iconButton(slot: 1, in: geo.size) {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -97,6 +101,31 @@ struct ContentView: View {
     }
 
 
+    /// The dial with the two alarms, alone on the screen, with a button to
+    /// go back to the home-screen picture. Swipes do not count meanwhile.
+    private var alarms: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height) * 0.9
+            ZStack {
+                Color.black
+                lcdIcon(side) {
+                    AlarmClockFace(spans: [
+                        AlarmSpan(fromHour: 2, toHour: 6, color: Self.lcdGreen),
+                        AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed),
+                    ], side: side)
+                }
+                Button { showingAlarms = false } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 38))
+                        .foregroundStyle(.white, Color.white.opacity(0.25))
+                        .padding(14)
+                }
+                .position(x: geo.size.width - 44, y: geo.safeAreaInsets.top + 36)
+            }
+        }
+        .ignoresSafeArea()
+    }
+
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
     /// First three slots of the bottom row of icons, which the picture leaves empty.
@@ -113,7 +142,7 @@ struct ContentView: View {
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
-    /// clock with two alarms, which is fixed decoration, a thermometer that
+    /// clock that opens the dial with the two alarms, a thermometer that
     /// shows the counter and resets it, and a mood face that follows the factor
     /// of the counter over its divisor.
     private func lcdIcons(in size: CGSize) -> some View {
@@ -123,11 +152,8 @@ struct ContentView: View {
         let side = scale * Self.dockIconSide
         let y = top + pictureHeight * Self.lastRowY
         return ZStack {
-            lcdIcon(side) {
-                AlarmClockFace(spans: [
-                    AlarmSpan(fromHour: 2, toHour: 6, color: Self.lcdGreen),
-                    AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed),
-                ], side: side)
+            TimelineView(.periodic(from: .now, by: 1)) { time in
+                ClockIcon(date: time.date, side: side)
             }
             .position(x: left + scale * Self.lastRowX[0], y: y)
             lcdIcon(side) { ThermometerFace(offset: counter.offset, side: side) }
