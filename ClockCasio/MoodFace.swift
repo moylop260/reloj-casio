@@ -12,7 +12,7 @@ struct MoodFace: View {
         if offset <= -15 { return "\u{1F62D}" }  // crying loudly
         if offset <= -10 { return "\u{1F622}" }  // crying
         if offset <= -5 { return "\u{1F641}" }   // slightly frowning
-        if offset >= 18 { return "\u{1F929}" }   // star-struck
+        if offset >= 18 { return "\u{1F911}" }   // money-mouth, dollar eyes
         if offset >= 14 { return "\u{1F604}" }   // grinning
         if offset >= 7 { return "\u{1F642}" }    // slightly smiling
         return "\u{1F610}"                       // neutral
