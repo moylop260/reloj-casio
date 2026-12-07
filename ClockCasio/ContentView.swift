@@ -93,8 +93,8 @@ struct ContentView: View {
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
     /// clock with two alarms, which is fixed decoration, a clock whose ring
-    /// shows the counter and resets it, and a face that only appears once
-    /// the counter is far from the start.
+    /// shows the counter and resets it, and a mood face that follows the
+    /// counter.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -111,11 +111,9 @@ struct ContentView: View {
             .position(x: left + scale * Self.lastRowX[0], y: y)
             lcdIcon(side) { CounterClockFace(offset: counter.count - VolumeCounter.initialValue, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
-            if MoodFace.isVisible(counter.count - VolumeCounter.initialValue) {
-                MoodFace(offset: counter.count - VolumeCounter.initialValue, side: side)
-                    .position(x: left + scale * Self.lastRowX[2], y: y)
-                appName("Temor", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
-            }
+            MoodFace(offset: counter.count - VolumeCounter.initialValue, side: side)
+                .position(x: left + scale * Self.lastRowX[2], y: y)
+            appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Temp", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
         }
