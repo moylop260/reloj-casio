@@ -21,10 +21,11 @@ you drive by swiping on the screen.
   divisor, rounded to the nearest whole number (an exact half rounds towards
   zero). The divisor starts at 6 on every reset and loses one for every 52
   points of a budget of swipes, down to 1.
-- A third icon is a mood face that follows the factor: neutral from -1 to
-  1, sadder at -2 and -3, angry from -4 down, happier at 2, 3 and 4, and
-  star eyes from 5 up. Under the face, one star per point of the factor
-  gone into the current mood.
+- A third icon is a mood face that follows the factor, from cold to hot:
+  a mask at -1, sneezing at -2, fearful at -3 and a blue cold face from -4
+  down; a slight smile at 0 and 1, a blushing smile at 2, a hot face at 3
+  and 4, and a red face with symbols on its mouth from 5 up. Under the
+  face, one star per point of the factor gone into the current mood.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to

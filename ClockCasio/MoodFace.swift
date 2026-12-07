@@ -1,25 +1,26 @@
 import SwiftUI
 
-/// A face that tells at a glance how the counter is doing, on the usual scale
-/// of mood faces: neutral near zero, three sadder stages below it and four
-/// happier stages above it. It follows the factor of the counter, not the
-/// counter itself. A row of stars counts the points gone into the current
-/// mood.
+/// A face that tells at a glance how the counter is doing, on a scale that
+/// runs from cold to hot like the thermometer next to it: four stages of
+/// feeling worse below zero, down to freezing, and four stages of warming up
+/// from zero, up to boiling over. It follows the factor of the counter, not
+/// the counter itself. A row of stars counts the points gone into the
+/// current mood.
 struct MoodFace: View {
     /// The factor of the counter, positive or negative.
     let offset: Int
     let side: CGFloat
 
-    /// Where each mood starts, from the saddest to the happiest, with its face.
+    /// Where each mood starts, from the worst to the best, with its face.
     private static let stages: [(from: Int, face: String)] = [
-        (Int.min, "\u{1F621}"),  // angry
-        (-3, "\u{1F62D}"),       // crying loudly
-        (-2, "\u{1F641}"),       // slightly frowning
-        (-1, "\u{1F610}"),       // neutral
-        (2, "\u{1F642}"),        // slightly smiling
-        (3, "\u{1F60A}"),        // smiling with smiling eyes
-        (4, "\u{1F604}"),        // grinning with smiling eyes
-        (5, "\u{1F929}"),        // star-struck
+        (Int.min, "\u{1F976}"),       // cold face, blue
+        (-3, "\u{1F628}"),            // fearful
+        (-2, "\u{1F927}"),            // sneezing
+        (-1, "\u{1F637}"),            // medical mask
+        (0, "\u{1F642}"),             // slightly smiling
+        (2, "\u{263A}\u{FE0F}"),      // smiling, blushing
+        (3, "\u{1F975}"),             // hot face
+        (5, "\u{1F92C}"),             // red, with symbols on the mouth
     ]
 
     private var stage: Int { Self.stages.lastIndex { offset >= $0.from }! }
