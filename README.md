@@ -13,10 +13,10 @@ you drive by swiping on the screen.
   described below.
 - Tapping the counter clock resets the counter.
 - Each count above the start tints one more hour of the clock ring clockwise
-  from twelve: yellow up to 6, green from 7 on. Each count below the start
-  tints one more hour anticlockwise: yellow for the first 4, red from 5 on.
-- The middle of the clock shows how far the counter is from the start, in
-  the colour of the ring.
+  from twelve, in red. Each count below the start tints one more hour
+  anticlockwise, in blue.
+- The middle of the clock shows how far the counter is from the start as
+  degrees without a sign, red above the start and blue below it.
 - The factor is the distance of the counter from the start divided by a
   divisor, rounded to the nearest whole number (an exact half rounds towards
   zero). The divisor starts at 6 on every reset and loses one for every 52

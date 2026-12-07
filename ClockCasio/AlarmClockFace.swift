@@ -62,7 +62,8 @@ struct AlarmClockFace: View {
 /// value tints one more hour of the ring clockwise from twelve, and each count
 /// below it one more hour anticlockwise. Past twelve counts the ring starts
 /// another turn, drawn darker over the full one. The distance from the start
-/// is written large in the middle.
+/// is written large in the middle as a temperature: red above the start and
+/// blue below it.
 struct CounterClockFace: View {
     /// Counts above (positive) or below (negative) the starting value.
     let offset: Int
@@ -97,19 +98,15 @@ struct CounterClockFace: View {
         return hour == 12 || (offset > 0 ? hour <= hours : hour >= 12 - hours)
     }
 
-    /// Yellow near the start; green from 7 up; red from 5 down.
+    /// As on a thermometer: red above the start, blue below it.
     private var color: Color {
-        if offset >= 7 { return Color(red: 0.05, green: 0.50, blue: 0.15) }
-        if offset <= -5 { return Color(red: 0.85, green: 0.15, blue: 0.15) }
-        return Color(red: 0.88, green: 0.66, blue: 0.0)
+        offset > 0 ? Color(red: 0.85, green: 0.15, blue: 0.15) : Color(red: 0.10, green: 0.42, blue: 0.90)
     }
 
-    /// Same thresholds as the ring, dark enough to read on the dial.
+    /// The same two colours, dark enough to read on the dial.
     private var numberColor: Color {
         if offset == 0 { return ink }
-        if offset >= 7 { return Color(red: 0.04, green: 0.42, blue: 0.12) }
-        if offset <= -5 { return Color(red: 0.72, green: 0.10, blue: 0.10) }
-        return Color(red: 0.72, green: 0.50, blue: 0.0)
+        return offset > 0 ? Color(red: 0.72, green: 0.10, blue: 0.10) : Color(red: 0.05, green: 0.30, blue: 0.75)
     }
 
     var body: some View {
@@ -133,9 +130,9 @@ struct CounterClockFace: View {
                     .foregroundColor(isOnDarkArc(hour) ? .white : ink)
                     .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
             }
-            // How far the counter is from the start, filling the dial, in
-            // a darker shade of the colour of the ring.
-            Text(offset > 0 ? "+\(offset)" : offset < 0 ? "\u{2212}\(-offset)" : "0")
+            // How far the counter is from the start, filling the dial, as
+            // degrees without a sign: the colour tells the side.
+            Text("\(abs(offset))\u{B0}")
                 .font(.system(size: side * 0.5, weight: .heavy).width(.condensed))
                 .foregroundColor(numberColor)
                 .lineLimit(1)
