@@ -11,7 +11,7 @@ you drive by swiping on the screen.
 - **Swipe up** adds 1, **swipe down** subtracts 1. A swipe to the left or
   to the right leaves the counter alone and only spends the budget of swipes
   described below.
-- Tapping the icon with the circular arrow, the last one of the bottom row,
+- Tapping the icon with the circular arrow, the first one of the bottom row,
   resets the counter.
 - Each count above the start tints one more hour of the clock ring clockwise
   from twelve: yellow up to 6, green from 7 on. Each count below the start

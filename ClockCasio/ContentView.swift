@@ -68,7 +68,7 @@ struct ContentView: View {
                     .resizable().interpolation(.high).scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
                 lcdIcons(in: geo.size)
-                iconButton(slot: 3, in: geo.size) {
+                iconButton(slot: 0, in: geo.size) {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 }
@@ -124,7 +124,7 @@ struct ContentView: View {
                     AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed),
                 ], side: side)
             }
-            .position(x: left + scale * Self.lastRowX[0], y: y)
+            .position(x: left + scale * Self.lastRowX[3], y: y)
             lcdIcon(side) { CounterClockFace(offset: counter.offset, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
             MoodFace(offset: counter.factor, side: side)
@@ -134,9 +134,9 @@ struct ContentView: View {
                 .frame(width: side, height: side)
                 .overlay(Image(systemName: "arrow.counterclockwise")
                     .font(.system(size: side * 0.52, weight: .bold)).foregroundColor(Self.ink))
-                .position(x: left + scale * Self.lastRowX[3], y: y)
+                .position(x: left + scale * Self.lastRowX[0], y: y)
             appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
-            appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
+            appName("Alarm", scale, x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Temp", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
         }
         .allowsHitTesting(false)
