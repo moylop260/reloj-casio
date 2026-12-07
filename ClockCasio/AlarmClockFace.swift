@@ -1,24 +1,24 @@
 import SwiftUI
 
 /// One alarm on the dial of `AlarmClockFace`: the ring is tinted clockwise
-/// from `fromHour` to `toHour`, and a bell of `bellColor` stands for it.
+/// from `fromHour` to `toHour`.
 struct AlarmSpan: Identifiable {
     let fromHour: Int
     let toHour: Int
     let color: Color
-    let bellColor: Color
-    var upsideDownBell = false
 
     var id: Int { fromHour }
     var length: Int { (toHour - fromHour + 12) % 12 }
 }
 
 /// A small clock for a few alarms: each one is a tinted span of the ring with
-/// its hours written in white, and a bell in the middle.
+/// its hours written large in white. The other hours are small and plain,
+/// and a single bell sits in the middle.
 struct AlarmClockFace: View {
     let spans: [AlarmSpan]
     let side: CGFloat
 
+    private let ink = Color(red: 0.10, green: 0.12, blue: 0.10)
     private var radius: CGFloat { side * 0.365 }
     private var band: CGFloat { side * 0.21 }
 
@@ -43,12 +43,17 @@ struct AlarmClockFace: View {
                         .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
                 }
             }
-            HStack(spacing: side * 0.02) {
-                ForEach(spans) { span in
-                    Image(systemName: "bell.fill").font(.system(size: side * 0.17)).foregroundColor(span.bellColor)
-                        .scaleEffect(y: span.upsideDownBell ? -1 : 1)
+            // The hours outside every span, small and plain.
+            ForEach(1...12, id: \.self) { hour in
+                if !spans.contains(where: { ($0.fromHour...$0.fromHour + $0.length).contains(hour < $0.fromHour ? hour + 12 : hour) }) {
+                    let angle = (Double(hour) * 30 - 90) * .pi / 180
+                    Text("\(hour)")
+                        .font(.system(size: side * 0.1))
+                        .foregroundColor(ink)
+                        .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
                 }
             }
+            Image(systemName: "bell.fill").font(.system(size: side * 0.2)).foregroundColor(ink)
         }
     }
 }

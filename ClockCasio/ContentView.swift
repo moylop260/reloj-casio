@@ -88,8 +88,6 @@ struct ContentView: View {
 
     private static let lcd = Color(red: 0.74, green: 0.76, blue: 0.70)
     private static let ink = Color(red: 0.10, green: 0.12, blue: 0.10)
-    private static let darkGreen = Color(red: 0.05, green: 0.27, blue: 0.10)
-    private static let darkRed = Color(red: 0.42, green: 0.08, blue: 0.08)
     private static let lcdRed = Color(red: 0.85, green: 0.15, blue: 0.15)
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
@@ -105,8 +103,8 @@ struct ContentView: View {
         return ZStack {
             lcdIcon(side) {
                 AlarmClockFace(spans: [
-                    AlarmSpan(fromHour: 2, toHour: 6, color: Self.lcdGreen, bellColor: Self.darkGreen),
-                    AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed, bellColor: Self.darkRed, upsideDownBell: true),
+                    AlarmSpan(fromHour: 2, toHour: 6, color: Self.lcdGreen),
+                    AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed),
                 ], side: side)
             }
             .position(x: left + scale * Self.lastRowX[0], y: y)
