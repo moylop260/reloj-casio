@@ -100,7 +100,6 @@ struct WatchFace: View {
             .padding(.horizontal, u * 2)
             VStack(alignment: .leading, spacing: u * 1.5) {
                 HStack(spacing: u * 3) {
-                    Text("UTC").foregroundColor(ink)
                     Spacer()
                     Text("-25°").foregroundColor(red)
                     Text("+37°").foregroundColor(green)
