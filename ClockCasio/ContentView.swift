@@ -5,7 +5,8 @@ struct ContentView: View {
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
     /// Hidden mode: only the bundled background picture and a simulated island.
-    @State private var hidden = false
+    /// The app opens straight into it; the watch is one tap away on the eye badge.
+    @State private var hidden = true
     /// Briefly true after a reset, to bounce the simulated island.
     @State private var pulse = false
     /// A picture the user picked to replace the bundled background.
@@ -32,8 +33,6 @@ struct ContentView: View {
             guard abs(dy) > abs(g.translation.width) else { return }
             counter.step(dy < 0 ? 1 : -1)
         })
-        // In hidden mode a long press brings the watch back.
-        .onLongPressGesture(minimumDuration: 1.5) { if hidden { hidden = false } }
         .photosPicker(isPresented: $picking, selection: $picked, matching: .images)
         .onChange(of: picked) { item in
             Task {
