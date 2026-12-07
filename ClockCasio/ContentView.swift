@@ -63,6 +63,7 @@ struct ContentView: View {
                     .scaleEffect(pulse ? 1.25 : 1, anchor: .top)
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
+                casioIcon(in: geo.size)
                 // The first three dock icons of the picture are the controls,
                 // in the order of the HIDE, WR and RESET labels of the dial.
                 // Each keeps its own artwork and gets a small corner badge.
@@ -89,12 +90,36 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
+    private static let emptySlot = CGPoint(x: 0.8426, y: 0.702)
+    private static let emptySlotLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091]
     private static let dockIconY: CGFloat = 0.9205
     private static let dockIconSide: CGFloat = 0.154      // of the width
     private static let badgeOffsetX: CGFloat = 0.0673     // of the width, from the icon centre
     private static let badgeY: CGFloat = 0.8875
     private static let badgeSide: CGFloat = 0.072         // of the width
+
+    /// The app's own icon and name, drawn in the empty slot at the end of the
+    /// last row of the picture. It is decoration only and does nothing.
+    private func casioIcon(in size: CGSize) -> some View {
+        let scale = max(size.width, size.height * Self.pictureRatio)
+        let pictureHeight = scale / Self.pictureRatio
+        let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
+        let side = scale * Self.dockIconSide
+        return ZStack {
+            Image("CasioIcon").resizable().interpolation(.high)
+                .frame(width: side, height: side)
+                .clipShape(RoundedRectangle(cornerRadius: side * 0.235, style: .continuous))
+                .position(x: left + scale * Self.emptySlot.x, y: top + pictureHeight * Self.emptySlot.y)
+            Text("Reloj Casio")
+                .font(.system(size: scale * 0.0315, weight: .regular))
+                .foregroundColor(.white)
+                .shadow(color: .black.opacity(0.35), radius: 2)
+                .fixedSize()
+                .position(x: left + scale * Self.emptySlot.x, y: top + pictureHeight * Self.emptySlotLabelY)
+        }
+        .allowsHitTesting(false)
+    }
 
     /// A tappable dock icon of the picture with a notification-style badge
     /// on its top-right corner, where iOS draws the unread count.
