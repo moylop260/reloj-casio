@@ -72,7 +72,7 @@ struct ContentView: View {
                 lcdIcons(in: geo.size)
                 // Dock icons of the picture are the controls. Each keeps its
                 // own artwork; only the reset one gets a small corner badge. The
-                // second and fourth icons of the dock do nothing.
+                // second icon of the dock does nothing.
                 // Phone, without a badge: leaves for the real Phone app. The
                 // counter keeps running behind, in the real island.
                 dockControl(nil, column: 0, in: geo.size) { openPhone() }
@@ -86,9 +86,10 @@ struct ContentView: View {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
                     }
                 }
-                // Photos, on the first row and without a badge: pick another
-                // background picture. A long press goes back to the bundled one.
-                iconButton(at: Self.photosIcon, in: geo.size, onLongPress: {
+                // The last dock icon, which the picture shows as Photos and
+                // without a badge: pick another background picture. A long
+                // press goes back to the bundled one.
+                dockControl(nil, column: 3, in: geo.size, onLongPress: {
                     try? FileManager.default.removeItem(at: Self.customBackgroundFile)
                     customBackground = nil
                 }) { picking = true }
@@ -107,7 +108,6 @@ struct ContentView: View {
     private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
     private static let dockIconY: CGFloat = 0.9205
-    private static let photosIcon = CGPoint(x: 0.3855, y: 0.134)
     private static let dockIconSide: CGFloat = 0.154      // of the width
     private static let badgeOffsetX: CGFloat = 0.0673     // of the width, from the icon centre
     private static let badgeY: CGFloat = 0.8875
@@ -199,21 +199,6 @@ struct ContentView: View {
             Log.write("phone: url \(ok)")
             if !ok { fallBack() }
         }
-    }
-
-    /// An invisible button over any icon of the picture.
-    private func iconButton(at point: CGPoint, in size: CGSize, onLongPress: @escaping () -> Void = {},
-                            action: @escaping () -> Void) -> some View {
-        let scale = max(size.width, size.height * Self.pictureRatio)
-        let pictureHeight = scale / Self.pictureRatio
-        let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
-        let side = scale * Self.dockIconSide
-        return Color.clear
-            .frame(width: side * 1.25, height: side * 1.35)
-            .contentShape(Rectangle())
-            .onTapGesture(perform: action)
-            .onLongPressGesture(minimumDuration: 1, perform: onLongPress)
-            .position(x: left + scale * point.x, y: top + pictureHeight * point.y)
     }
 
     /// A tappable dock icon of the picture, optionally with a notification-style

@@ -19,7 +19,7 @@ two are a free-running seconds hand.
   from 37 up, and plain white at the default 30.
 - Dock icons of the picture act as buttons. The first one leaves for the
   real Phone app while the counter keeps running. Another carries a small
-  badge and resets the counter. The Photos icon picks another background
+  badge and resets the counter. The last one picks another background
   picture (a long press goes back to the bundled one).
 - Three extra icons are drawn in the empty bottom row of the picture: two
   alarm clocks and a MIN / MAX temperature reading. They are decoration.
