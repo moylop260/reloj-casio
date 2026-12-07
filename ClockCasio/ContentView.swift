@@ -1,17 +1,10 @@
-import PhotosUI
 import SwiftUI
 
 struct ContentView: View {
-    private static let backgroundFile = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("background.jpg")
-
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
-    /// Hidden mode: only a background picture and a simulated island.
+    /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
-    @State private var background = UIImage(contentsOfFile: ContentView.backgroundFile.path)
-    @State private var picking = false
-    @State private var picked: PhotosPickerItem?
 
     var body: some View {
         ZStack {
@@ -31,16 +24,6 @@ struct ContentView: View {
         })
         // In hidden mode a long press brings the watch back.
         .onLongPressGesture(minimumDuration: 1.5) { if hidden { hidden = false } }
-        .photosPicker(isPresented: $picking, selection: $picked, matching: .images)
-        .onChange(of: picked) { item in
-            Task {
-                guard let data = try? await item?.loadTransferable(type: Data.self), let image = UIImage(data: data) else { return }
-                try? image.jpegData(compressionQuality: 0.95)?.write(to: Self.backgroundFile)
-                background = image
-                hidden = true
-            }
-        }
-        .statusBarHidden(hidden)
         .persistentSystemOverlays(hidden ? .hidden : .automatic)
         .defersSystemGestures(on: hidden ? .bottom : [])
         .onAppear {
@@ -64,10 +47,7 @@ struct ContentView: View {
             VStack {
                 Spacer()
                 HStack(spacing: 30) {
-                    // Tap hides the watch; a long press picks another background.
-                    icon("eye.slash", .white)
-                        .onTapGesture { if background == nil { picking = true } else { hidden = true } }
-                        .onLongPressGesture(minimumDuration: 0.8) { picking = true }
+                    Button { hidden = true } label: { icon("eye.slash", .white) }
                     Button { counter.reset(); UIImpactFeedbackGenerator(style: .light).impactOccurred() } label: { icon("arrow.counterclockwise", .white) }
                     Button { counter.shutdown() } label: { icon("power", .red) }
                 }
@@ -81,10 +61,8 @@ struct ContentView: View {
     private var hiddenMode: some View {
         GeometryReader { geo in
             ZStack(alignment: .top) {
-                if let background {
-                    Image(uiImage: background).resizable().scaledToFill()
-                        .frame(width: geo.size.width, height: geo.size.height).clipped()
-                }
+                Image("Background").resizable().scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height).clipped()
                 SimulatedIsland(count: counter.count, seconds: counter.seconds)
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
