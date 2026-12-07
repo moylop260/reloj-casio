@@ -49,10 +49,10 @@ struct CounterClockFace: View {
     private var radius: CGFloat { side * 0.385 }
     private var hours: CGFloat { CGFloat(min(abs(offset), 12)) }
 
-    /// Yellow near the start; green from 7 up; red from 4 down.
+    /// Yellow near the start; green from 7 up; red from 5 down.
     private var color: Color {
         if offset >= 7 { return Color(red: 0.05, green: 0.50, blue: 0.15) }
-        if offset <= -4 { return Color(red: 0.85, green: 0.15, blue: 0.15) }
+        if offset <= -5 { return Color(red: 0.85, green: 0.15, blue: 0.15) }
         return Color(red: 0.88, green: 0.66, blue: 0.0)
     }
 
