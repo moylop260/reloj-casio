@@ -35,7 +35,12 @@ final class Counter: ObservableObject {
 
     var divisor: Int { max((swipesLeft + Self.swipesPerDivisorStep - 1) / Self.swipesPerDivisorStep, 1) }
 
-    var factor: Int { FactorFace.factor(offset: offset, divisor: divisor) }
+    /// The offset over the divisor, rounded to the nearest whole number,
+    /// with an exact half going towards zero: 0.6 is 1 and 0.5 is 0.
+    var factor: Int {
+        let magnitude = Int((Double(abs(offset)) / Double(divisor) - 0.5).rounded(.up))
+        return offset < 0 ? -magnitude : magnitude
+    }
 
     func step(_ delta: Int) {
         set(count + delta)

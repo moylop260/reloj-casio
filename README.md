@@ -2,7 +2,7 @@
 
 A tiny iPhone tally counter that hides in plain sight.
 
-The app shows a picture of a home screen and draws four icons of its own in
+The app shows a picture of a home screen and draws three icons of its own in
 the empty bottom row. One of them is a clock whose ring is the counter, which
 you drive by swiping on the screen.
 
@@ -15,13 +15,12 @@ you drive by swiping on the screen.
   tints one more hour anticlockwise: yellow for the first 4, red from 5 on.
 - The middle of the clock shows how far the counter is from the start, in
   the colour of the ring.
-- A third icon shows the factor: the distance of the counter from the
-  start divided by a divisor, rounded to the nearest whole number (an exact
-  half rounds towards zero). The divisor starts at 6 on every reset and loses
-  one for every 52 points of a budget of swipes, down to 1.
-  Tapping the icon sets the divisor to any whole number without touching the
-  counter.
-- A fourth icon is a mood face that follows the factor: neutral from -1 to
+- The factor is the distance of the counter from the start divided by a
+  divisor, rounded to the nearest whole number (an exact half rounds towards
+  zero). The divisor starts at 6 on every reset and loses one for every 52
+  points of a budget of swipes, down to 1.
+- A third icon is a mood face that follows the factor, which it wears as a
+  red badge: neutral from -1 to
   1, sadder at -2 and -3, angry from -4 down, happier at 2, 3 and 4, and
   dollar eyes from 5 up. Under the face, one star per point of the factor
   gone into the current mood.
@@ -34,8 +33,8 @@ you drive by swiping on the screen.
 - The red badge on the second dock icon is that budget of swipes: 52 for
   each unit of the divisor, so 312 after a reset. Every swipe in either
   direction takes one from it, plus one more for every five swipes.
-- The red badge on the third dock icon is the divisor. Tapping that icon,
-  like tapping the factor icon, sets the divisor.
+- The red badge on the third dock icon is the divisor. Tapping that icon
+  sets the divisor to any whole number without touching the counter.
 - The other icon drawn in the bottom row, a clock with two alarms, is
   decoration.
 - Every change gives a light haptic tap. The app makes no sound.

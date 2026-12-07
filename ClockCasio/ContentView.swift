@@ -72,17 +72,10 @@ struct ContentView: View {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 }
-                iconButton(slot: 2, in: geo.size) {
-                    divisorText = ""
-                    editingDivisor = true
-                }
-                // Two dock icons of the picture are the controls, each marked
-                // by a soft shadow. Phone leaves for the real Phone app while
-                // the counter keeps running; the last one picks another
-                // background picture, and a long press on it goes back to the
-                // bundled one.
-                dockBadge(counter.swipesLeft, column: 1, in: geo.size)
-                dockBadge(counter.divisor, column: 2, in: geo.size)
+                badge("\(counter.swipesLeft)", x: Self.dockIconX[1], y: Self.dockIconY, in: geo.size)
+                badge("\(counter.divisor)", x: Self.dockIconX[2], y: Self.dockIconY, in: geo.size)
+                badge(counter.factor < 0 ? "\u{2212}\(-counter.factor)" : "\(counter.factor)",
+                      x: Self.lastRowX[2], y: Self.lastRowY, in: geo.size)
                 // The third dock icon, whose badge is the divisor, changes it.
                 dockControl(column: 2, in: geo.size, marked: false) {
                     divisorText = ""
@@ -101,8 +94,8 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// The slots of the bottom row of icons, which the picture leaves empty.
-    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135, 0.8415]
+    /// First three slots of the bottom row of icons, which the picture leaves empty.
+    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135]
     private static let lastRowY: CGFloat = 0.702
     private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
@@ -116,9 +109,8 @@ struct ContentView: View {
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
     /// clock with two alarms, which is fixed decoration, a clock whose ring
-    /// shows the counter and resets it, the factor of the counter over its
-    /// divisor, which a tap lets the user change, and a mood face that
-    /// follows that factor.
+    /// shows the counter and resets it, and a mood face that follows the factor
+    /// of the counter over its divisor.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -136,11 +128,8 @@ struct ContentView: View {
             lcdIcon(side) { CounterClockFace(offset: counter.offset, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
             MoodFace(offset: counter.factor, side: side)
-                .position(x: left + scale * Self.lastRowX[3], y: y)
-            FactorFace(factor: counter.factor, side: side)
                 .position(x: left + scale * Self.lastRowX[2], y: y)
-            appName("Factor", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
-            appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowLabelY)
+            appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Temp", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
         }
@@ -201,15 +190,16 @@ struct ContentView: View {
             .position(x: left + scale * Self.lastRowX[slot], y: top + pictureHeight * Self.lastRowY)
     }
 
-    /// A red badge on a dock icon, like the ones of unread messages. The
-    /// one on the second icon covers the badge of the picture. Like the real
-    /// badges it keeps its right edge and grows to the left.
-    private func dockBadge(_ value: Int, column: Int, in size: CGSize) -> some View {
+    /// A red badge on the icon centred at `x`, `y` of the picture, like the
+    /// ones of unread messages. The one on the second dock icon covers the
+    /// badge of the picture. Like the real badges it keeps its right edge
+    /// and grows to the left.
+    private func badge(_ text: String, x: CGFloat, y: CGFloat, in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
         let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
         let height = scale * 0.0606, minWidth = scale * 0.0735
-        return Text("\(value)")
+        return Text(text)
             .font(.system(size: scale * 0.0405))
             .foregroundColor(.white)
             .fixedSize()
@@ -217,7 +207,7 @@ struct ContentView: View {
             .frame(minWidth: minWidth, minHeight: height, maxHeight: height)
             .background(Capsule().fill(Color(red: 0.92, green: 0.30, blue: 0.26)))
             .frame(width: scale * 0.3, alignment: .trailing)
-            .position(x: left + scale * (Self.dockIconX[column] + 0.1037 - 0.15), y: top + pictureHeight * 0.8874)
+            .position(x: left + scale * (x + 0.1037 - 0.15), y: top + pictureHeight * (y - 0.0331))
             .allowsHitTesting(false)
     }
 
