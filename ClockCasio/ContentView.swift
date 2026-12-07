@@ -81,7 +81,13 @@ struct ContentView: View {
                 // the counter keeps running; the last one picks another
                 // background picture, and a long press on it goes back to the
                 // bundled one.
-                swipesBadge(in: geo.size)
+                dockBadge(counter.swipesLeft, column: 1, in: geo.size)
+                dockBadge(counter.divisor, column: 2, in: geo.size)
+                // The third dock icon, whose badge is the divisor, changes it.
+                dockControl(column: 2, in: geo.size, marked: false) {
+                    divisorText = ""
+                    editingDivisor = true
+                }
                 dockControl(column: 0, in: geo.size) { openPhone() }
                 dockControl(column: 3, in: geo.size, onLongPress: {
                     try? FileManager.default.removeItem(at: Self.customBackgroundFile)
@@ -131,7 +137,7 @@ struct ContentView: View {
                 .position(x: left + scale * Self.lastRowX[1], y: y)
             MoodFace(offset: counter.factor, side: side)
                 .position(x: left + scale * Self.lastRowX[3], y: y)
-            FactorFace(factor: counter.factor, divisor: counter.divisor, side: side)
+            FactorFace(factor: counter.factor, side: side)
                 .position(x: left + scale * Self.lastRowX[2], y: y)
             appName("Factor", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
             appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowLabelY)
@@ -195,15 +201,15 @@ struct ContentView: View {
             .position(x: left + scale * Self.lastRowX[slot], y: top + pictureHeight * Self.lastRowY)
     }
 
-    /// The red badge on the second dock icon, drawn over the one of the
-    /// picture: the swipes left before the divisor is used up. Like the real
+    /// A red badge on a dock icon, like the ones of unread messages. The
+    /// one on the second icon covers the badge of the picture. Like the real
     /// badges it keeps its right edge and grows to the left.
-    private func swipesBadge(in size: CGSize) -> some View {
+    private func dockBadge(_ value: Int, column: Int, in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
         let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
         let height = scale * 0.0606, minWidth = scale * 0.0735
-        return Text("\(counter.swipesLeft)")
+        return Text("\(value)")
             .font(.system(size: scale * 0.0405))
             .foregroundColor(.white)
             .fixedSize()
@@ -211,13 +217,13 @@ struct ContentView: View {
             .frame(minWidth: minWidth, minHeight: height, maxHeight: height)
             .background(Capsule().fill(Color(red: 0.92, green: 0.30, blue: 0.26)))
             .frame(width: scale * 0.3, alignment: .trailing)
-            .position(x: left + scale * (0.4935 - 0.15), y: top + pictureHeight * 0.8874)
+            .position(x: left + scale * (Self.dockIconX[column] + 0.1037 - 0.15), y: top + pictureHeight * 0.8874)
             .allowsHitTesting(false)
     }
 
-    /// A tappable dock icon of the picture, with a soft shadow hugging its
-    /// edge to tell it apart from the icons that do nothing.
-    private func dockControl(column: Int, in size: CGSize, onLongPress: @escaping () -> Void = {},
+    /// A tappable dock icon of the picture, `marked` by a soft shadow hugging
+    /// its edge to tell it apart from the icons that do nothing.
+    private func dockControl(column: Int, in size: CGSize, marked: Bool = true, onLongPress: @escaping () -> Void = {},
                              action: @escaping () -> Void) -> some View {
         // The picture is scaled to fill and centred, like the Image above.
         let scale = max(size.width, size.height * Self.pictureRatio)
@@ -225,7 +231,7 @@ struct ContentView: View {
         let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
         let side = scale * Self.dockIconSide
         return RoundedRectangle(cornerRadius: side * 0.235, style: .continuous)
-            .stroke(Color.black.opacity(0.6), lineWidth: 3.5)
+            .stroke(Color.black.opacity(marked ? 0.6 : 0), lineWidth: 3.5)
             .blur(radius: 2.5)
             .frame(width: side, height: side)
             .padding(side * 0.15)

@@ -1,10 +1,9 @@
 import SwiftUI
 
 /// The factor of the counter: its distance from the start divided by a
-/// divisor, written large, with the divisor itself small above it.
+/// divisor, written large.
 struct FactorFace: View {
     let factor: Int
-    let divisor: Int
     let side: CGFloat
 
     /// The offset over the divisor, rounded to the nearest whole number,
@@ -20,20 +19,12 @@ struct FactorFace: View {
         ZStack {
             RoundedRectangle(cornerRadius: side * 0.235, style: .continuous)
                 .fill(LinearGradient(colors: [.white, Color(red: 0.88, green: 0.90, blue: 0.94)], startPoint: .top, endPoint: .bottom))
-            Text("\u{F7}\(divisor)")
-                .font(.system(size: side * 0.22, weight: .semibold).width(.condensed))
-                .foregroundColor(ink.opacity(0.6))
-                .lineLimit(1)
-                .minimumScaleFactor(0.4)
-                .frame(width: side * 0.8)
-                .offset(y: -side * 0.31)
             Text(factor < 0 ? "\u{2212}\(-factor)" : "\(factor)")
-                .font(.system(size: side * 0.6, weight: .heavy).width(.condensed))
+                .font(.system(size: side * 0.72, weight: .heavy).width(.condensed))
                 .foregroundColor(ink)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
-                .frame(width: side * 0.84, height: side * 0.6)
-                .offset(y: side * 0.1)
+                .frame(width: side * 0.84, height: side * 0.8)
         }
         .frame(width: side, height: side)
     }

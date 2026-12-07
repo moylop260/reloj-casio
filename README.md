@@ -34,6 +34,8 @@ you drive by swiping on the screen.
 - The red badge on the second dock icon is that budget of swipes: 52 for
   each unit of the divisor, so 312 after a reset. Every swipe in either
   direction takes one from it, plus one more for every five swipes.
+- The red badge on the third dock icon is the divisor. Tapping that icon,
+  like tapping the factor icon, sets the divisor.
 - The other icon drawn in the bottom row, a clock with two alarms, is
   decoration.
 - Every change gives a light haptic tap. The app makes no sound.
