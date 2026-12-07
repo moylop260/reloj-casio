@@ -78,8 +78,8 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// First three slots of the bottom row of icons, which the picture leaves empty.
-    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135]
+    /// First two slots of the bottom row of icons, which the picture leaves empty.
+    private static let lastRowX: [CGFloat] = [0.1564, 0.3855]
     private static let lastRowY: CGFloat = 0.702
     private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
@@ -93,9 +93,9 @@ struct ContentView: View {
     private static let lcdRed = Color(red: 0.85, green: 0.15, blue: 0.15)
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
-    /// Three home-screen sized icons in the empty bottom row of the picture:
-    /// one clock per alarm, which are fixed decoration, and a clock whose ring
-    /// shows the counter and resets it.
+    /// Two home-screen sized icons in the empty bottom row of the picture: a
+    /// clock with two alarms, which is fixed decoration, and a clock whose
+    /// ring shows the counter and resets it.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -103,15 +103,17 @@ struct ContentView: View {
         let side = scale * Self.dockIconSide
         let y = top + pictureHeight * Self.lastRowY
         return ZStack {
-            lcdIcon(side) { AlarmClockFace(fromHour: 2, toHour: 6, color: Self.lcdGreen, textColor: Self.darkGreen, side: side) }
-                .position(x: left + scale * Self.lastRowX[0], y: y)
-            lcdIcon(side) { AlarmClockFace(fromHour: 10, toHour: 1, color: Self.lcdRed, textColor: Self.darkRed, upsideDownBell: true, side: side) }
-                .position(x: left + scale * Self.lastRowX[1], y: y)
+            lcdIcon(side) {
+                AlarmClockFace(spans: [
+                    AlarmSpan(fromHour: 2, toHour: 6, color: Self.lcdGreen, bellColor: Self.darkGreen),
+                    AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed, bellColor: Self.darkRed, upsideDownBell: true),
+                ], side: side)
+            }
+            .position(x: left + scale * Self.lastRowX[0], y: y)
             lcdIcon(side) { CounterClockFace(offset: counter.count - VolumeCounter.initialValue, side: side) }
-                .position(x: left + scale * Self.lastRowX[2], y: y)
-            appName("Wake up", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
-            appName("Sleep", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
-            appName("Temp", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
+                .position(x: left + scale * Self.lastRowX[1], y: y)
+            appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
+            appName("Temp", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
         }
         .allowsHitTesting(false)
     }
@@ -175,7 +177,7 @@ struct ContentView: View {
                 counter.reset()
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             }
-            .position(x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowY)
+            .position(x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowY)
     }
 
     /// A tappable dock icon of the picture, with a soft shadow hugging its

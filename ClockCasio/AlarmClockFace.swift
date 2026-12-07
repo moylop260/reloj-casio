@@ -1,62 +1,55 @@
 import SwiftUI
 
-/// A small clock for one alarm, zoomed in on the part that matters: the span
-/// between two hours, tinted and numbered. The rest of the dial is cropped by
-/// the icon, and a bell sits on the centre of the clock.
-struct AlarmClockFace: View {
-    /// The ring is tinted clockwise from this hour to `toHour`.
+/// One alarm on the dial of `AlarmClockFace`: the ring is tinted clockwise
+/// from `fromHour` to `toHour`, and a bell of `bellColor` stands for it.
+struct AlarmSpan: Identifiable {
     let fromHour: Int
     let toHour: Int
     let color: Color
-    let textColor: Color
+    let bellColor: Color
     var upsideDownBell = false
+
+    var id: Int { fromHour }
+    var length: Int { (toHour - fromHour + 12) % 12 }
+}
+
+/// A small clock for a few alarms: each one is a tinted span of the ring with
+/// its hours written in white, and a bell in the middle.
+struct AlarmClockFace: View {
+    let spans: [AlarmSpan]
     let side: CGFloat
 
-    /// Ring radius and width, as fractions of the diameter of the dial.
-    private static let radius: CGFloat = 0.365
-    private static let band: CGFloat = 0.21
-    private var span: Int { (toHour - fromHour + 12) % 12 }
-
-    private func point(_ hour: Double) -> CGPoint {
-        let angle = (hour * 30 - 90) * .pi / 180
-        return CGPoint(x: Self.radius * cos(angle), y: Self.radius * sin(angle))
-    }
-
-    /// The box around the tinted span, in dial diameters from its centre.
-    private var spanBox: CGRect {
-        let points = stride(from: 0.0, through: Double(span), by: 0.25).map { point(Double(fromHour) + $0) }
-        let xs = points.map(\.x), ys = points.map(\.y)
-        return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
-            .insetBy(dx: -Self.band / 2, dy: -Self.band / 2)
-    }
+    private var radius: CGFloat { side * 0.365 }
+    private var band: CGFloat { side * 0.21 }
 
     var body: some View {
-        let box = spanBox
-        // The dial is as large as it can be with the whole span inside the icon.
-        let dial = side * 0.93 / max(box.width, box.height)
-        let radius = dial * Self.radius, band = dial * Self.band
         ZStack {
             Circle().stroke(Color.black.opacity(0.08), lineWidth: band)
                 .frame(width: radius * 2, height: radius * 2)
-            // Three o'clock is angle zero; each hour is 30 degrees clockwise.
-            Circle().trim(from: 0, to: CGFloat(span) / 12)
-                .stroke(color.opacity(0.9), style: StrokeStyle(lineWidth: band, lineCap: .round))
-                .frame(width: radius * 2, height: radius * 2)
-                .rotationEffect(.degrees(Double(fromHour) * 30 - 90))
-            ForEach(0...span, id: \.self) { step in
-                let hour = (fromHour + step - 1) % 12 + 1
-                let at = point(Double(hour))
-                Text("\(hour)")
-                    .font(.system(size: dial * 0.18, weight: .heavy).width(.condensed))
-                    .foregroundColor(.white)
-                    .offset(x: dial * at.x, y: dial * at.y)
+            ForEach(spans) { span in
+                // Three o'clock is angle zero; each hour is 30 degrees clockwise.
+                Circle().trim(from: 0, to: CGFloat(span.length) / 12)
+                    .stroke(span.color.opacity(0.9), style: StrokeStyle(lineWidth: band, lineCap: .round))
+                    .frame(width: radius * 2, height: radius * 2)
+                    .rotationEffect(.degrees(Double(span.fromHour) * 30 - 90))
             }
-            Image(systemName: "bell.fill").font(.system(size: dial * 0.17)).foregroundColor(textColor)
-                .scaleEffect(y: upsideDownBell ? -1 : 1)
+            ForEach(spans) { span in
+                ForEach(0...span.length, id: \.self) { step in
+                    let hour = (span.fromHour + step - 1) % 12 + 1
+                    let angle = (Double(hour) * 30 - 90) * .pi / 180
+                    Text("\(hour)")
+                        .font(.system(size: side * 0.18, weight: .heavy).width(.condensed))
+                        .foregroundColor(.white)
+                        .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
+                }
+            }
+            HStack(spacing: side * 0.02) {
+                ForEach(spans) { span in
+                    Image(systemName: "bell.fill").font(.system(size: side * 0.17)).foregroundColor(span.bellColor)
+                        .scaleEffect(y: span.upsideDownBell ? -1 : 1)
+                }
+            }
         }
-        .offset(x: -dial * box.midX, y: -dial * box.midY)
-        .frame(width: side, height: side)
-        .clipShape(RoundedRectangle(cornerRadius: side * 0.235, style: .continuous))
     }
 }
 
