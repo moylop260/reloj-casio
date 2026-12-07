@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A small clock for one alarm: the hour numbers in a ring, the span between
-/// two hours tinted, and a bell in the middle.
+/// A small clock for one alarm: a ring with the span between two hours
+/// tinted and numbered, and a bell in the middle.
 struct AlarmClockFace: View {
     /// The ring is tinted clockwise from this hour to `toHour`.
     let fromHour: Int
@@ -11,29 +11,30 @@ struct AlarmClockFace: View {
     var upsideDownBell = false
     let side: CGFloat
 
-    private let ink = Color(red: 0.10, green: 0.12, blue: 0.10)
-    private var radius: CGFloat { side * 0.385 }
+    private var radius: CGFloat { side * 0.365 }
+    private var band: CGFloat { side * 0.2 }
     private var span: Int { (toHour - fromHour + 12) % 12 }
 
     var body: some View {
         ZStack {
-            Circle().stroke(Color.black.opacity(0.08), lineWidth: side * 0.15)
+            Circle().stroke(Color.black.opacity(0.08), lineWidth: band)
                 .frame(width: radius * 2, height: radius * 2)
             // Three o'clock is angle zero; each hour is 30 degrees clockwise.
             Circle().trim(from: 0, to: CGFloat(span) / 12)
-                .stroke(color.opacity(0.9), style: StrokeStyle(lineWidth: side * 0.15, lineCap: .round))
+                .stroke(color.opacity(0.9), style: StrokeStyle(lineWidth: band, lineCap: .round))
                 .frame(width: radius * 2, height: radius * 2)
                 .rotationEffect(.degrees(Double(fromHour) * 30 - 90))
-            ForEach(1...12, id: \.self) { hour in
+            // Only the hours on the tinted span are written, white and as
+            // large as the ring allows.
+            ForEach(0...span, id: \.self) { step in
+                let hour = (fromHour + step - 1) % 12 + 1
                 let angle = (Double(hour) * 30 - 90) * .pi / 180
-                // The hours on the tinted span stand out: white and larger.
-                let tinted = (hour - fromHour + 12) % 12 <= span
                 Text("\(hour)")
-                    .font(.system(size: side * (tinted ? 0.125 : 0.095), weight: .heavy))
-                    .foregroundColor(tinted ? .white : ink)
+                    .font(.system(size: side * 0.165, weight: .heavy).width(.condensed))
+                    .foregroundColor(.white)
                     .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
             }
-            Image(systemName: "bell.fill").font(.system(size: side * 0.22)).foregroundColor(textColor)
+            Image(systemName: "bell.fill").font(.system(size: side * 0.2)).foregroundColor(textColor)
                 .scaleEffect(y: upsideDownBell ? -1 : 1)
         }
     }
