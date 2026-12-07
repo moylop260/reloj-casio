@@ -51,21 +51,13 @@ struct ContentView: View {
     // MARK: Watch
 
     private var watchMode: some View {
-        ZStack {
-            GeometryReader { geo in
-                WatchFace(count: counter.count, seconds: counter.seconds, width: geo.size.width - 24)
-                    .frame(width: geo.size.width - 24)
-                    .position(x: geo.size.width / 2, y: geo.size.height * 0.44)
-            }
-            VStack {
-                Spacer()
-                HStack(spacing: 30) {
-                    Button { hidden = true } label: { icon("eye.slash", .white) }
-                    Button { counter.reset(); UIImpactFeedbackGenerator(style: .light).impactOccurred() } label: { icon("arrow.counterclockwise", .white) }
-                    Button { counter.shutdown() } label: { icon("power", .red) }
-                }
-                .padding(.bottom, 40)
-            }
+        GeometryReader { geo in
+            WatchFace(count: counter.count, seconds: counter.seconds, width: geo.size.width - 24,
+                      onHide: { hidden = true },
+                      onPower: { counter.shutdown() },
+                      onReset: { counter.reset(); UINotificationFeedbackGenerator().notificationOccurred(.success) })
+                .frame(width: geo.size.width - 24)
+                .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
     }
 
@@ -121,15 +113,6 @@ struct ContentView: View {
             .contentShape(Rectangle())
             .onTapGesture(perform: action)
             .position(x: width * x, y: y)
-    }
-
-    private func icon(_ name: String, _ color: Color) -> some View {
-        Image(systemName: name)
-            .font(.system(size: 30, weight: .bold))
-            .foregroundColor(color)
-            .frame(width: 70, height: 70)
-            .background(Color.white.opacity(0.12))
-            .clipShape(Circle())
     }
 }
 

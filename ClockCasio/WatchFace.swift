@@ -24,6 +24,10 @@ struct WatchFace: View {
     let seconds: Int
     /// Full width available; every measure derives from it.
     let width: CGFloat
+    /// Actions of the HIDE, WR and RESET labels of the dial.
+    var onHide: () -> Void = {}
+    var onPower: () -> Void = {}
+    var onReset: () -> Void = {}
 
     private var u: CGFloat { width / 100 }
     private let lcd = Color(red: 0.74, green: 0.76, blue: 0.70)
@@ -128,17 +132,29 @@ struct WatchFace: View {
             }
             .padding(.horizontal, u * 2)
             blueLine
+            // The printed bottom row doubles as the controls of the app.
             HStack {
-                Text("WATER").foregroundColor(.white)
+                Text("HIDE").foregroundColor(.white)
+                    .padding(.vertical, u * 2).contentShape(Rectangle())
+                    .onTapGesture { onHide() }
                 Spacer()
-                Text("WR").italic().foregroundColor(red)
-                    .padding(.horizontal, u * 3).padding(.vertical, u * 0.6)
-                    .overlay(RoundedRectangle(cornerRadius: u * 2).stroke(blue, lineWidth: u * 0.6))
+                HStack(spacing: u) {
+                    Image(systemName: "power").font(.system(size: u * 3.4, weight: .heavy))
+                    Text("WR").italic()
+                }
+                .foregroundColor(red)
+                .padding(.horizontal, u * 3).padding(.vertical, u * 0.6)
+                .overlay(RoundedRectangle(cornerRadius: u * 2).stroke(blue, lineWidth: u * 0.6))
+                .padding(.vertical, u * 1.4).contentShape(Rectangle())
+                .onTapGesture { onPower() }
                 Spacer()
-                Text("RESIST").foregroundColor(.white)
+                Text("RESET").foregroundColor(.white)
+                    .padding(.vertical, u * 2).contentShape(Rectangle())
+                    .onTapGesture { onReset() }
             }
             .font(.system(size: u * 4.2, weight: .heavy))
             .padding(.horizontal, u * 3)
+            .padding(.vertical, -u * 1.4)
         }
         .padding(u * 3.5)
         .background(Color.black)
