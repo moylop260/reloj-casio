@@ -20,6 +20,7 @@ buttons.
   the colour of the ring.
 - A third icon is a mood face that follows the counter: neutral near the
   start, sadder from 5, 10 and 15 below, happier from 7, 14 and 18 above.
+  Under the face, one star per count gone into the current mood.
 - Past twelve counts in either direction the ring starts another turn, drawn
   in a darker shade over the full one.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
