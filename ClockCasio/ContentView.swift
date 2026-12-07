@@ -106,7 +106,7 @@ struct ContentView: View {
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
-    /// clock with two alarms, which is fixed decoration, a clock whose ring
+    /// clock with two alarms, which is fixed decoration, a thermometer that
     /// shows the counter and resets it, and a mood face that follows the factor
     /// of the counter over its divisor.
     private func lcdIcons(in size: CGSize) -> some View {
@@ -123,7 +123,7 @@ struct ContentView: View {
                 ], side: side)
             }
             .position(x: left + scale * Self.lastRowX[0], y: y)
-            lcdIcon(side) { CounterClockFace(offset: counter.offset, side: side) }
+            lcdIcon(side) { ThermometerFace(offset: counter.offset, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
             MoodFace(offset: counter.factor, side: side)
                 .position(x: left + scale * Self.lastRowX[2], y: y)

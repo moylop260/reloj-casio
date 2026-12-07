@@ -3,7 +3,7 @@
 A tiny iPhone tally counter that hides in plain sight.
 
 The app shows a picture of a home screen and draws three icons of its own in
-the empty bottom row. One of them is a clock whose ring is the counter, which
+the empty bottom row. One of them is a thermometer whose column is the counter, which
 you drive by swiping on the screen.
 
 ## Behaviour
@@ -11,12 +11,12 @@ you drive by swiping on the screen.
 - **Swipe up** adds 1, **swipe down** subtracts 1. A swipe to the left or
   to the right leaves the counter alone and only spends the budget of swipes
   described below.
-- Tapping the counter clock resets the counter.
-- Each count above the start tints one more hour of the clock ring clockwise
-  from twelve, in red. Each count below the start tints one more hour
-  anticlockwise, in blue.
-- The middle of the clock shows how far the counter is from the start as
-  degrees without a sign, red above the start and blue below it.
+- Tapping the thermometer resets the counter.
+- Each count above the start raises the column of the thermometer one step
+  over the middle of the tube, in red, and each count below the start lowers
+  it one step under the middle, in blue.
+- Next to the tube, how far the counter is from the start as degrees without
+  a sign, in the colour of the column.
 - The factor is the distance of the counter from the start divided by a
   divisor, rounded to the nearest whole number (an exact half rounds towards
   zero). The divisor starts at 6 on every reset and loses one for every 52
@@ -25,8 +25,8 @@ you drive by swiping on the screen.
   1, sadder at -2 and -3, angry from -4 down, happier at 2, 3 and 4, and
   star eyes from 5 up. Under the face, one star per point of the factor
   gone into the current mood.
-- Past twelve counts in either direction the ring starts another turn, drawn
-  in a darker shade over the full one.
+- Past twelve counts in either direction the column starts again from the
+  middle, in a darker shade.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to
