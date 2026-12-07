@@ -13,6 +13,8 @@ struct ContentView: View {
 
     /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
+    /// Briefly true after a reset, to bounce the simulated island.
+    @State private var pulse = false
 
     var body: some View {
         ZStack {
@@ -74,6 +76,7 @@ struct ContentView: View {
                 Image("Background").resizable().scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
                 SimulatedIsland(count: counter.count, seconds: counter.seconds)
+                    .scaleEffect(pulse ? 1.25 : 1, anchor: .top)
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
                 // Icons painted in the picture double as buttons: an invisible
@@ -83,7 +86,13 @@ struct ContentView: View {
                 hitArea(geo.size.width, x: Self.phoneIconX, y: dockY) { hidden = false }
                 hitArea(geo.size.width, x: Self.messagesIconX, y: dockY) {
                     counter.reset()
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    // A double tap in the hand and a bounce of the island tell
+                    // the reset apart from a normal count.
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    withAnimation(.easeOut(duration: 0.15)) { pulse = true }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
+                    }
                 }
             }
         }
