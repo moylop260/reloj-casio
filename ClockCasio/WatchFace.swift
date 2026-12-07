@@ -33,6 +33,7 @@ struct WatchFace: View {
     private let blue = Color(red: 0.18, green: 0.36, blue: 0.75)
     private let gold = Color(red: 0.93, green: 0.74, blue: 0.20)
     private let red = Color(red: 0.85, green: 0.15, blue: 0.15)
+    private let green = Color(red: 0.05, green: 0.50, blue: 0.15)
 
     var body: some View {
         ZStack {
@@ -46,7 +47,7 @@ struct WatchFace: View {
     // MARK: Strap and case
 
     private var strap: some View {
-        VStack(spacing: u * 5) {
+        VStack(spacing: u * 9.8) {
             ForEach(0..<16, id: \.self) { _ in
                 Capsule().fill(Color.black.opacity(0.55)).frame(width: u * 34, height: u * 0.8)
             }
@@ -98,8 +99,15 @@ struct WatchFace: View {
             }
             .padding(.horizontal, u * 2)
             VStack(alignment: .leading, spacing: u * 1.5) {
-                Text("UTC").font(.system(size: u * 4, weight: .bold, design: .monospaced)).foregroundColor(ink)
-                LCDTime(count: count, seconds: seconds, unit: u * 0.82)
+                HStack(spacing: u * 3) {
+                    Text("UTC").foregroundColor(ink)
+                    Spacer()
+                    Text("-25°").foregroundColor(red)
+                    Text("+37°").foregroundColor(green)
+                }
+                .font(.system(size: u * 4.4, weight: .heavy, design: .monospaced))
+                LCDTime(count: count, seconds: seconds, unit: u * 0.92)
+                    .frame(maxWidth: .infinity)
             }
             .padding(.horizontal, u * 3.5)
             .padding(.vertical, u * 3)
