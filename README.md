@@ -71,6 +71,26 @@ xcodebuild -project ClockCasio.xcodeproj -scheme ClockCasio \
   DEVELOPMENT_TEAM=<your team id> build
 ```
 
+## Android
+
+The `android` directory holds the same app for Android, drawn on a plain
+`View` with no libraries. It behaves like the iPhone app, except that the
+first dock icon opens the dialer through the public `ACTION_DIAL` intent.
+
+Add your own home-screen screenshot as
+`android/app/src/main/assets/background.jpg`; it is not part of this
+repository either. The positions of the icons, as fractions of the picture,
+are constants at the end of `HomeView.kt`.
+
+Requires the Android SDK (platform 36) and a JDK 17 or later; Android 11 or
+later on the phone.
+
+```sh
+cd android
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
 This is a personal side-loaded app. Opening the Phone app relies on a private
 system call, which is not App Store friendly.
 

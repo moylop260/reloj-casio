@@ -1,0 +1,5 @@
+.gradle/
+build/
+local.properties
+# Background picture: the user's own home-screen screenshot, kept local
+app/src/main/assets/background.jpg
