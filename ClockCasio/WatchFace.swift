@@ -103,7 +103,6 @@ struct WatchFace: View {
             VStack(alignment: .leading, spacing: u * 1.5) {
                 HStack(alignment: .bottom, spacing: u * 2) {
                     HStack(spacing: u * 1.5) {
-                        Image(systemName: "bell.fill").font(.system(size: u * 2.6)).foregroundColor(ink)
                         alarm("2:06am", darkGreen)
                         alarm("10:01pm", darkRed)
                     }
@@ -156,8 +155,11 @@ struct WatchFace: View {
     }
 
     private func alarm(_ text: String, _ color: Color) -> some View {
-        Text(text).font(.system(size: u * 3.4, weight: .heavy, design: .monospaced))
-            .foregroundColor(color).lineLimit(1).fixedSize()
+        HStack(spacing: u * 0.6) {
+            Image(systemName: "bell.fill").font(.system(size: u * 2.4)).foregroundColor(ink)
+            Text(text).font(.system(size: u * 3.4, weight: .heavy, design: .monospaced)).foregroundColor(color)
+        }
+        .lineLimit(1).fixedSize()
     }
 
     private var blueLine: some View {
