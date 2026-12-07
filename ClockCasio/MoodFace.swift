@@ -11,8 +11,8 @@ struct MoodFace: View {
 
     /// Where each mood starts, from the saddest to the happiest, with its face.
     private static let stages: [(from: Int, face: String)] = [
-        (Int.min, "\u{1F62D}"),  // crying loudly
-        (-14, "\u{1F622}"),      // crying
+        (Int.min, "\u{1F621}"),  // angry
+        (-14, "\u{1F62D}"),      // crying loudly
         (-9, "\u{1F641}"),       // slightly frowning
         (-4, "\u{1F610}"),       // neutral
         (7, "\u{1F642}"),        // slightly smiling
