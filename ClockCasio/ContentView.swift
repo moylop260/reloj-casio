@@ -70,9 +70,13 @@ struct ContentView: View {
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
                 lcdIcons(in: geo.size)
-                // Three dock icons of the picture are the controls. Each keeps
-                // its own artwork and gets a small corner badge. The first
-                // icon of the dock is left alone.
+                // Dock icons of the picture are the controls. Each keeps its
+                // own artwork; three of them get a small corner badge.
+                // Phone, without a badge: leaves for the real Phone app. The
+                // counter keeps running behind, in the real island.
+                dockControl(nil, column: 0, in: geo.size) {
+                    if let url = URL(string: "mobilephone://") { UIApplication.shared.open(url) }
+                }
                 dockControl("power", glyph: .white, fill: Self.red, column: 1, in: geo.size) { counter.shutdown() }
                 dockControl("arrow.counterclockwise", glyph: Self.blue, fill: .white, column: 2, in: geo.size) {
                     counter.reset()
@@ -172,9 +176,9 @@ struct ContentView: View {
         .lineLimit(1).fixedSize()
     }
 
-    /// A tappable dock icon of the picture with a notification-style badge
-    /// on its top-right corner, where iOS draws the unread count.
-    private func dockControl(_ symbol: String, glyph: Color, fill: Color, column: Int, in size: CGSize,
+    /// A tappable dock icon of the picture, optionally with a notification-style
+    /// badge on its top-right corner, where iOS draws the unread count.
+    private func dockControl(_ symbol: String?, glyph: Color = .clear, fill: Color = .clear, column: Int, in size: CGSize,
                              onLongPress: @escaping () -> Void = {}, action: @escaping () -> Void) -> some View {
         // The picture is scaled to fill and centred, like the Image above.
         let scale = max(size.width, size.height * Self.pictureRatio)
@@ -191,12 +195,14 @@ struct ContentView: View {
                 .onTapGesture(perform: action)
                 .onLongPressGesture(minimumDuration: 1, perform: onLongPress)
                 .position(x: iconX, y: iconY)
-            Circle().fill(fill)
-                .frame(width: badge, height: badge)
-                .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
-                .overlay(Image(systemName: symbol).font(.system(size: badge * 0.56, weight: .bold)).foregroundColor(glyph))
-                .position(x: iconX + scale * Self.badgeOffsetX, y: top + pictureHeight * Self.badgeY)
-                .allowsHitTesting(false)
+            if let symbol {
+                Circle().fill(fill)
+                    .frame(width: badge, height: badge)
+                    .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
+                    .overlay(Image(systemName: symbol).font(.system(size: badge * 0.56, weight: .bold)).foregroundColor(glyph))
+                    .position(x: iconX + scale * Self.badgeOffsetX, y: top + pictureHeight * Self.badgeY)
+                    .allowsHitTesting(false)
+            }
         }
     }
 }
