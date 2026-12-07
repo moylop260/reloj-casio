@@ -100,6 +100,10 @@ struct WatchFace: View {
             .padding(.horizontal, u * 2)
             VStack(alignment: .leading, spacing: u * 1.5) {
                 HStack(spacing: u * 3) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        mark("02:06", "arrow.up")
+                        mark("10:01", "arrow.down")
+                    }
                     Spacer()
                     Text("-25°").foregroundColor(red)
                     Text("+37°").foregroundColor(green)
@@ -138,6 +142,14 @@ struct WatchFace: View {
         .background(Color.black)
         .cornerRadius(u * 7)
         .overlay(RoundedRectangle(cornerRadius: u * 7).inset(by: u * 1.2).stroke(blue, lineWidth: u * 0.9))
+    }
+
+    private func mark(_ text: String, _ symbol: String) -> some View {
+        HStack(spacing: u) {
+            Text(text).font(.system(size: u * 3.6, weight: .heavy, design: .monospaced))
+            Image(systemName: symbol).font(.system(size: u * 2.4, weight: .heavy))
+        }
+        .foregroundColor(ink)
     }
 
     private var blueLine: some View {

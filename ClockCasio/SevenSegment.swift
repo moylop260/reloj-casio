@@ -6,6 +6,8 @@ struct SevenSegmentDigit: View {
     let digit: Int
     var on = Color(red: 0.10, green: 0.12, blue: 0.10)
     var off = Color.black.opacity(0.06)
+    /// Segment thickness as a fraction of the digit width.
+    var thickness: CGFloat = 0.2
 
     // Segments a...g for each digit 0...9.
     private static let map: [[Bool]] = [
@@ -24,7 +26,7 @@ struct SevenSegmentDigit: View {
     var body: some View {
         Canvas { ctx, size in
             let w = size.width, h = size.height
-            let t = w * 0.2, gap = t * 0.12, half = h / 2
+            let t = w * thickness, gap = t * 0.12, half = h / 2
             let lit = Self.map[max(0, min(9, digit))]
             func horizontal(_ y: CGFloat) -> Path {
                 var p = Path()
@@ -73,6 +75,16 @@ struct LCDTime: View {
     let seconds: Int
     let unit: CGFloat
 
+    /// The last two counter digits turn faintly green from 37 up and faintly
+    /// red from 25 down, echoing the +37 and -25 readings on the dial.
+    private var minutes: Int { count % 100 }
+    private var highlighted: Bool { minutes >= 37 || minutes <= 25 }
+    private var minuteColor: Color {
+        if minutes >= 37 { return Color(red: 0.05, green: 0.27, blue: 0.10) }
+        if minutes <= 25 { return Color(red: 0.42, green: 0.08, blue: 0.08) }
+        return Color(red: 0.10, green: 0.12, blue: 0.10)
+    }
+
     var body: some View {
         HStack(alignment: .bottom, spacing: unit * 1.6) {
             big(count / 1000 % 10)
@@ -81,8 +93,8 @@ struct LCDTime: View {
                 dot; dot
             }
             .frame(height: unit * 20)
-            big(count / 10 % 10)
-            big(count % 10)
+            big(count / 10 % 10, minuteColor, highlighted)
+            big(count % 10, minuteColor, highlighted)
             small(seconds / 10 % 10)
             small(seconds % 10)
         }
@@ -91,6 +103,8 @@ struct LCDTime: View {
     private var dot: some View {
         Rectangle().fill(Color(red: 0.10, green: 0.12, blue: 0.10)).frame(width: unit * 2, height: unit * 2)
     }
-    private func big(_ d: Int) -> some View { SevenSegmentDigit(digit: d).frame(width: unit * 11, height: unit * 20) }
+    private func big(_ d: Int, _ color: Color = Color(red: 0.10, green: 0.12, blue: 0.10), _ bold: Bool = false) -> some View {
+        SevenSegmentDigit(digit: d, on: color, thickness: bold ? 0.25 : 0.2).frame(width: unit * 11, height: unit * 20)
+    }
     private func small(_ d: Int) -> some View { SevenSegmentDigit(digit: d).frame(width: unit * 7, height: unit * 12.5) }
 }
