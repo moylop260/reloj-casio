@@ -24,7 +24,7 @@ you drive by swiping on the screen.
   points of a budget of swipes, down to 1.
 - A third icon is a mood face that follows the factor: neutral from -1 to
   1, sadder at -2 and -3, angry from -4 down, happier at 2, 3 and 4, and
-  dollar eyes from 5 up. Under the face, one star per point of the factor
+  star eyes from 5 up. Under the face, one star per point of the factor
   gone into the current mood.
 - Past twelve counts in either direction the ring starts another turn, drawn
   in a darker shade over the full one.

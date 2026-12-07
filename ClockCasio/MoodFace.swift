@@ -17,9 +17,9 @@ struct MoodFace: View {
         (-2, "\u{1F641}"),       // slightly frowning
         (-1, "\u{1F610}"),       // neutral
         (2, "\u{1F642}"),        // slightly smiling
-        (3, "\u{1F604}"),        // grinning
-        (4, "\u{1F601}"),        // beaming
-        (5, "\u{1F911}"),        // money-mouth, dollar eyes
+        (3, "\u{1F60A}"),        // smiling with smiling eyes
+        (4, "\u{1F604}"),        // grinning with smiling eyes
+        (5, "\u{1F929}"),        // star-struck
     ]
 
     private var stage: Int { Self.stages.lastIndex { offset >= $0.from }! }
