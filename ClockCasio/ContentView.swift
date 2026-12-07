@@ -8,6 +8,8 @@ struct ContentView: View {
     @State private var customBackground = UIImage(contentsOfFile: ContentView.customBackgroundFile.path)
     @State private var picking = false
     @State private var picked: PhotosPickerItem?
+    @State private var editingDivisor = false
+    @State private var divisorText = ""
 
     private static let customBackgroundFile = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("picked-background.jpg")
@@ -30,6 +32,15 @@ struct ContentView: View {
                 try? image.jpegData(compressionQuality: 0.97)?.write(to: Self.customBackgroundFile)
                 customBackground = image
             }
+        }
+        .alert("Factor", isPresented: $editingDivisor) {
+            TextField("\(Counter.initialDivisor)", text: $divisorText).keyboardType(.numberPad)
+            Button("OK") {
+                if let value = Int(divisorText.trimmingCharacters(in: .whitespaces)) { counter.setDivisor(value) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Divide the counter by")
         }
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .bottom)
@@ -57,7 +68,14 @@ struct ContentView: View {
                     .resizable().interpolation(.high).scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
                 lcdIcons(in: geo.size)
-                resetButton(in: geo.size)
+                iconButton(slot: 1, in: geo.size) {
+                    counter.reset()
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                }
+                iconButton(slot: 3, in: geo.size) {
+                    divisorText = ""
+                    editingDivisor = true
+                }
                 // Two dock icons of the picture are the controls, each marked
                 // by a soft shadow. Phone leaves for the real Phone app while
                 // the counter keeps running; the last one picks another
@@ -76,8 +94,8 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// First three slots of the bottom row of icons, which the picture leaves empty.
-    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135]
+    /// The slots of the bottom row of icons, which the picture leaves empty.
+    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135, 0.8415]
     private static let lastRowY: CGFloat = 0.702
     private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
@@ -91,8 +109,9 @@ struct ContentView: View {
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
     /// clock with two alarms, which is fixed decoration, a clock whose ring
-    /// shows the counter and resets it, and a mood face that follows the
-    /// counter.
+    /// shows the counter and resets it, a mood face that follows the
+    /// counter, and the factor of the counter over its divisor, which a tap
+    /// lets the user change.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -111,6 +130,9 @@ struct ContentView: View {
                 .position(x: left + scale * Self.lastRowX[1], y: y)
             MoodFace(offset: counter.offset, side: side)
                 .position(x: left + scale * Self.lastRowX[2], y: y)
+            FactorFace(factor: counter.factor, divisor: counter.divisor, side: side)
+                .position(x: left + scale * Self.lastRowX[3], y: y)
+            appName("Factor", scale, x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowLabelY)
             appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Temp", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
@@ -159,9 +181,8 @@ struct ContentView: View {
         }
     }
 
-    /// An invisible button over the counter clock icon: a tap resets the
-    /// counter, with a success haptic to confirm it.
-    private func resetButton(in size: CGSize) -> some View {
+    /// An invisible button over one of the icons of the bottom row.
+    private func iconButton(slot: Int, in size: CGSize, action: @escaping () -> Void) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
         let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
@@ -169,11 +190,8 @@ struct ContentView: View {
         return Color.clear
             .frame(width: side * 1.25, height: side * 1.25)
             .contentShape(Rectangle())
-            .onTapGesture {
-                counter.reset()
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
-            }
-            .position(x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowY)
+            .onTapGesture(perform: action)
+            .position(x: left + scale * Self.lastRowX[slot], y: top + pictureHeight * Self.lastRowY)
     }
 
     /// A tappable dock icon of the picture, with a soft shadow hugging its

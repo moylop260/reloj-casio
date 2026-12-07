@@ -2,7 +2,7 @@
 
 A tiny iPhone tally counter that hides in plain sight.
 
-The app shows a picture of a home screen and draws three icons of its own in
+The app shows a picture of a home screen and draws four icons of its own in
 the empty bottom row. One of them is a clock whose ring is the counter, which
 you drive by swiping on the screen.
 
@@ -18,6 +18,12 @@ you drive by swiping on the screen.
 - A third icon is a mood face that follows the counter: neutral near the
   start, sadder from 5, 10 and 15 below, happier from 7, 14 and 18 above.
   Under the face, one star per count gone into the current mood.
+- A fourth icon shows the factor: the distance of the counter from the
+  start divided by a divisor, rounded to the nearest whole number (an exact
+  half rounds towards zero). The divisor starts at 6 on every reset and loses
+  one for every 62 swipes in either direction (52 plus 20%), down to 1.
+  Tapping the icon sets the divisor to any whole number without touching the
+  counter.
 - Past twelve counts in either direction the ring starts another turn, drawn
   in a darker shade over the full one.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
