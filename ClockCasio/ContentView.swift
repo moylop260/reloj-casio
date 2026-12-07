@@ -113,8 +113,8 @@ struct ContentView: View {
             appName("Temp", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
             lcdIcon(side) {
                 VStack(spacing: side * 0.06) {
-                    temperatureLine("MIN", "-25°", Self.lcdRed, side)
-                    temperatureLine("MAX", "+37°", Self.lcdGreen, side)
+                    temperatureLine("MIN", "-5°", Self.lcdRed, side)
+                    temperatureLine("MAX", "+7°", Self.lcdGreen, side)
                 }
             }
             .position(x: left + scale * Self.lastRowX[2], y: y)
