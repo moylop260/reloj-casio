@@ -138,6 +138,15 @@ struct CounterClockFace: View {
                 .rotationEffect(.degrees(offset > 0 ? 90 : offset < 0 ? -90 : 0))
             Capsule().fill(handColor).frame(width: side * 0.06, height: side * 0.17).offset(y: -side * 0.085)
             Circle().fill(handColor).frame(width: side * 0.09, height: side * 0.09)
+            // How far the counter is from the start, in the half of the dial
+            // the hands never cross.
+            Text("\(abs(offset))")
+                .font(.system(size: side * 0.3, weight: .heavy).width(.condensed))
+                .foregroundColor(handColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.4)
+                .frame(width: side * 0.36, height: side * 0.25)
+                .offset(y: side * 0.175)
         }
     }
 }
