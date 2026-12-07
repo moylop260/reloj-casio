@@ -83,9 +83,10 @@ struct ContentView: View {
                 // hit area sits right on top of each one.
                 let pictureHeight = geo.size.width / Self.pictureRatio
                 let dockY = pictureHeight * Self.dockIconY - (pictureHeight - geo.size.height) / 2
-                // Phone: back to the watch. Safari: reset. Messages: power off.
-                hitArea(geo.size.width, x: Self.phoneIconX, y: dockY) { hidden = false }
-                hitArea(geo.size.width, x: Self.safariIconX, y: dockY) {
+                // The app's own buttons, drawn over the first three dock icons
+                // in the colours of the icon each one covers.
+                dockButton("eye", glyph: .white, fill: Self.green, geo.size.width, x: Self.phoneIconX, y: dockY) { hidden = false }
+                dockButton("arrow.counterclockwise", glyph: Self.blue, fill: [.white, Color(white: 0.93)], geo.size.width, x: Self.safariIconX, y: dockY) {
                     counter.reset()
                     // A double tap in the hand and a bounce of the island tell
                     // the reset apart from a normal count.
@@ -95,20 +96,24 @@ struct ContentView: View {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
                     }
                 }
-                hitArea(geo.size.width, x: Self.messagesIconX, y: dockY) { counter.shutdown() }
+                dockButton("power", glyph: .white, fill: Self.green, geo.size.width, x: Self.messagesIconX, y: dockY) { counter.shutdown() }
             }
         }
         .ignoresSafeArea()
     }
 
-    /// An invisible button over an icon of the picture, with a soft black
-    /// shadow hugging its edge so it stands out slightly.
-    private func hitArea(_ width: CGFloat, x: CGFloat, y: CGFloat, action: @escaping () -> Void) -> some View {
-        RoundedRectangle(cornerRadius: width * 0.037)
-            .stroke(Color.black.opacity(0.5), lineWidth: 3)
-            .blur(radius: 2)
-            .frame(width: width * 0.164, height: width * 0.164)
-            .padding(width * 0.02)
+    private static let green = [Color(red: 0.40, green: 0.90, blue: 0.45), Color(red: 0.08, green: 0.72, blue: 0.25)]
+    private static let blue = Color(red: 0.10, green: 0.50, blue: 0.95)
+
+    /// A button shaped and coloured like a home-screen icon, placed exactly
+    /// over one of the dock icons of the picture.
+    private func dockButton(_ symbol: String, glyph: Color, fill: [Color], _ width: CGFloat, x: CGFloat, y: CGFloat,
+                            action: @escaping () -> Void) -> some View {
+        RoundedRectangle(cornerRadius: width * 0.038, style: .continuous)
+            .fill(LinearGradient(colors: fill, startPoint: .top, endPoint: .bottom))
+            .frame(width: width * 0.168, height: width * 0.168)
+            .overlay(Image(systemName: symbol).font(.system(size: width * 0.085, weight: .bold)).foregroundColor(glyph))
+            .padding(width * 0.015)
             .contentShape(Rectangle())
             .onTapGesture(perform: action)
             .position(x: width * x, y: y)
