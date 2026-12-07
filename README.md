@@ -13,10 +13,10 @@ you drive by swiping on the screen.
   described below.
 - Tapping the thermometer resets the counter.
 - Each count above the start raises the column of the thermometer one step
-  over the middle of the tube, in red, and each count below the start lowers
-  it one step under the middle, in blue.
-- Next to the tube, how far the counter is from the start as degrees without
-  a sign, in the colour of the column.
+  over the middle of the tube, and each count below the start lowers it one
+  step under the middle. Twelve counts away the column reaches the end of
+  the tube and stays there.
+- Next to the tube, how far the counter is from the start as signed degrees.
 - The factor is the distance of the counter from the start divided by a
   divisor, rounded to the nearest whole number (an exact half rounds towards
   zero). The divisor starts at 6 on every reset and loses one for every 52
@@ -25,8 +25,6 @@ you drive by swiping on the screen.
   1, sadder at -2 and -3, angry from -4 down, happier at 2, 3 and 4, and
   star eyes from 5 up. Under the face, one star per point of the factor
   gone into the current mood.
-- Past twelve counts in either direction the column starts again from the
-  middle, in a darker shade.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to
