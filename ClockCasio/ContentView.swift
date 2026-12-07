@@ -116,8 +116,8 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// Last two slots of the bottom row of icons.
-    private static let lastRowX: [CGFloat] = [0.6135, 0.8426]
+    /// Last three slots of the bottom row of icons.
+    private static let lastRowX: [CGFloat] = [0.3855, 0.6135, 0.8426]
     private static let lastRowY: CGFloat = 0.702
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
     private static let dockIconY: CGFloat = 0.9205
@@ -133,9 +133,9 @@ struct ContentView: View {
     private static let lcdRed = Color(red: 0.85, green: 0.15, blue: 0.15)
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
-    /// Two home-screen sized icons in the last two slots of the picture, with
-    /// the fixed readings of the watch LCD: the alarms and the MIN and MAX
-    /// temperatures. They are decoration only and do nothing.
+    /// Three home-screen sized icons in the last slots of the picture, with
+    /// the fixed readings of the watch LCD: one clock per alarm and the MIN
+    /// and MAX temperatures. They are decoration only and do nothing.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -143,20 +143,17 @@ struct ContentView: View {
         let side = scale * Self.dockIconSide
         let y = top + pictureHeight * Self.lastRowY
         return ZStack {
-            lcdIcon(side) {
-                VStack(alignment: .leading, spacing: side * 0.10) {
-                    alarmLine("2:06am", Self.darkGreen, side)
-                    alarmLine("10:01pm", Self.darkRed, side, upsideDown: true)
-                }
-            }
-            .position(x: left + scale * Self.lastRowX[0], y: y)
+            lcdIcon(side) { AlarmClockFace(time: "2:06", period: "am", fromHour: 2, toHour: 6, color: Self.lcdGreen, textColor: Self.darkGreen, side: side) }
+                .position(x: left + scale * Self.lastRowX[0], y: y)
+            lcdIcon(side) { AlarmClockFace(time: "10:01", period: "pm", fromHour: 10, toHour: 1, color: Self.lcdRed, textColor: Self.darkRed, upsideDownBell: true, side: side) }
+                .position(x: left + scale * Self.lastRowX[1], y: y)
             lcdIcon(side) {
                 VStack(spacing: side * 0.06) {
                     temperatureLine("MIN", "-25°", Self.lcdRed, side)
                     temperatureLine("MAX", "+37°", Self.lcdGreen, side)
                 }
             }
-            .position(x: left + scale * Self.lastRowX[1], y: y)
+            .position(x: left + scale * Self.lastRowX[2], y: y)
         }
         .allowsHitTesting(false)
     }
@@ -166,15 +163,6 @@ struct ContentView: View {
             .fill(Self.lcd)
             .frame(width: side, height: side)
             .overlay(content())
-    }
-
-    private func alarmLine(_ text: String, _ color: Color, _ side: CGFloat, upsideDown: Bool = false) -> some View {
-        HStack(spacing: side * 0.03) {
-            Image(systemName: "bell.fill").font(.system(size: side * 0.13)).foregroundColor(Self.ink)
-                .scaleEffect(y: upsideDown ? -1 : 1)
-            Text(text).font(.system(size: side * 0.185, weight: .heavy, design: .monospaced)).foregroundColor(color)
-        }
-        .lineLimit(1).fixedSize()
     }
 
     private func temperatureLine(_ label: String, _ value: String, _ color: Color, _ side: CGFloat) -> some View {
