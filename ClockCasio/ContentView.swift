@@ -117,10 +117,9 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// Centre and side of the 3x3 block of icons painted out of the picture.
-    private static let emptySlot = CGPoint(x: 0.614, y: 0.5885)
-    private static let casioSide: CGFloat = 0.611          // of the width
-    private static let emptySlotLabelY: CGFloat = 0.754
+    /// Centre and side of the 4x4 block of icons painted out of the picture.
+    private static let emptySlot = CGPoint(x: 0.4995, y: 0.5318)
+    private static let casioSide: CGFloat = 0.84           // of the width
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
     private static let dockIconY: CGFloat = 0.9205
     private static let dockIconSide: CGFloat = 0.154      // of the width
@@ -128,26 +127,18 @@ struct ContentView: View {
     private static let badgeY: CGFloat = 0.8875
     private static let badgeSide: CGFloat = 0.072         // of the width
 
-    /// The app's own icon and name, drawn over the 3x3 block of icons
-    /// painted out of the picture. It is decoration only and does nothing.
+    /// The app's own icon, drawn over the 4x4 block of icons painted out of
+    /// the picture. It is decoration only and does nothing.
     private func casioIcon(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
         let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
         let side = scale * Self.casioSide
-        return ZStack {
-            Image("CasioIcon").resizable().interpolation(.high)
-                .frame(width: side, height: side)
-                .clipShape(RoundedRectangle(cornerRadius: side * 0.14, style: .continuous))
-                .position(x: left + scale * Self.emptySlot.x, y: top + pictureHeight * Self.emptySlot.y)
-            Text("Reloj Casio")
-                .font(.system(size: scale * 0.0315, weight: .regular))
-                .foregroundColor(.white)
-                .shadow(color: .black.opacity(0.35), radius: 2)
-                .fixedSize()
-                .position(x: left + scale * Self.emptySlot.x, y: top + pictureHeight * Self.emptySlotLabelY)
-        }
-        .allowsHitTesting(false)
+        return Image("CasioIcon").resizable().interpolation(.high)
+            .frame(width: side, height: side)
+            .clipShape(RoundedRectangle(cornerRadius: side * 0.12, style: .continuous))
+            .position(x: left + scale * Self.emptySlot.x, y: top + pictureHeight * Self.emptySlot.y)
+            .allowsHitTesting(false)
     }
 
     /// A tappable dock icon of the picture with a notification-style badge
