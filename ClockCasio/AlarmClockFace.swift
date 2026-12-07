@@ -137,12 +137,12 @@ struct CounterClockFace: View {
             }
             // How far the counter is from the start, filling the dial, in
             // a darker shade of the colour of the ring.
-            Text("\(abs(offset))")
+            Text(offset > 0 ? "+\(offset)" : offset < 0 ? "\u{2212}\(-offset)" : "0")
                 .font(.system(size: side * 0.5, weight: .heavy).width(.condensed))
                 .foregroundColor(numberColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
-                .frame(width: side * 0.5, height: side * 0.5)
+                .frame(width: side * 0.52, height: side * 0.5)
         }
     }
 }
