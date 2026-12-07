@@ -60,10 +60,11 @@ struct AlarmClockFace: View {
     }
 }
 
-/// The counter as a clock that reads twelve o'clock at the start. Each count above
-/// the starting value tints one more hour of the ring clockwise from twelve,
-/// and each count below it one more hour anticlockwise. Past twelve counts the
-/// ring starts another turn, drawn darker over the full one.
+/// The counter as a clock dial without hands. Each count above the starting
+/// value tints one more hour of the ring clockwise from twelve, and each count
+/// below it one more hour anticlockwise. Past twelve counts the ring starts
+/// another turn, drawn darker over the full one. The distance from the start
+/// is written large in the middle.
 struct CounterClockFace: View {
     /// Counts above (positive) or below (negative) the starting value.
     let offset: Int
@@ -105,10 +106,12 @@ struct CounterClockFace: View {
         return Color(red: 0.88, green: 0.66, blue: 0.0)
     }
 
-    private var handColor: Color {
-        if offset > 0 { return Color(red: 0.04, green: 0.42, blue: 0.12) }
-        if offset < 0 { return Color(red: 0.72, green: 0.10, blue: 0.10) }
-        return ink
+    /// Same thresholds as the ring, dark enough to read on the dial.
+    private var numberColor: Color {
+        if offset == 0 { return ink }
+        if offset >= 7 { return Color(red: 0.04, green: 0.42, blue: 0.12) }
+        if offset <= -5 { return Color(red: 0.72, green: 0.10, blue: 0.10) }
+        return Color(red: 0.72, green: 0.50, blue: 0.0)
     }
 
     var body: some View {
@@ -132,21 +135,14 @@ struct CounterClockFace: View {
                     .foregroundColor(isOnDarkArc(hour) ? .white : ink)
                     .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
             }
-            // The hands tell the direction: 12:00 at the start, 12:15 in
-            // green above it and 12:45 in red below it.
-            Capsule().fill(handColor).frame(width: side * 0.035, height: side * 0.26).offset(y: -side * 0.13)
-                .rotationEffect(.degrees(offset > 0 ? 90 : offset < 0 ? -90 : 0))
-            Capsule().fill(handColor).frame(width: side * 0.06, height: side * 0.17).offset(y: -side * 0.085)
-            Circle().fill(handColor).frame(width: side * 0.09, height: side * 0.09)
-            // How far the counter is from the start, in the half of the dial
-            // the hands never cross.
+            // How far the counter is from the start, filling the dial, in
+            // a darker shade of the colour of the ring.
             Text("\(abs(offset))")
-                .font(.system(size: side * 0.3, weight: .heavy).width(.condensed))
-                .foregroundColor(handColor)
+                .font(.system(size: side * 0.5, weight: .heavy).width(.condensed))
+                .foregroundColor(numberColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
-                .frame(width: side * 0.36, height: side * 0.25)
-                .offset(y: side * 0.175)
+                .frame(width: side * 0.5, height: side * 0.5)
         }
     }
 }

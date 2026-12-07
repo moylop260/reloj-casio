@@ -16,10 +16,8 @@ buttons.
 - Each count above the start tints one more hour of the clock ring clockwise
   from twelve: yellow up to 6, green from 7 on. Each count below the start
   tints one more hour anticlockwise: yellow for the first 4, red from 5 on.
-- The hands tell the direction: 12:00 at the start, 12:15 in green above it
-  and 12:45 in red below it.
-- Under the hands the clock writes how far the counter is from the start,
-  in the same green or red.
+- The middle of the clock shows how far the counter is from the start, in
+  the colour of the ring.
 - Past twelve counts in either direction the ring starts another turn, drawn
   in a darker shade over the full one.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
