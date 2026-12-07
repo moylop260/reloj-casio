@@ -116,8 +116,8 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// Last three slots of the bottom row of icons.
-    private static let lastRowX: [CGFloat] = [0.3855, 0.6135, 0.8426]
+    /// First three slots of the bottom row of icons, which the picture leaves empty.
+    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135]
     private static let lastRowY: CGFloat = 0.702
     private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
@@ -134,7 +134,7 @@ struct ContentView: View {
     private static let lcdRed = Color(red: 0.85, green: 0.15, blue: 0.15)
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
-    /// Three home-screen sized icons in the last slots of the picture, with
+    /// Three home-screen sized icons in the empty bottom row of the picture, with
     /// the fixed readings of the watch LCD: one clock per alarm and the MIN
     /// and MAX temperatures. They are decoration only and do nothing.
     private func lcdIcons(in size: CGSize) -> some View {
