@@ -2,7 +2,7 @@
 
 A tiny iPhone tally counter that hides in plain sight.
 
-The app shows a picture of a home screen and draws four icons of its own in
+The app shows a picture of a home screen and draws three icons of its own in
 the empty bottom row. One of them is a clock: its ring is the counter, which you drive with the hardware volume
 buttons.
 
@@ -24,8 +24,8 @@ buttons.
   first one leaves for the real Phone app while the counter keeps running.
   The last one picks another background picture (a long press goes back to
   the bundled one).
-- The other three icons drawn in the bottom row, two alarm clocks and a
-  MIN / MAX temperature reading, are decoration.
+- The other two icons drawn in the bottom row, two alarm clocks, are
+  decoration.
 - It keeps counting in the background or with the phone locked.
 - Every change gives a light haptic tap. The app makes no sound.
 - The counter value survives closing the app.

@@ -78,8 +78,8 @@ struct ContentView: View {
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// The four slots of the bottom row of icons, which the picture leaves empty.
-    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135, 0.8426]
+    /// First three slots of the bottom row of icons, which the picture leaves empty.
+    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135]
     private static let lastRowY: CGFloat = 0.702
     private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
@@ -93,9 +93,9 @@ struct ContentView: View {
     private static let lcdRed = Color(red: 0.85, green: 0.15, blue: 0.15)
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
-    /// Four home-screen sized icons in the empty bottom row of the picture:
-    /// one clock per alarm and the MIN and MAX temperatures, which are fixed
-    /// decoration, and a clock whose ring shows the counter and resets it.
+    /// Three home-screen sized icons in the empty bottom row of the picture:
+    /// one clock per alarm, which are fixed decoration, and a clock whose ring
+    /// shows the counter and resets it.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -108,18 +108,10 @@ struct ContentView: View {
             lcdIcon(side) { AlarmClockFace(fromHour: 10, toHour: 1, color: Self.lcdRed, textColor: Self.darkRed, upsideDownBell: true, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
             lcdIcon(side) { CounterClockFace(offset: counter.count - VolumeCounter.initialValue, side: side) }
-                .position(x: left + scale * Self.lastRowX[3], y: y)
+                .position(x: left + scale * Self.lastRowX[2], y: y)
             appName("Wake up", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Sleep", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Temp", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
-            appName("Temp", scale, x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowLabelY)
-            lcdIcon(side) {
-                VStack(spacing: side * 0.06) {
-                    temperatureLine("MIN", "-5°", Self.lcdRed, side)
-                    temperatureLine("MAX", "+7°", Self.lcdGreen, side)
-                }
-            }
-            .position(x: left + scale * Self.lastRowX[2], y: y)
         }
         .allowsHitTesting(false)
     }
@@ -139,14 +131,6 @@ struct ContentView: View {
             .fill(Self.lcd)
             .frame(width: side, height: side)
             .overlay(content())
-    }
-
-    private func temperatureLine(_ label: String, _ value: String, _ color: Color, _ side: CGFloat) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: side * 0.05) {
-            Text(label).font(.system(size: side * 0.13, weight: .heavy)).foregroundColor(Self.ink)
-            Text(value).font(.system(size: side * 0.24, weight: .heavy, design: .monospaced)).foregroundColor(color)
-        }
-        .lineLimit(1).fixedSize()
     }
 
     /// Leaves for the real Phone app. iOS has no public way to open it without
@@ -191,7 +175,7 @@ struct ContentView: View {
                 counter.reset()
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             }
-            .position(x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowY)
+            .position(x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowY)
     }
 
     /// A tappable dock icon of the picture, with a soft shadow hugging its
