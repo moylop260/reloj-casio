@@ -1,26 +1,39 @@
 # reloj-casio
 
-A tiny iPhone tally counter dressed up as a retro digital watch.
+A tiny iPhone tally counter that hides in plain sight.
 
-The display reads like a clock (`18:30:07`), but the first four digits are a
-counter you drive with the hardware volume buttons, and the last two are a
-free-running seconds hand.
+The app shows a picture of a home screen and draws a simulated Dynamic Island
+on top of it. The island reads like a clock (`18:30:07 h`): the first four
+digits are a counter you drive with the hardware volume buttons, and the last
+two are a free-running seconds hand.
 
 ## Behaviour
 
 - **Volume up** adds 1, **volume down** subtracts 1. The system volume is
   re-centred behind the scenes so there is always room to press either way.
 - **Swipe up / swipe down** on the screen does the same.
-- Holding **volume down for 5 seconds** resets the counter to `18:30`. So does
-  the reset button.
+- Holding **volume down for 5 seconds** resets the counter to `18:30`.
 - The seconds run `01` to `59` and wrap back to `01`. They never carry into
   the counter.
-- The value is shown in the **Dynamic Island** and on the lock screen through
-  a Live Activity, and keeps counting while the app is in the background or
-  the phone is locked.
+- The last two counter digits are red up to 25, yellow from 26 to 36, green
+  from 37 up, and plain white at the default 30.
+- Three dock icons of the picture carry a small badge and act as buttons:
+  power off, reset, and pick another background picture (a long press goes
+  back to the bundled one).
+- Three extra icons are drawn in the empty bottom row of the picture: two
+  alarm clocks and a MIN / MAX temperature reading. They are decoration.
+- When you leave the app the value moves to the real **Dynamic Island** and
+  the lock screen through a Live Activity, and it keeps counting in the
+  background or with the phone locked.
 - Every change gives a light haptic tap. The app makes no sound.
 - The counter value survives closing the app.
-- The power button removes the Live Activity and quits the app.
+
+## Background picture
+
+The picture is not part of this repository. Add your own home-screen
+screenshot as `ClockCasio/Assets.xcassets/Background.imageset/background.jpg`,
+with the bottom row of icons empty and four icons in the dock. The positions
+of the badges and icons assume a 1320 x 2868 screenshot.
 
 ## How it works
 

@@ -4,9 +4,6 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
-    /// Hidden mode: only the bundled background picture and a simulated island.
-    /// The app opens straight into it; the watch is one tap away on the eye badge.
-    @State private var hidden = true
     /// Briefly true after a reset, to bounce the simulated island.
     @State private var pulse = false
     /// A picture the user picked to replace the bundled background.
@@ -20,11 +17,7 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            if hidden {
-                hiddenMode
-            } else {
-                watchMode
-            }
+            homeScreen
             HiddenVolumeView(view: counter.volumeView).frame(width: 1, height: 1).opacity(0.01)
         }
         .contentShape(Rectangle())
@@ -42,9 +35,9 @@ struct ContentView: View {
             }
         }
         // The simulated island grows over the spot of the status-bar clock.
-        .statusBarHidden(hidden)
-        .persistentSystemOverlays(hidden ? .hidden : .automatic)
-        .defersSystemGestures(on: hidden ? .bottom : [])
+        .statusBarHidden(true)
+        .persistentSystemOverlays(.hidden)
+        .defersSystemGestures(on: .bottom)
         .onAppear {
             // An early version stored its picked picture under this name; drop
             // it so it cannot come back as the background.
@@ -57,22 +50,11 @@ struct ContentView: View {
         }
     }
 
-    // MARK: Watch
+    // MARK: Home screen picture
 
-    private var watchMode: some View {
-        GeometryReader { geo in
-            WatchFace(count: counter.count, seconds: counter.seconds, width: geo.size.width - 24,
-                      onHide: { hidden = true },
-                      onPower: { counter.shutdown() },
-                      onReset: { counter.reset(); UINotificationFeedbackGenerator().notificationOccurred(.success) })
-                .frame(width: geo.size.width - 24)
-                .position(x: geo.size.width / 2, y: geo.size.height / 2)
-        }
-    }
-
-    // MARK: Hidden mode
-
-    private var hiddenMode: some View {
+    /// The only screen of the app: a home-screen picture with a simulated
+    /// island for the counter and a few of its icons acting as controls.
+    private var homeScreen: some View {
         GeometryReader { geo in
             ZStack(alignment: .top) {
                 (customBackground.map(Image.init(uiImage:)) ?? Image("Background"))
@@ -83,10 +65,9 @@ struct ContentView: View {
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
                 lcdIcons(in: geo.size)
-                // The first three dock icons of the picture are the controls,
-                // in the order of the HIDE, WR and RESET labels of the dial.
-                // Each keeps its own artwork and gets a small corner badge.
-                dockControl("eye.fill", glyph: Self.green, fill: .white, column: 0, in: geo.size) { hidden = false }
+                // Three dock icons of the picture are the controls. Each keeps
+                // its own artwork and gets a small corner badge. The first
+                // icon of the dock is left alone.
                 dockControl("power", glyph: .white, fill: Self.red, column: 1, in: geo.size) { counter.shutdown() }
                 dockControl("arrow.counterclockwise", glyph: Self.blue, fill: .white, column: 2, in: geo.size) {
                     counter.reset()
@@ -110,7 +91,6 @@ struct ContentView: View {
     }
 
     private static let purple = Color(red: 0.55, green: 0.30, blue: 0.85)
-    private static let green = Color(red: 0.10, green: 0.68, blue: 0.25)
     private static let red = Color(red: 0.98, green: 0.23, blue: 0.19)
     private static let blue = Color(red: 0.10, green: 0.50, blue: 0.95)
 
