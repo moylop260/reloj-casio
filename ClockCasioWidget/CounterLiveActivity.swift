@@ -12,6 +12,8 @@ struct ClockCasioWidgetBundle: WidgetBundle {
 struct ClockText: View {
     let state: CounterAttributes.ContentState
     let font: Font
+    /// Smaller font for the "hrs" unit after the time.
+    let unitFont: Font
 
     private var minutes: Int { state.count % 100 }
 
@@ -40,6 +42,7 @@ struct ClockText: View {
                         .foregroundColor(secondColor)
                 }
                 .clipped()
+            Text(" hrs").font(unitFont).foregroundColor(.white.opacity(0.8))
         }
         .font(font.monospacedDigit())
         .lineLimit(1)
@@ -50,16 +53,16 @@ struct ClockText: View {
 struct CounterLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: CounterAttributes.self) { ctx in
-            ClockText(state: ctx.state, font: .system(size: 56, weight: .bold))
+            ClockText(state: ctx.state, font: .system(size: 56, weight: .bold), unitFont: .system(size: 24, weight: .bold))
                 .frame(maxWidth: .infinity)
                 .padding()
         } dynamicIsland: { ctx in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.center) {
-                    ClockText(state: ctx.state, font: .system(size: 40, weight: .bold))
+                    ClockText(state: ctx.state, font: .system(size: 40, weight: .bold), unitFont: .system(size: 18, weight: .bold))
                 }
             } compactLeading: {
-                ClockText(state: ctx.state, font: .system(size: 13, weight: .bold))
+                ClockText(state: ctx.state, font: .system(size: 13, weight: .bold), unitFont: .system(size: 9, weight: .bold))
             } compactTrailing: {
                 EmptyView()
             } minimal: {

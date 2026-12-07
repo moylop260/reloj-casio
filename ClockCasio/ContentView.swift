@@ -136,6 +136,7 @@ struct SimulatedIsland: View {
             Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
             Text(":")
             Text(String(format: "%02d", seconds)).foregroundColor(Color(red: 1.0, green: 0.45, blue: 0.75))
+            Text(" hrs").font(.system(size: 9, weight: .bold)).foregroundColor(.white.opacity(0.8))
         }
         .font(.system(size: 13, weight: .bold).monospacedDigit())
         .foregroundColor(.white)
