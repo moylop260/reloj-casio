@@ -80,6 +80,8 @@ struct LCDTime: View {
     private var minutes: Int { count % 100 }
     private let highlighted = true
     private var minuteColor: Color {
+        // 30 is the default value: plain black marks it.
+        if minutes == 30 { return Color(red: 0.10, green: 0.12, blue: 0.10) }
         if minutes >= 37 { return Color(red: 0.05, green: 0.27, blue: 0.10) }
         if minutes <= 25 { return Color(red: 0.42, green: 0.08, blue: 0.08) }
         return Color(red: 0.38, green: 0.31, blue: 0.02)

@@ -20,6 +20,8 @@ struct ClockText: View {
     /// Same thresholds as the watch face in the app, in brighter shades so
     /// they stay readable on the island's black background.
     private var minuteColor: Color {
+        // 30 is the default value: plain white marks it (black in the app).
+        if minutes == 30 { return .white }
         if minutes >= 37 { return Color(red: 0.25, green: 0.85, blue: 0.35) }
         if minutes <= 25 { return Color(red: 1.0, green: 0.30, blue: 0.28) }
         return Color(red: 0.95, green: 0.80, blue: 0.20)
