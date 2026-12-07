@@ -3,13 +3,14 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
-    /// Width over height of the bundled picture, and where its dock icons
+    /// Width over height of the bundled picture, and where the dock buttons
     /// are centred, as fractions of the picture.
     private static let pictureRatio: CGFloat = 1272.0 / 2816.0
     private static let dockIconY: CGFloat = 0.943
-    private static let phoneIconX: CGFloat = 0.138
-    private static let safariIconX: CGFloat = 0.381
-    private static let musicIconX: CGFloat = 0.862
+    /// The picture's own dock icons are painted out; three buttons take their place.
+    private static let showX: CGFloat = 0.26
+    private static let resetX: CGFloat = 0.5
+    private static let powerX: CGFloat = 0.74
 
     /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
@@ -83,10 +84,10 @@ struct ContentView: View {
                 // hit area sits right on top of each one.
                 let pictureHeight = geo.size.width / Self.pictureRatio
                 let dockY = pictureHeight * Self.dockIconY - (pictureHeight - geo.size.height) / 2
-                // The app's own buttons, drawn over dock icons of the picture
-                // in the colours of the icon each one covers.
-                dockButton("eye", glyph: .white, fill: Self.green, geo.size.width, x: Self.phoneIconX, y: dockY) { hidden = false }
-                dockButton("arrow.counterclockwise", glyph: Self.blue, fill: [.white, Color(white: 0.93)], geo.size.width, x: Self.safariIconX, y: dockY) {
+                // The app's own buttons, drawn in the dock of the picture in
+                // home-screen icon colours.
+                dockButton("eye", glyph: .white, fill: Self.green, geo.size.width, x: Self.showX, y: dockY) { hidden = false }
+                dockButton("arrow.counterclockwise", glyph: Self.blue, fill: [.white, Color(white: 0.93)], geo.size.width, x: Self.resetX, y: dockY) {
                     counter.reset()
                     // A double tap in the hand and a bounce of the island tell
                     // the reset apart from a normal count.
@@ -96,8 +97,7 @@ struct ContentView: View {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
                     }
                 }
-                // Messages keeps its own icon and does nothing; Music is the power button.
-                dockButton("power", glyph: .white, fill: Self.red, geo.size.width, x: Self.musicIconX, y: dockY) { counter.shutdown() }
+                dockButton("power", glyph: .white, fill: Self.red, geo.size.width, x: Self.powerX, y: dockY) { counter.shutdown() }
             }
         }
         .ignoresSafeArea()
