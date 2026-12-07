@@ -24,6 +24,8 @@ struct ContentView: View {
         })
         // In hidden mode a long press brings the watch back.
         .onLongPressGesture(minimumDuration: 1.5) { if hidden { hidden = false } }
+        // The simulated island grows over the spot of the status-bar clock.
+        .statusBarHidden(hidden)
         .persistentSystemOverlays(hidden ? .hidden : .automatic)
         .defersSystemGestures(on: hidden ? .bottom : [])
         .onAppear {
