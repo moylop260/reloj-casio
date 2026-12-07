@@ -1,10 +1,8 @@
 import SwiftUI
 
 /// A small clock for one alarm: the hour numbers in a ring, the span between
-/// two hours tinted, and the alarm time in digits in the middle.
+/// two hours tinted, and a bell in the middle.
 struct AlarmClockFace: View {
-    let time: String
-    let period: String
     /// The ring is tinted clockwise from this hour to `toHour`.
     let fromHour: Int
     let toHour: Int
@@ -33,13 +31,8 @@ struct AlarmClockFace: View {
                     .foregroundColor(ink)
                     .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
             }
-            VStack(spacing: -side * 0.01) {
-                Image(systemName: "bell.fill").font(.system(size: side * 0.10)).foregroundColor(ink)
-                    .scaleEffect(y: upsideDownBell ? -1 : 1)
-                Text(time).font(.system(size: side * 0.19, weight: .heavy, design: .monospaced)).foregroundColor(textColor)
-                Text(period).font(.system(size: side * 0.10, weight: .heavy)).foregroundColor(textColor)
-            }
-            .lineLimit(1).fixedSize()
+            Image(systemName: "bell.fill").font(.system(size: side * 0.22)).foregroundColor(textColor)
+                .scaleEffect(y: upsideDownBell ? -1 : 1)
         }
     }
 }

@@ -143,9 +143,9 @@ struct ContentView: View {
         let side = scale * Self.dockIconSide
         let y = top + pictureHeight * Self.lastRowY
         return ZStack {
-            lcdIcon(side) { AlarmClockFace(time: "2:06", period: "am", fromHour: 2, toHour: 6, color: Self.lcdGreen, textColor: Self.darkGreen, side: side) }
+            lcdIcon(side) { AlarmClockFace(fromHour: 2, toHour: 6, color: Self.lcdGreen, textColor: Self.darkGreen, side: side) }
                 .position(x: left + scale * Self.lastRowX[0], y: y)
-            lcdIcon(side) { AlarmClockFace(time: "10:01", period: "pm", fromHour: 10, toHour: 1, color: Self.lcdRed, textColor: Self.darkRed, upsideDownBell: true, side: side) }
+            lcdIcon(side) { AlarmClockFace(fromHour: 10, toHour: 1, color: Self.lcdRed, textColor: Self.darkRed, upsideDownBell: true, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
             lcdIcon(side) {
                 VStack(spacing: side * 0.06) {
