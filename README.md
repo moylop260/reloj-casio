@@ -31,6 +31,8 @@ you drive by swiping on the screen.
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to
   the bundled one).
+- The red badge on the second dock icon counts the swipes left before the
+  divisor is used up: 62 for each unit of it, so 372 after a reset.
 - The other icon drawn in the bottom row, a clock with two alarms, is
   decoration.
 - Every change gives a light haptic tap. The app makes no sound.

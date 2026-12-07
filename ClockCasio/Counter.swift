@@ -20,7 +20,7 @@ final class Counter: ObservableObject {
     @Published private(set) var count = UserDefaults.standard.object(forKey: Counter.key) as? Int ?? Counter.initialValue
     @Published private(set) var divisor = UserDefaults.standard.object(forKey: Counter.divisorKey) as? Int ?? Counter.initialDivisor
     /// Swipes since the divisor last changed.
-    private var moves = UserDefaults.standard.integer(forKey: Counter.movesKey)
+    @Published private(set) var moves = UserDefaults.standard.integer(forKey: Counter.movesKey)
     private let haptic = UIImpactFeedbackGenerator(style: .light)
 
     /// Counts above (positive) or below (negative) the starting value.
@@ -28,12 +28,16 @@ final class Counter: ObservableObject {
 
     var factor: Int { FactorFace.factor(offset: offset, divisor: divisor) }
 
+    /// Swipes left before the divisor is used up: `movesPerDivisorStep` for
+    /// each unit of it, less the ones already made.
+    var swipesLeft: Int { divisor * Self.movesPerDivisorStep - moves }
+
     func step(_ delta: Int) {
         set(count + delta)
-        moves += 1
-        if moves >= Self.movesPerDivisorStep {
+        moves = min(moves + 1, Self.movesPerDivisorStep)
+        if moves == Self.movesPerDivisorStep, divisor > 1 {
             moves = 0
-            divisor = max(divisor - 1, 1)
+            divisor -= 1
         }
         saveDivisor()
         haptic.impactOccurred(intensity: 0.4)

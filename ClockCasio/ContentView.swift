@@ -81,6 +81,7 @@ struct ContentView: View {
                 // the counter keeps running; the last one picks another
                 // background picture, and a long press on it goes back to the
                 // bundled one.
+                swipesBadge(in: geo.size)
                 dockControl(column: 0, in: geo.size) { openPhone() }
                 dockControl(column: 3, in: geo.size, onLongPress: {
                     try? FileManager.default.removeItem(at: Self.customBackgroundFile)
@@ -192,6 +193,26 @@ struct ContentView: View {
             .contentShape(Rectangle())
             .onTapGesture(perform: action)
             .position(x: left + scale * Self.lastRowX[slot], y: top + pictureHeight * Self.lastRowY)
+    }
+
+    /// The red badge on the second dock icon, drawn over the one of the
+    /// picture: the swipes left before the divisor is used up. Like the real
+    /// badges it keeps its right edge and grows to the left.
+    private func swipesBadge(in size: CGSize) -> some View {
+        let scale = max(size.width, size.height * Self.pictureRatio)
+        let pictureHeight = scale / Self.pictureRatio
+        let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
+        let height = scale * 0.0606, minWidth = scale * 0.0735
+        return Text("\(counter.swipesLeft)")
+            .font(.system(size: scale * 0.0405))
+            .foregroundColor(.white)
+            .fixedSize()
+            .padding(.horizontal, scale * 0.0125)
+            .frame(minWidth: minWidth, minHeight: height, maxHeight: height)
+            .background(Capsule().fill(Color(red: 0.92, green: 0.30, blue: 0.26)))
+            .frame(width: scale * 0.3, alignment: .trailing)
+            .position(x: left + scale * (0.4935 - 0.15), y: top + pictureHeight * 0.8874)
+            .allowsHitTesting(false)
     }
 
     /// A tappable dock icon of the picture, with a soft shadow hugging its
