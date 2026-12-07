@@ -75,14 +75,14 @@ struct LCDTime: View {
     let seconds: Int
     let unit: CGFloat
 
-    /// The last two counter digits turn faintly green from 37 up and faintly
-    /// red from 25 down, echoing the +37 and -25 readings on the dial.
+    /// The last two counter digits turn faintly green from 37 up, faintly red
+    /// from 25 down and dark yellow in between, echoing the +37 and -25 readings on the dial.
     private var minutes: Int { count % 100 }
-    private var highlighted: Bool { minutes >= 37 || minutes <= 25 }
+    private let highlighted = true
     private var minuteColor: Color {
         if minutes >= 37 { return Color(red: 0.05, green: 0.27, blue: 0.10) }
         if minutes <= 25 { return Color(red: 0.42, green: 0.08, blue: 0.08) }
-        return Color(red: 0.10, green: 0.12, blue: 0.10)
+        return Color(red: 0.38, green: 0.31, blue: 0.02)
     }
 
     var body: some View {
