@@ -18,7 +18,7 @@ you drive by swiping on the screen.
 - A third icon shows the factor: the distance of the counter from the
   start divided by a divisor, rounded to the nearest whole number (an exact
   half rounds towards zero). The divisor starts at 6 on every reset and loses
-  one for every 62 swipes in either direction (52 plus 20%), down to 1.
+  one for every 52 points of a budget of swipes, down to 1.
   Tapping the icon sets the divisor to any whole number without touching the
   counter.
 - A fourth icon is a mood face that follows the factor: neutral from -1 to
@@ -31,8 +31,9 @@ you drive by swiping on the screen.
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to
   the bundled one).
-- The red badge on the second dock icon counts the swipes left before the
-  divisor is used up: 62 for each unit of it, so 372 after a reset.
+- The red badge on the second dock icon is that budget of swipes: 52 for
+  each unit of the divisor, so 312 after a reset. Every swipe in either
+  direction takes one from it, plus one more for every five swipes.
 - The other icon drawn in the bottom row, a clock with two alarms, is
   decoration.
 - Every change gives a light haptic tap. The app makes no sound.

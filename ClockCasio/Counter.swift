@@ -3,43 +3,44 @@ import UIKit
 
 /// The tally: one count per swipe, kept across launches.
 ///
-/// Next to it runs a divisor that wears down as the tally is used: it starts
-/// at `initialDivisor` on every reset and loses one for every
-/// `movesPerDivisorStep` swipes, in either direction, down to one. The
-/// distance of the tally from its start divided by it is the `factor`.
+/// Next to it runs a budget of swipes that wears down as the tally is used.
+/// It starts at `swipesPerDivisorStep` for each unit of the divisor, which
+/// is `initialDivisor` on every reset, and every swipe, in either direction,
+/// takes one from it, plus one more for every five swipes. The divisor is
+/// what is left of the budget in units of `swipesPerDivisorStep`, never
+/// below one, and the distance of the tally from its start divided by it is
+/// the `factor`.
 final class Counter: ObservableObject {
     static let initialValue = 1830
     static let initialDivisor = 6
-    /// 52 swipes plus one more for every five of them, about 20% on top.
-    static let movesPerDivisorStep = 52 + 52 / 5
+    static let swipesPerDivisorStep = 52
 
     private static let key = "count"
-    private static let divisorKey = "divisor"
-    private static let movesKey = "moves"
+    private static let budgetKey = "budget"
+    private static let swipesKey = "swipes"
 
     @Published private(set) var count = UserDefaults.standard.object(forKey: Counter.key) as? Int ?? Counter.initialValue
-    @Published private(set) var divisor = UserDefaults.standard.object(forKey: Counter.divisorKey) as? Int ?? Counter.initialDivisor
-    /// Swipes since the divisor last changed.
-    @Published private(set) var moves = UserDefaults.standard.integer(forKey: Counter.movesKey)
+    /// The budget of swipes at the last reset or change of the divisor.
+    @Published private var budget = UserDefaults.standard.object(forKey: Counter.budgetKey) as? Int
+        ?? Counter.initialDivisor * Counter.swipesPerDivisorStep
+    /// Swipes made since then.
+    @Published private var swipes = UserDefaults.standard.integer(forKey: Counter.swipesKey)
     private let haptic = UIImpactFeedbackGenerator(style: .light)
 
     /// Counts above (positive) or below (negative) the starting value.
     var offset: Int { count - Self.initialValue }
 
-    var factor: Int { FactorFace.factor(offset: offset, divisor: divisor) }
+    /// What is left of the budget: every five swipes weigh as six.
+    var swipesLeft: Int { max(budget - swipes - swipes / 5, 0) }
 
-    /// Swipes left before the divisor is used up: `movesPerDivisorStep` for
-    /// each unit of it, less the ones already made.
-    var swipesLeft: Int { divisor * Self.movesPerDivisorStep - moves }
+    var divisor: Int { max((swipesLeft + Self.swipesPerDivisorStep - 1) / Self.swipesPerDivisorStep, 1) }
+
+    var factor: Int { FactorFace.factor(offset: offset, divisor: divisor) }
 
     func step(_ delta: Int) {
         set(count + delta)
-        moves = min(moves + 1, Self.movesPerDivisorStep)
-        if moves == Self.movesPerDivisorStep, divisor > 1 {
-            moves = 0
-            divisor -= 1
-        }
-        saveDivisor()
+        if swipesLeft > 0 { swipes += 1 }
+        saveBudget()
         haptic.impactOccurred(intensity: 0.4)
         haptic.prepare()
     }
@@ -50,11 +51,11 @@ final class Counter: ObservableObject {
     }
 
     /// Puts the divisor at a value of the user's choice, leaving the tally
-    /// alone. The swipes towards its next step start over.
+    /// alone. The budget of swipes starts over from it.
     func setDivisor(_ value: Int) {
-        divisor = max(value, 1)
-        moves = 0
-        saveDivisor()
+        budget = max(value, 1) * Self.swipesPerDivisorStep
+        swipes = 0
+        saveBudget()
     }
 
     private func set(_ value: Int) {
@@ -62,8 +63,8 @@ final class Counter: ObservableObject {
         UserDefaults.standard.set(count, forKey: Self.key)
     }
 
-    private func saveDivisor() {
-        UserDefaults.standard.set(divisor, forKey: Self.divisorKey)
-        UserDefaults.standard.set(moves, forKey: Self.movesKey)
+    private func saveBudget() {
+        UserDefaults.standard.set(budget, forKey: Self.budgetKey)
+        UserDefaults.standard.set(swipes, forKey: Self.swipesKey)
     }
 }
