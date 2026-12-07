@@ -37,7 +37,7 @@ struct AlarmClockFace: View {
     }
 }
 
-/// The counter as a clock that always reads twelve o'clock. Each count above
+/// The counter as a clock that reads twelve o'clock at the start. Each count above
 /// the starting value tints one more hour of the ring clockwise from twelve,
 /// and each count below it one more hour anticlockwise. Past twelve counts the
 /// ring starts another turn, drawn darker over the full one.
@@ -82,6 +82,12 @@ struct CounterClockFace: View {
         return Color(red: 0.88, green: 0.66, blue: 0.0)
     }
 
+    private var handColor: Color {
+        if offset > 0 { return Color(red: 0.04, green: 0.42, blue: 0.12) }
+        if offset < 0 { return Color(red: 0.72, green: 0.10, blue: 0.10) }
+        return ink
+    }
+
     var body: some View {
         ZStack {
             Circle().stroke(Color.black.opacity(0.08), lineWidth: side * 0.15)
@@ -103,10 +109,12 @@ struct CounterClockFace: View {
                     .foregroundColor(isOnDarkArc(hour) ? .white : ink)
                     .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
             }
-            // Both hands on twelve.
-            Capsule().fill(ink).frame(width: side * 0.035, height: side * 0.26).offset(y: -side * 0.13)
-            Capsule().fill(ink).frame(width: side * 0.06, height: side * 0.17).offset(y: -side * 0.085)
-            Circle().fill(ink).frame(width: side * 0.09, height: side * 0.09)
+            // The hands tell the direction: 12:00 at the start, 12:15 in
+            // green above it and 12:45 in red below it.
+            Capsule().fill(handColor).frame(width: side * 0.035, height: side * 0.26).offset(y: -side * 0.13)
+                .rotationEffect(.degrees(offset > 0 ? 90 : offset < 0 ? -90 : 0))
+            Capsule().fill(handColor).frame(width: side * 0.06, height: side * 0.17).offset(y: -side * 0.085)
+            Circle().fill(handColor).frame(width: side * 0.09, height: side * 0.09)
         }
     }
 }

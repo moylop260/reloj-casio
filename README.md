@@ -3,8 +3,7 @@
 A tiny iPhone tally counter that hides in plain sight.
 
 The app shows a picture of a home screen and draws four icons of its own in
-the empty bottom row. One of them is a clock that always reads twelve
-o'clock: its ring is the counter, which you drive with the hardware volume
+the empty bottom row. One of them is a clock: its ring is the counter, which you drive with the hardware volume
 buttons.
 
 ## Behaviour
@@ -17,6 +16,8 @@ buttons.
 - Each count above the start tints one more hour of the clock ring clockwise
   from twelve: yellow up to 6, green from 7 on. Each count below the start
   tints one more hour anticlockwise: yellow for the first 4, red from 5 on.
+- The hands tell the direction: 12:00 at the start, 12:15 in green above it
+  and 12:45 in red below it.
 - Past twelve counts in either direction the ring starts another turn, drawn
   in a darker shade over the full one.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
