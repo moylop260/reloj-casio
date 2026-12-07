@@ -63,14 +63,16 @@ struct CounterLiveActivity: Widget {
                     }
                 }
             } compactLeading: {
+                // Left empty on purpose: content here pushes the system clock
+                // out of the status bar.
+                EmptyView()
+            } compactTrailing: {
                 // Same glyph and tint the system stopwatch uses in the island.
                 HStack(spacing: 3) {
                     Image(systemName: "stopwatch.fill").font(.system(size: 12)).foregroundColor(.orange)
                     ClockText(state: ctx.state, font: .system(size: 13, weight: .bold), unitFont: .system(size: 9, weight: .bold))
                 }
                 .fixedSize()
-            } compactTrailing: {
-                EmptyView()
             } minimal: {
                 Text(String(format: "%02d:%02d", ctx.state.count / 100, ctx.state.count % 100))
                     .font(.system(size: 11, weight: .bold).monospacedDigit())

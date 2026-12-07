@@ -34,7 +34,8 @@ struct ContentView: View {
                 customBackground = image
             }
         }
-        // The simulated island grows over the spot of the status-bar clock.
+        // The simulated island covers part of the status bar, so the app hides
+        // it and draws the clock itself.
         .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .bottom)
@@ -60,6 +61,8 @@ struct ContentView: View {
                 (customBackground.map(Image.init(uiImage:)) ?? Image("Background"))
                     .resizable().interpolation(.high).scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
+                StatusBarClock()
+                    .position(x: geo.size.width * 0.185, y: 30)
                 SimulatedIsland(count: counter.count, seconds: counter.seconds)
                     .scaleEffect(pulse ? 1.25 : 1, anchor: .top)
                     .frame(width: geo.size.width, alignment: .center)
@@ -196,8 +199,30 @@ struct ContentView: View {
     }
 }
 
+/// The phone's real time, drawn where the status bar shows it. The status bar
+/// itself is hidden, because its right side would sit under the simulated island.
+struct StatusBarClock: View {
+    private static let formatter: DateFormatter = {
+        let f = DateFormatter()
+        // Follow the 12 or 24 hour setting, without the am/pm suffix.
+        let uses12 = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") ?? false
+        f.dateFormat = uses12 ? "h:mm" : "H:mm"
+        return f
+    }()
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            Text(Self.formatter.string(from: context.date))
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundColor(.white)
+                .fixedSize()
+        }
+    }
+}
+
 /// A black pill drawn over the real Dynamic Island cutout: a stopwatch glyph
-/// and the counter, together on the left of the camera.
+/// and the counter, together on the right of the camera so the clock on the
+/// left of the status bar stays free.
 struct SimulatedIsland: View {
     let count: Int
     let seconds: Int
@@ -215,15 +240,15 @@ struct SimulatedIsland: View {
 
     var body: some View {
         HStack(spacing: 0) {
+            // Invisible counterweight so the cutout stays centred on screen
+            // although the pill only grows to the right.
+            content.hidden()
             HStack(spacing: 0) {
-                content
                 Color.clear.frame(width: cutout.width - 20, height: cutout.height)
+                content
             }
             .padding(.horizontal, 12)
             .background(Capsule().fill(Color.black))
-            // Invisible counterweight so the cutout stays centred on screen
-            // although the pill only grows to the left.
-            content.hidden()
         }
     }
 
