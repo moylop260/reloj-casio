@@ -119,6 +119,7 @@ struct ContentView: View {
     /// Last three slots of the bottom row of icons.
     private static let lastRowX: [CGFloat] = [0.3855, 0.6135, 0.8426]
     private static let lastRowY: CGFloat = 0.702
+    private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
     private static let dockIconY: CGFloat = 0.9205
     private static let dockIconSide: CGFloat = 0.154      // of the width
@@ -147,6 +148,8 @@ struct ContentView: View {
                 .position(x: left + scale * Self.lastRowX[0], y: y)
             lcdIcon(side) { AlarmClockFace(fromHour: 10, toHour: 1, color: Self.lcdRed, textColor: Self.darkRed, upsideDownBell: true, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
+            appName("Wake up", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
+            appName("Sleep", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
             lcdIcon(side) {
                 VStack(spacing: side * 0.06) {
                     temperatureLine("MIN", "-25°", Self.lcdRed, side)
@@ -156,6 +159,16 @@ struct ContentView: View {
             .position(x: left + scale * Self.lastRowX[2], y: y)
         }
         .allowsHitTesting(false)
+    }
+
+    /// A name under an icon, in the style of the home-screen labels of the picture.
+    private func appName(_ text: String, _ scale: CGFloat, x: CGFloat, y: CGFloat) -> some View {
+        Text(text)
+            .font(.system(size: scale * 0.0315, weight: .regular))
+            .foregroundColor(.white)
+            .shadow(color: .black.opacity(0.35), radius: 2)
+            .fixedSize()
+            .position(x: x, y: y)
     }
 
     private func lcdIcon<Content: View>(_ side: CGFloat, @ViewBuilder content: () -> Content) -> some View {
