@@ -104,7 +104,7 @@ struct ContentView: View {
 }
 
 /// A black pill drawn over the real Dynamic Island cutout: a stopwatch glyph
-/// left of the camera and the counter right of it, like the system stopwatch.
+/// and the counter, together on the left of the camera.
 struct SimulatedIsland: View {
     let count: Int
     let seconds: Int
@@ -118,21 +118,24 @@ struct SimulatedIsland: View {
         return Color(red: 0.95, green: 0.80, blue: 0.20)
     }
 
-    private let iconWidth: CGFloat = 22
-
     var body: some View {
         HStack(spacing: 0) {
-            // Invisible counterweight so the cutout stays centred on screen
-            // although the pill is wider on the right than on the left.
-            label.hidden().padding(.trailing, -iconWidth)
             HStack(spacing: 0) {
-                Image(systemName: "stopwatch.fill").font(.system(size: 15)).foregroundColor(.orange)
-                    .frame(width: iconWidth)
+                content
                 Color.clear.frame(width: cutout.width - 20, height: cutout.height)
-                label
             }
             .padding(.horizontal, 12)
             .background(Capsule().fill(Color.black))
+            // Invisible counterweight so the cutout stays centred on screen
+            // although the pill only grows to the left.
+            content.hidden()
+        }
+    }
+
+    private var content: some View {
+        HStack(spacing: 3) {
+            Image(systemName: "stopwatch.fill").font(.system(size: 12)).foregroundColor(.orange)
+            label
         }
     }
 

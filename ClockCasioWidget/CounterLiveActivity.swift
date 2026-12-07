@@ -62,9 +62,13 @@ struct CounterLiveActivity: Widget {
                 }
             } compactLeading: {
                 // Same glyph and tint the system stopwatch uses in the island.
-                Image(systemName: "stopwatch.fill").foregroundColor(.orange)
+                HStack(spacing: 3) {
+                    Image(systemName: "stopwatch.fill").font(.system(size: 12)).foregroundColor(.orange)
+                    ClockText(state: ctx.state, font: .system(size: 13, weight: .bold), unitFont: .system(size: 9, weight: .bold))
+                }
+                .fixedSize()
             } compactTrailing: {
-                ClockText(state: ctx.state, font: .system(size: 13, weight: .bold), unitFont: .system(size: 9, weight: .bold))
+                EmptyView()
             } minimal: {
                 Text(String(format: "%02d:%02d", ctx.state.count / 100, ctx.state.count % 100))
                     .font(.system(size: 11, weight: .bold).monospacedDigit())
