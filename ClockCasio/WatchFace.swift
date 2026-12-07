@@ -33,6 +33,8 @@ struct WatchFace: View {
     private let blue = Color(red: 0.18, green: 0.36, blue: 0.75)
     private let gold = Color(red: 0.93, green: 0.74, blue: 0.20)
     private let red = Color(red: 0.85, green: 0.15, blue: 0.15)
+    private let darkGreen = Color(red: 0.05, green: 0.27, blue: 0.10)
+    private let darkRed = Color(red: 0.42, green: 0.08, blue: 0.08)
     private let green = Color(red: 0.05, green: 0.50, blue: 0.15)
 
     var body: some View {
@@ -99,10 +101,11 @@ struct WatchFace: View {
             }
             .padding(.horizontal, u * 2)
             VStack(alignment: .leading, spacing: u * 1.5) {
-                HStack(spacing: u * 3) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        mark("02:06", "arrow.up")
-                        mark("10:01", "arrow.down")
+                HStack(spacing: u * 2) {
+                    HStack(spacing: u * 1.5) {
+                        Image(systemName: "bell.fill").font(.system(size: u * 2.6)).foregroundColor(ink)
+                        alarm("2:06am", darkGreen)
+                        alarm("10:01pm", darkRed)
                     }
                     Spacer()
                     Text("-25°").foregroundColor(red)
@@ -144,12 +147,9 @@ struct WatchFace: View {
         .overlay(RoundedRectangle(cornerRadius: u * 7).inset(by: u * 1.2).stroke(blue, lineWidth: u * 0.9))
     }
 
-    private func mark(_ text: String, _ symbol: String) -> some View {
-        HStack(spacing: u) {
-            Text(text).font(.system(size: u * 3.6, weight: .heavy, design: .monospaced))
-            Image(systemName: symbol).font(.system(size: u * 2.4, weight: .heavy))
-        }
-        .foregroundColor(ink)
+    private func alarm(_ text: String, _ color: Color) -> some View {
+        Text(text).font(.system(size: u * 3.4, weight: .heavy, design: .monospaced))
+            .foregroundColor(color).lineLimit(1).fixedSize()
     }
 
     private var blueLine: some View {
