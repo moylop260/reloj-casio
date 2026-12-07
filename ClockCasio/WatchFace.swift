@@ -134,7 +134,7 @@ struct WatchFace: View {
             blueLine
             // The printed bottom row doubles as the controls of the app.
             HStack {
-                Text("HIDE").foregroundColor(.white)
+                Text("HIDE").foregroundColor(green)
                     .padding(.vertical, u * 2).contentShape(Rectangle())
                     .onTapGesture { onHide() }
                 Spacer()
