@@ -17,6 +17,8 @@ buttons.
 - Each count above the start tints one more hour of the clock ring clockwise
   from twelve: yellow up to 6, green from 7 on. Each count below the start
   tints one more hour anticlockwise: yellow for the first 4, red from 5 on.
+- Past twelve counts in either direction the ring starts another turn, drawn
+  in a darker shade over the full one.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app while the counter keeps running.
   The last one picks another background picture (a long press goes back to
