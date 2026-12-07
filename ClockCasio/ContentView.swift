@@ -3,6 +3,11 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
+    /// Width over height of the bundled picture, and where its Phone icon
+    /// is centred, as fractions of the picture.
+    private static let pictureRatio: CGFloat = 1272.0 / 2816.0
+    private static let phoneIcon = CGPoint(x: 0.138, y: 0.943)
+
     /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
 
@@ -68,6 +73,16 @@ struct ContentView: View {
                 SimulatedIsland(count: counter.count, seconds: counter.seconds)
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
+                // The Phone icon painted in the picture doubles as the way back
+                // to the watch: an invisible button sits right on top of it.
+                let pictureHeight = geo.size.width / Self.pictureRatio
+                let side = geo.size.width * 0.2
+                Color.clear
+                    .contentShape(Rectangle())
+                    .frame(width: side, height: side)
+                    .onTapGesture { hidden = false }
+                    .position(x: geo.size.width * Self.phoneIcon.x,
+                              y: pictureHeight * Self.phoneIcon.y - (pictureHeight - geo.size.height) / 2)
             }
         }
         .ignoresSafeArea()
