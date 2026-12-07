@@ -9,8 +9,9 @@ struct ContentView: View {
     private static let dockIconY: CGFloat = 0.943
     /// The picture's own dock icons are painted out; three buttons take their place.
     private static let showX: CGFloat = 0.26
-    private static let resetX: CGFloat = 0.5
-    private static let powerX: CGFloat = 0.74
+    /// Same order as the HIDE, WR and RESET labels of the watch dial.
+    private static let powerX: CGFloat = 0.5
+    private static let resetX: CGFloat = 0.74
 
     /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
