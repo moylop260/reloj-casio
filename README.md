@@ -22,8 +22,7 @@ you drive by swiping on the screen.
   divisor, rounded to the nearest whole number (an exact half rounds towards
   zero). The divisor starts at 6 on every reset and loses one for every 52
   points of a budget of swipes, down to 1.
-- A third icon is a mood face that follows the factor, which it wears as a
-  red badge: neutral from -1 to
+- A third icon is a mood face that follows the factor: neutral from -1 to
   1, sadder at -2 and -3, angry from -4 down, happier at 2, 3 and 4, and
   dollar eyes from 5 up. Under the face, one star per point of the factor
   gone into the current mood.

@@ -74,8 +74,6 @@ struct ContentView: View {
                 }
                 badge("\(counter.swipesLeft)", x: Self.dockIconX[1], y: Self.dockIconY, in: geo.size)
                 badge("\(counter.divisor)", x: Self.dockIconX[2], y: Self.dockIconY, in: geo.size)
-                badge(counter.factor < 0 ? "\u{2212}\(-counter.factor)" : "\(counter.factor)",
-                      x: Self.lastRowX[2], y: Self.lastRowY, in: geo.size)
                 // The third dock icon, whose badge is the divisor, changes it.
                 dockControl(column: 2, in: geo.size, marked: false) {
                     divisorText = ""
