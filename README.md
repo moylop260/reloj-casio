@@ -18,6 +18,9 @@ buttons.
   tints one more hour anticlockwise: yellow for the first 4, red from 5 on.
 - The middle of the clock shows how far the counter is from the start, in
   the colour of the ring.
+- A third icon appears once the counter is far from the start: a skull from
+  5 below (red from 10, bleeding from 15) and an angel from 7 above (green
+  from 14, laughing from 18).
 - Past twelve counts in either direction the ring starts another turn, drawn
   in a darker shade over the full one.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
