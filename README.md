@@ -25,7 +25,8 @@ you drive by swiping on the screen.
   a mask at -1, sneezing at -2, fearful at -3 and a blue cold face from -4
   down; a slight smile at 0 and 1, a blushing smile at 2, a hot face at 3
   and 4, and a red face with symbols on its mouth from 5 up. Under the
-  face, one star per point of the factor gone into the current mood.
+  face, one star per point of the factor gone into the current mood. The
+  icon is green behind the face above zero, red below it and white at zero.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to

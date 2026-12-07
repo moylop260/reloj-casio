@@ -38,10 +38,17 @@ struct MoodFace: View {
         return min(abs(offset - entry), 10)
     }
 
+    /// Behind the face: green above zero, red below it, white at zero.
+    private var background: [Color] {
+        if offset > 0 { return [Color(red: 0.36, green: 0.80, blue: 0.40), Color(red: 0.13, green: 0.60, blue: 0.24)] }
+        if offset < 0 { return [Color(red: 0.95, green: 0.38, blue: 0.34), Color(red: 0.80, green: 0.16, blue: 0.16)] }
+        return [.white, Color(red: 0.88, green: 0.90, blue: 0.94)]
+    }
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: side * 0.235, style: .continuous)
-                .fill(LinearGradient(colors: [.white, Color(red: 0.88, green: 0.90, blue: 0.94)], startPoint: .top, endPoint: .bottom))
+                .fill(LinearGradient(colors: background, startPoint: .top, endPoint: .bottom))
             Text(Self.stages[stage].face).font(.system(size: side * 0.62)).fixedSize()
                 .offset(y: -side * 0.08)
             HStack(spacing: 0) {
