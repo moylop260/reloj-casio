@@ -3,16 +3,6 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
-    /// Width over height of the bundled picture, and where the dock buttons
-    /// are centred, as fractions of the picture.
-    private static let pictureRatio: CGFloat = 1272.0 / 2816.0
-    private static let dockIconY: CGFloat = 0.943
-    /// The picture's own dock icons are painted out; three buttons take their place.
-    private static let showX: CGFloat = 0.26
-    /// Same order as the HIDE, WR and RESET labels of the watch dial.
-    private static let powerX: CGFloat = 0.5
-    private static let resetX: CGFloat = 0.74
-
     /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
     /// Briefly true after a reset, to bounce the simulated island.
@@ -67,53 +57,57 @@ struct ContentView: View {
     private var hiddenMode: some View {
         GeometryReader { geo in
             ZStack(alignment: .top) {
-                Image("Background").resizable().scaledToFill()
+                Image("Background").resizable().interpolation(.high).scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
                 SimulatedIsland(count: counter.count, seconds: counter.seconds)
                     .scaleEffect(pulse ? 1.25 : 1, anchor: .top)
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
-                // Icons painted in the picture double as buttons: an invisible
-                // hit area sits right on top of each one.
-                let pictureHeight = geo.size.width / Self.pictureRatio
-                let dockY = pictureHeight * Self.dockIconY - (pictureHeight - geo.size.height) / 2
-                // The app's own buttons, drawn in the dock of the picture in
-                // home-screen icon colours.
-                dockButton("eye", glyph: .white, fill: Self.green, geo.size.width, x: Self.showX, y: dockY) { hidden = false }
-                dockButton("arrow.counterclockwise", glyph: Self.blue, fill: [.white, Color(white: 0.93)], geo.size.width, x: Self.resetX, y: dockY) {
-                    counter.reset()
-                    // A double tap in the hand and a bounce of the island tell
-                    // the reset apart from a normal count.
-                    UINotificationFeedbackGenerator().notificationOccurred(.success)
-                    withAnimation(.easeOut(duration: 0.15)) { pulse = true }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
-                    }
+                VStack {
+                    Spacer()
+                    dock.padding(.horizontal, 12).padding(.bottom, 12)
                 }
-                dockButton("power", glyph: .white, fill: Self.red, geo.size.width, x: Self.powerX, y: dockY) { counter.shutdown() }
             }
         }
         .ignoresSafeArea()
+    }
+
+    /// A home-screen style dock with the app's controls, in the same order
+    /// as the HIDE, WR and RESET labels of the watch dial.
+    private var dock: some View {
+        HStack(spacing: 28) {
+            dockButton("eye", glyph: .white, fill: Self.green) { hidden = false }
+            dockButton("power", glyph: .white, fill: Self.red) { counter.shutdown() }
+            dockButton("arrow.counterclockwise", glyph: Self.blue, fill: [.white, Color(white: 0.93)]) {
+                counter.reset()
+                // A double tap in the hand and a bounce of the island tell
+                // the reset apart from a normal count.
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                withAnimation(.easeOut(duration: 0.15)) { pulse = true }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 38, style: .continuous))
     }
 
     private static let green = [Color(red: 0.40, green: 0.90, blue: 0.45), Color(red: 0.08, green: 0.72, blue: 0.25)]
     private static let red = [Color(red: 1.0, green: 0.38, blue: 0.45), Color(red: 0.93, green: 0.14, blue: 0.24)]
     private static let blue = Color(red: 0.10, green: 0.50, blue: 0.95)
 
-    /// A button shaped and coloured like a home-screen icon, placed exactly
-    /// over one of the dock icons of the picture.
-    private func dockButton(_ symbol: String, glyph: Color, fill: [Color], _ width: CGFloat, x: CGFloat, y: CGFloat,
-                            action: @escaping () -> Void) -> some View {
-        RoundedRectangle(cornerRadius: width * 0.038, style: .continuous)
+    /// A button shaped and coloured like a home-screen icon.
+    private func dockButton(_ symbol: String, glyph: Color, fill: [Color], action: @escaping () -> Void) -> some View {
+        RoundedRectangle(cornerRadius: 15, style: .continuous)
             .fill(LinearGradient(colors: fill, startPoint: .top, endPoint: .bottom))
-            .frame(width: width * 0.168, height: width * 0.168)
+            .frame(width: 64, height: 64)
             // Soft shadow hugging the edge, so the button stands out slightly.
-            .shadow(color: .black.opacity(0.55), radius: 3)
-            .overlay(Image(systemName: symbol).font(.system(size: width * 0.085, weight: .bold)).foregroundColor(glyph))
-            .padding(width * 0.015)
+            .shadow(color: .black.opacity(0.45), radius: 3)
+            .overlay(Image(systemName: symbol).font(.system(size: 32, weight: .bold)).foregroundColor(glyph))
             .contentShape(Rectangle())
             .onTapGesture(perform: action)
-            .position(x: width * x, y: y)
     }
 }
 
