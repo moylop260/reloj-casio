@@ -8,7 +8,9 @@ you drive by swiping on the screen.
 
 ## Behaviour
 
-- **Swipe up** adds 1, **swipe down** subtracts 1.
+- **Swipe up** adds 1, **swipe down** subtracts 1. A swipe to the left or
+  to the right leaves the counter alone and only spends the budget of swipes
+  described below.
 - Tapping the counter clock resets the counter.
 - Each count above the start tints one more hour of the clock ring clockwise
   from twelve: yellow up to 6, green from 7 on. Each count below the start
@@ -31,7 +33,7 @@ you drive by swiping on the screen.
   The last one picks another background picture (a long press goes back to
   the bundled one).
 - The red badge on the second dock icon is that budget of swipes: 52 for
-  each unit of the divisor, so 312 after a reset. Every swipe in either
+  each unit of the divisor, so 312 after a reset. Every swipe in any
   direction takes one from it, plus one more for every five swipes.
 - The red badge on the third dock icon is the divisor. Tapping that icon
   sets the divisor to any whole number without touching the counter.

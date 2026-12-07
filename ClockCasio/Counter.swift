@@ -42,6 +42,8 @@ final class Counter: ObservableObject {
         return offset < 0 ? -magnitude : magnitude
     }
 
+    /// Takes one swipe: it moves the tally by `delta`, which may be zero,
+    /// and always spends budget.
     func step(_ delta: Int) {
         set(count + delta)
         if swipesLeft > 0 { swipes += 1 }

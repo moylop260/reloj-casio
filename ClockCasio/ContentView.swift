@@ -22,8 +22,8 @@ struct ContentView: View {
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 30).onEnded { g in
             let dy = g.translation.height
-            guard abs(dy) > abs(g.translation.width) else { return }
-            counter.step(dy < 0 ? 1 : -1)
+            // A sideways swipe leaves the count alone and only spends budget.
+            counter.step(abs(dy) > abs(g.translation.width) ? (dy < 0 ? 1 : -1) : 0)
         })
         .photosPicker(isPresented: $picking, selection: $picked, matching: .images)
         .onChange(of: picked) { item in
