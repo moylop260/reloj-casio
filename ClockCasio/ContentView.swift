@@ -7,8 +7,8 @@ struct ContentView: View {
     /// are centred, as fractions of the picture.
     private static let pictureRatio: CGFloat = 1272.0 / 2816.0
     private static let dockIconY: CGFloat = 0.943
-    /// Phone icon: back to the watch. Messages icon: reset the counter.
     private static let phoneIconX: CGFloat = 0.138
+    private static let safariIconX: CGFloat = 0.381
     private static let messagesIconX: CGFloat = 0.623
 
     /// Hidden mode: only the bundled background picture and a simulated island.
@@ -83,8 +83,9 @@ struct ContentView: View {
                 // hit area sits right on top of each one.
                 let pictureHeight = geo.size.width / Self.pictureRatio
                 let dockY = pictureHeight * Self.dockIconY - (pictureHeight - geo.size.height) / 2
+                // Phone: back to the watch. Safari: reset. Messages: power off.
                 hitArea(geo.size.width, x: Self.phoneIconX, y: dockY) { hidden = false }
-                hitArea(geo.size.width, x: Self.messagesIconX, y: dockY) {
+                hitArea(geo.size.width, x: Self.safariIconX, y: dockY) {
                     counter.reset()
                     // A double tap in the hand and a bounce of the island tell
                     // the reset apart from a normal count.
@@ -94,15 +95,20 @@ struct ContentView: View {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
                     }
                 }
+                hitArea(geo.size.width, x: Self.messagesIconX, y: dockY) { counter.shutdown() }
             }
         }
         .ignoresSafeArea()
     }
 
+    /// An invisible button over an icon of the picture, with a thin black
+    /// frame that makes the icon stand out slightly.
     private func hitArea(_ width: CGFloat, x: CGFloat, y: CGFloat, action: @escaping () -> Void) -> some View {
-        Color.clear
+        RoundedRectangle(cornerRadius: width * 0.042)
+            .stroke(Color.black.opacity(0.55), lineWidth: 2)
+            .frame(width: width * 0.178, height: width * 0.178)
+            .padding(width * 0.015)
             .contentShape(Rectangle())
-            .frame(width: width * 0.2, height: width * 0.2)
             .onTapGesture(perform: action)
             .position(x: width * x, y: y)
     }
