@@ -21,14 +21,16 @@ struct AlarmClockFace: View {
                 .frame(width: radius * 2, height: radius * 2)
             // Three o'clock is angle zero; each hour is 30 degrees clockwise.
             Circle().trim(from: 0, to: CGFloat(span) / 12)
-                .stroke(color.opacity(0.75), style: StrokeStyle(lineWidth: side * 0.15, lineCap: .round))
+                .stroke(color.opacity(0.9), style: StrokeStyle(lineWidth: side * 0.15, lineCap: .round))
                 .frame(width: radius * 2, height: radius * 2)
                 .rotationEffect(.degrees(Double(fromHour) * 30 - 90))
             ForEach(1...12, id: \.self) { hour in
                 let angle = (Double(hour) * 30 - 90) * .pi / 180
+                // The hours on the tinted span stand out: white and larger.
+                let tinted = (hour - fromHour + 12) % 12 <= span
                 Text("\(hour)")
-                    .font(.system(size: side * 0.095, weight: .heavy))
-                    .foregroundColor(ink)
+                    .font(.system(size: side * (tinted ? 0.125 : 0.095), weight: .heavy))
+                    .foregroundColor(tinted ? .white : ink)
                     .offset(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle)))
             }
             Image(systemName: "bell.fill").font(.system(size: side * 0.22)).foregroundColor(textColor)
