@@ -101,13 +101,14 @@ struct ContentView: View {
         .ignoresSafeArea()
     }
 
-    /// An invisible button over an icon of the picture, with a thin black
-    /// frame that makes the icon stand out slightly.
+    /// An invisible button over an icon of the picture, with a soft black
+    /// shadow hugging its edge so it stands out slightly.
     private func hitArea(_ width: CGFloat, x: CGFloat, y: CGFloat, action: @escaping () -> Void) -> some View {
-        RoundedRectangle(cornerRadius: width * 0.042)
-            .stroke(Color.black.opacity(0.55), lineWidth: 2)
-            .frame(width: width * 0.178, height: width * 0.178)
-            .padding(width * 0.015)
+        RoundedRectangle(cornerRadius: width * 0.037)
+            .stroke(Color.black.opacity(0.5), lineWidth: 3)
+            .blur(radius: 2)
+            .frame(width: width * 0.164, height: width * 0.164)
+            .padding(width * 0.02)
             .contentShape(Rectangle())
             .onTapGesture(perform: action)
             .position(x: width * x, y: y)
