@@ -161,7 +161,7 @@ class HomeView(
             fill(Color.argb(alpha, 0, 0, 0))
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 2.5f * d
-            canvas.drawRoundRect(box, side * CORNER + grow * d, side * CORNER + grow * d, paint)
+            canvas.drawRoundRect(box, side * DOCK_CORNER + grow * d, side * DOCK_CORNER + grow * d, paint)
         }
     }
 
@@ -173,8 +173,8 @@ class HomeView(
         val high = scale * 0.0606f
         val p = text(Color.WHITE, scale * 0.0405f, regular)
         val wide = max(scale * 0.0735f, p.measureText(value) + scale * 0.025f)
-        val right = iconX + scale * 0.1037f
-        val cy = iconY - scale * 0.0719f
+        val right = iconX + side * 0.6f
+        val cy = iconY - side * 0.42f
         box.set(right - wide, cy - high / 2, right, cy + high / 2)
         canvas.drawRoundRect(box, high / 2, high / 2, fill(BADGE))
         drawCentred(canvas, value, right - wide / 2, cy, text(Color.WHITE, scale * 0.0405f, regular))
@@ -371,13 +371,15 @@ class HomeView(
     private companion object {
         // Geometry of the picture, as fractions of its width (x, sizes) and
         // of its height (y).
-        val ROW_X = floatArrayOf(0.1564f, 0.3855f, 0.6135f)
-        const val ROW_Y = 0.702f
-        const val ROW_LABEL_Y = 0.754f
-        val DOCK_X = floatArrayOf(0.1716f, 0.3898f, 0.6091f, 0.8274f)
-        const val DOCK_Y = 0.9205f
-        const val ICON_SIDE = 0.154f
+        val ROW_X = floatArrayOf(0.1454f, 0.3815f, 0.6176f)
+        const val ROW_Y = 0.6858f
+        const val ROW_LABEL_Y = 0.7392f
+        val DOCK_X = floatArrayOf(0.1454f, 0.3815f, 0.6176f, 0.8537f)
+        const val DOCK_Y = 0.8342f
+        const val ICON_SIDE = 0.148f
         const val CORNER = 0.235f
+        /** The icons of the picture are round. */
+        const val DOCK_CORNER = 0.5f
 
         const val SWIPE_DISTANCE = 30f   // dp
         const val LONG_PRESS = 1000L     // ms
