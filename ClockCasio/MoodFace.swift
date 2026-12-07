@@ -1,23 +1,25 @@
 import SwiftUI
 
 /// A face that tells at a glance how the counter is doing, on the usual scale
-/// of mood faces: neutral near the start, three sadder stages below it and
-/// three happier stages above it. A row of stars counts the points gone
-/// into the current mood.
+/// of mood faces: neutral near zero, three sadder stages below it and four
+/// happier stages above it. It follows the factor of the counter, not the
+/// counter itself. A row of stars counts the points gone into the current
+/// mood.
 struct MoodFace: View {
-    /// Counts above (positive) or below (negative) the starting value.
+    /// The factor of the counter, positive or negative.
     let offset: Int
     let side: CGFloat
 
     /// Where each mood starts, from the saddest to the happiest, with its face.
     private static let stages: [(from: Int, face: String)] = [
         (Int.min, "\u{1F621}"),  // angry
-        (-14, "\u{1F62D}"),      // crying loudly
-        (-9, "\u{1F641}"),       // slightly frowning
-        (-4, "\u{1F610}"),       // neutral
-        (7, "\u{1F642}"),        // slightly smiling
-        (14, "\u{1F604}"),       // grinning
-        (18, "\u{1F911}"),       // money-mouth, dollar eyes
+        (-3, "\u{1F62D}"),       // crying loudly
+        (-2, "\u{1F641}"),       // slightly frowning
+        (-1, "\u{1F610}"),       // neutral
+        (2, "\u{1F642}"),        // slightly smiling
+        (3, "\u{1F604}"),        // grinning
+        (4, "\u{1F601}"),        // beaming
+        (5, "\u{1F911}"),        // money-mouth, dollar eyes
     ]
 
     private var stage: Int { Self.stages.lastIndex { offset >= $0.from }! }

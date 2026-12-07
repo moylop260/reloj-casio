@@ -72,7 +72,7 @@ struct ContentView: View {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 }
-                iconButton(slot: 3, in: geo.size) {
+                iconButton(slot: 2, in: geo.size) {
                     divisorText = ""
                     editingDivisor = true
                 }
@@ -109,9 +109,9 @@ struct ContentView: View {
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
     /// clock with two alarms, which is fixed decoration, a clock whose ring
-    /// shows the counter and resets it, a mood face that follows the
-    /// counter, and the factor of the counter over its divisor, which a tap
-    /// lets the user change.
+    /// shows the counter and resets it, the factor of the counter over its
+    /// divisor, which a tap lets the user change, and a mood face that
+    /// follows that factor.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -128,12 +128,12 @@ struct ContentView: View {
             .position(x: left + scale * Self.lastRowX[0], y: y)
             lcdIcon(side) { CounterClockFace(offset: counter.offset, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
-            MoodFace(offset: counter.offset, side: side)
-                .position(x: left + scale * Self.lastRowX[2], y: y)
-            FactorFace(factor: counter.factor, divisor: counter.divisor, side: side)
+            MoodFace(offset: counter.factor, side: side)
                 .position(x: left + scale * Self.lastRowX[3], y: y)
-            appName("Factor", scale, x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowLabelY)
-            appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
+            FactorFace(factor: counter.factor, divisor: counter.divisor, side: side)
+                .position(x: left + scale * Self.lastRowX[2], y: y)
+            appName("Factor", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
+            appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Temp", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
         }

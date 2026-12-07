@@ -15,15 +15,16 @@ you drive by swiping on the screen.
   tints one more hour anticlockwise: yellow for the first 4, red from 5 on.
 - The middle of the clock shows how far the counter is from the start, in
   the colour of the ring.
-- A third icon is a mood face that follows the counter: neutral near the
-  start, sadder from 5, 10 and 15 below, happier from 7, 14 and 18 above.
-  Under the face, one star per count gone into the current mood.
-- A fourth icon shows the factor: the distance of the counter from the
+- A third icon shows the factor: the distance of the counter from the
   start divided by a divisor, rounded to the nearest whole number (an exact
   half rounds towards zero). The divisor starts at 6 on every reset and loses
   one for every 62 swipes in either direction (52 plus 20%), down to 1.
   Tapping the icon sets the divisor to any whole number without touching the
   counter.
+- A fourth icon is a mood face that follows the factor: neutral from -1 to
+  1, sadder at -2 and -3, angry from -4 down, happier at 2, 3 and 4, and
+  dollar eyes from 5 up. Under the face, one star per point of the factor
+  gone into the current mood.
 - Past twelve counts in either direction the ring starts another turn, drawn
   in a darker shade over the full one.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
