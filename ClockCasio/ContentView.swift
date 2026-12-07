@@ -59,6 +59,7 @@ struct ContentView: View {
                     .resizable().interpolation(.high).scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
                 lcdIcons(in: geo.size)
+                resetButton(in: geo.size)
                 // Two dock icons of the picture are the controls, each marked
                 // by a soft shadow. Phone leaves for the real Phone app while
                 // the counter keeps running; the last one picks another
@@ -94,7 +95,7 @@ struct ContentView: View {
 
     /// Four home-screen sized icons in the empty bottom row of the picture:
     /// one clock per alarm and the MIN and MAX temperatures, which are fixed
-    /// decoration, and a clock whose ring shows the counter.
+    /// decoration, and a clock whose ring shows the counter and resets it.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -173,6 +174,23 @@ struct ContentView: View {
             Log.write("phone: url \(ok)")
             if !ok { fallBack() }
         }
+    }
+
+    /// An invisible button over the counter clock icon: a tap resets the
+    /// counter, with a success haptic to confirm it.
+    private func resetButton(in size: CGSize) -> some View {
+        let scale = max(size.width, size.height * Self.pictureRatio)
+        let pictureHeight = scale / Self.pictureRatio
+        let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
+        let side = scale * Self.dockIconSide
+        return Color.clear
+            .frame(width: side * 1.25, height: side * 1.25)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                counter.reset()
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            }
+            .position(x: left + scale * Self.lastRowX[3], y: top + pictureHeight * Self.lastRowY)
     }
 
     /// A tappable dock icon of the picture, with a soft shadow hugging its

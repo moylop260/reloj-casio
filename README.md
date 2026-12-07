@@ -12,7 +12,8 @@ buttons.
 - **Volume up** adds 1, **volume down** subtracts 1. The system volume is
   re-centred behind the scenes so there is always room to press either way.
 - **Swipe up / swipe down** on the screen does the same.
-- Holding **volume down for 5 seconds** resets the counter.
+- Tapping the counter clock, or holding **volume down for 5 seconds**, resets
+  the counter.
 - Each count above the start tints one more hour of the clock ring clockwise
   from twelve: yellow up to 6, green from 7 on. Each count below the start
   tints one more hour anticlockwise: yellow down to 9 o'clock, red beyond.
