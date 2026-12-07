@@ -8,6 +8,9 @@ struct ContentView: View {
     @State private var customBackground = UIImage(contentsOfFile: ContentView.customBackgroundFile.path)
     @State private var picking = false
     @State private var picked: PhotosPickerItem?
+    /// The budget of swipes as last painted on its badge: the badge does not
+    /// follow the budget, it is repainted only on a tap of its icon.
+    @AppStorage("shownSwipesLeft") private var shownSwipesLeft = Counter.initialDivisor * Counter.swipesPerDivisorStep
     @State private var editingDivisor = false
     @State private var divisorText = ""
 
@@ -72,7 +75,11 @@ struct ContentView: View {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 }
-                badge("\(counter.swipesLeft)", x: Self.dockIconX[1], y: Self.dockIconY, in: geo.size)
+                badge("\(shownSwipesLeft)", x: Self.dockIconX[1], y: Self.dockIconY, in: geo.size)
+                dockControl(column: 1, in: geo.size, marked: false) {
+                    shownSwipesLeft = counter.swipesLeft
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                }
                 badge("\(counter.divisor)", x: Self.dockIconX[2], y: Self.dockIconY, in: geo.size)
                 // The third dock icon, whose badge is the divisor, changes it.
                 dockControl(column: 2, in: geo.size, marked: false) {
