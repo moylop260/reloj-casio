@@ -14,7 +14,7 @@ struct ContentView: View {
     @State private var picked: PhotosPickerItem?
 
     private static let customBackgroundFile = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("background.jpg")
+        .appendingPathComponent("custom-background.jpg")
 
     var body: some View {
         ZStack {
@@ -47,6 +47,9 @@ struct ContentView: View {
         .persistentSystemOverlays(hidden ? .hidden : .automatic)
         .defersSystemGestures(on: hidden ? .bottom : [])
         .onAppear {
+            // An early version stored its picked picture under this name; drop
+            // it so it cannot come back as the background.
+            try? FileManager.default.removeItem(at: Self.customBackgroundFile.deletingLastPathComponent().appendingPathComponent("background.jpg"))
             counter.start()
             UIApplication.shared.isIdleTimerDisabled = true
         }
