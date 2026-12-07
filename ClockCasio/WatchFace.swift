@@ -108,7 +108,7 @@ struct WatchFace: View {
                 HStack(alignment: .bottom, spacing: u * 2) {
                     HStack(spacing: u * 1.5) {
                         alarm("2:06am", darkGreen)
-                        alarm("10:01pm", darkRed)
+                        alarm("10:01pm", darkRed, upsideDown: true)
                     }
                     Spacer()
                     temperature("MIN", "-25°", red)
@@ -170,9 +170,10 @@ struct WatchFace: View {
         .fixedSize()
     }
 
-    private func alarm(_ text: String, _ color: Color) -> some View {
+    private func alarm(_ text: String, _ color: Color, upsideDown: Bool = false) -> some View {
         HStack(spacing: u * 0.6) {
             Image(systemName: "bell.fill").font(.system(size: u * 2.4)).foregroundColor(ink)
+                .scaleEffect(y: upsideDown ? -1 : 1)
             Text(text).font(.system(size: u * 3.4, weight: .heavy, design: .monospaced)).foregroundColor(color)
         }
         .lineLimit(1).fixedSize()
