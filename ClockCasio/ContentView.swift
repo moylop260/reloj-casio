@@ -39,14 +39,12 @@ struct ContentView: View {
                 customBackground = image
             }
         }
-        .alert("Factor", isPresented: $editingDivisor) {
+        .alert("", isPresented: $editingDivisor) {
             TextField("\(Counter.initialDivisor)", text: $divisorText).keyboardType(.numberPad)
             Button("OK") {
                 if let value = Int(divisorText.trimmingCharacters(in: .whitespaces)) { counter.setDivisor(value) }
             }
             Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Divide the counter by")
         }
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .bottom)
