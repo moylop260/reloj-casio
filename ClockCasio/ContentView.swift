@@ -2,7 +2,7 @@ import PhotosUI
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var counter = VolumeCounter()
+    @StateObject private var counter = Counter()
     @Environment(\.scenePhase) private var phase
     /// A picture the user picked to replace the bundled background.
     @State private var customBackground = UIImage(contentsOfFile: ContentView.customBackgroundFile.path)
@@ -16,7 +16,6 @@ struct ContentView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             homeScreen
-            HiddenVolumeView(view: counter.volumeView).frame(width: 1, height: 1).opacity(0.01)
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 30).onEnded { g in
@@ -40,7 +39,6 @@ struct ContentView: View {
             for name in ["background.jpg", "custom-background.jpg"] {
                 try? FileManager.default.removeItem(at: Self.customBackgroundFile.deletingLastPathComponent().appendingPathComponent(name))
             }
-            counter.start()
             UIApplication.shared.isIdleTimerDisabled = true
         }
         .onChange(of: phase) { p in
@@ -109,9 +107,9 @@ struct ContentView: View {
                 ], side: side)
             }
             .position(x: left + scale * Self.lastRowX[0], y: y)
-            lcdIcon(side) { CounterClockFace(offset: counter.count - VolumeCounter.initialValue, side: side) }
+            lcdIcon(side) { CounterClockFace(offset: counter.offset, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
-            MoodFace(offset: counter.count - VolumeCounter.initialValue, side: side)
+            MoodFace(offset: counter.offset, side: side)
                 .position(x: left + scale * Self.lastRowX[2], y: y)
             appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
@@ -142,25 +140,21 @@ struct ContentView: View {
     /// scheme, then the system workspace, and as a last resort it just sends
     /// this app to the background, which lands on the real home screen.
     private func openPhone() {
-        Log.write("phone: tap")
         let app = UIApplication.shared
         let fallBack = {
             let workspace = (NSClassFromString("LSApplicationWorkspace") as? NSObject.Type)?
                 .perform(NSSelectorFromString("defaultWorkspace"))?.takeUnretainedValue() as? NSObject
             let open = NSSelectorFromString("openApplicationWithBundleID:")
             if let workspace, workspace.responds(to: open) {
-                Log.write("phone: workspace")
                 _ = workspace.perform(open, with: "com.apple.mobilephone")
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
                 guard app.applicationState == .active else { return }
-                Log.write("phone: suspend")
                 app.perform(NSSelectorFromString("suspend"))
             }
         }
         guard let url = URL(string: "mobilephone://") else { return fallBack() }
         app.open(url, options: [:]) { ok in
-            Log.write("phone: url \(ok)")
             if !ok { fallBack() }
         }
     }
