@@ -101,8 +101,8 @@ struct ContentView: View {
     }
 
 
-    /// The dial with the two alarms, alone on the screen, with a button to
-    /// go back to the home-screen picture. Swipes do not count meanwhile.
+    /// The dial with the two alarms, alone on the screen. A tap anywhere
+    /// goes back to the home-screen picture. Swipes do not count meanwhile.
     private var alarms: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height) * 0.9
@@ -114,14 +114,9 @@ struct ContentView: View {
                         AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed),
                     ], side: side)
                 }
-                Button { showingAlarms = false } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 38))
-                        .foregroundStyle(.white, Color.white.opacity(0.25))
-                        .padding(14)
-                }
-                .position(x: geo.size.width - 44, y: geo.safeAreaInsets.top + 36)
             }
+            .contentShape(Rectangle())
+            .onTapGesture { showingAlarms = false }
         }
         .ignoresSafeArea()
     }

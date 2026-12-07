@@ -39,8 +39,8 @@ you drive by swiping on the screen.
 - The red badge on the third dock icon is the divisor. Tapping that icon
   sets the divisor to any whole number without touching the counter.
 - The other icon drawn in the bottom row is a clock showing the time of
-  day. Tapping it opens a dial with two alarms, full screen, with a button
-  to close it.
+  day. Tapping it opens a dial with two alarms, full screen, and a tap
+  anywhere closes it.
 - Every change gives a light haptic tap. The app makes no sound.
 - The counter value survives closing the app.
 
