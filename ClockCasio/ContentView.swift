@@ -103,8 +103,8 @@ struct ContentView: View {
     }
 }
 
-/// A black pill drawn over the real Dynamic Island cutout, with the counter
-/// to the left of the camera, as the system shows it for a Live Activity.
+/// A black pill drawn over the real Dynamic Island cutout: a stopwatch glyph
+/// left of the camera and the counter right of it, like the system stopwatch.
 struct SimulatedIsland: View {
     let count: Int
     let seconds: Int
@@ -118,24 +118,31 @@ struct SimulatedIsland: View {
         return Color(red: 0.95, green: 0.80, blue: 0.20)
     }
 
+    private let iconWidth: CGFloat = 22
+
     var body: some View {
-        // Mirrored padding on the right keeps the pill centred on the cutout.
         HStack(spacing: 0) {
-            label
-            Color.clear.frame(width: cutout.width - 20, height: cutout.height)
-            label.hidden()
+            // Invisible counterweight so the cutout stays centred on screen
+            // although the pill is wider on the right than on the left.
+            label.hidden().padding(.trailing, -iconWidth)
+            HStack(spacing: 0) {
+                Image(systemName: "stopwatch.fill").font(.system(size: 15)).foregroundColor(.orange)
+                    .frame(width: iconWidth)
+                Color.clear.frame(width: cutout.width - 20, height: cutout.height)
+                label
+            }
+            .padding(.horizontal, 12)
+            .background(Capsule().fill(Color.black))
         }
-        .padding(.horizontal, 12)
-        .background(Capsule().fill(Color.black))
     }
 
     private var label: some View {
         HStack(spacing: 0) {
-            Text(String(format: "%02d", count / 100)).foregroundColor(Color(red: 0.35, green: 0.65, blue: 1.0))
+            Text(String(format: "%02d", count / 100))
             Text(":")
             Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
             Text(":")
-            Text(String(format: "%02d", seconds)).foregroundColor(Color(red: 1.0, green: 0.45, blue: 0.75))
+            Text(String(format: "%02d", seconds))
             Text(" hrs").font(.system(size: 9, weight: .bold)).foregroundColor(.white.opacity(0.8))
         }
         .font(.system(size: 13, weight: .bold).monospacedDigit())

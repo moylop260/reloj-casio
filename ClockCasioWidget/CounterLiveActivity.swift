@@ -25,12 +25,9 @@ struct ClockText: View {
         return Color(red: 0.95, green: 0.80, blue: 0.20)
     }
 
-    private let hourColor = Color(red: 0.35, green: 0.65, blue: 1.0)
-    private let secondColor = Color(red: 1.0, green: 0.45, blue: 0.75)
-
     var body: some View {
         HStack(spacing: 0) {
-            Text(String(format: "%02d", state.count / 100)).foregroundColor(hourColor)
+            Text(String(format: "%02d", state.count / 100))
             Text(":")
             Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
             Text(":")
@@ -39,7 +36,6 @@ struct ClockText: View {
                     Text(timerInterval: state.secondsBase...state.secondsBase.addingTimeInterval(36000), countsDown: false)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 200, alignment: .trailing)
-                        .foregroundColor(secondColor)
                 }
                 .clipped()
             Text(" hrs").font(unitFont).foregroundColor(.white.opacity(0.8))
@@ -59,12 +55,16 @@ struct CounterLiveActivity: Widget {
         } dynamicIsland: { ctx in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.center) {
-                    ClockText(state: ctx.state, font: .system(size: 40, weight: .bold), unitFont: .system(size: 18, weight: .bold))
+                    HStack(spacing: 10) {
+                        Image(systemName: "stopwatch.fill").font(.system(size: 30)).foregroundColor(.orange)
+                        ClockText(state: ctx.state, font: .system(size: 40, weight: .bold), unitFont: .system(size: 18, weight: .bold))
+                    }
                 }
             } compactLeading: {
-                ClockText(state: ctx.state, font: .system(size: 13, weight: .bold), unitFont: .system(size: 9, weight: .bold))
+                // Same glyph and tint the system stopwatch uses in the island.
+                Image(systemName: "stopwatch.fill").foregroundColor(.orange)
             } compactTrailing: {
-                EmptyView()
+                ClockText(state: ctx.state, font: .system(size: 13, weight: .bold), unitFont: .system(size: 9, weight: .bold))
             } minimal: {
                 Text(String(format: "%02d:%02d", ctx.state.count / 100, ctx.state.count % 100))
                     .font(.system(size: 11, weight: .bold).monospacedDigit())
