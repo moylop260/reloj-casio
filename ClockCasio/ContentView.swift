@@ -9,7 +9,7 @@ struct ContentView: View {
     private static let dockIconY: CGFloat = 0.943
     private static let phoneIconX: CGFloat = 0.138
     private static let safariIconX: CGFloat = 0.381
-    private static let messagesIconX: CGFloat = 0.623
+    private static let musicIconX: CGFloat = 0.862
 
     /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
@@ -83,7 +83,7 @@ struct ContentView: View {
                 // hit area sits right on top of each one.
                 let pictureHeight = geo.size.width / Self.pictureRatio
                 let dockY = pictureHeight * Self.dockIconY - (pictureHeight - geo.size.height) / 2
-                // The app's own buttons, drawn over the first three dock icons
+                // The app's own buttons, drawn over dock icons of the picture
                 // in the colours of the icon each one covers.
                 dockButton("eye", glyph: .white, fill: Self.green, geo.size.width, x: Self.phoneIconX, y: dockY) { hidden = false }
                 dockButton("arrow.counterclockwise", glyph: Self.blue, fill: [.white, Color(white: 0.93)], geo.size.width, x: Self.safariIconX, y: dockY) {
@@ -96,13 +96,15 @@ struct ContentView: View {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
                     }
                 }
-                dockButton("power", glyph: .white, fill: Self.green, geo.size.width, x: Self.messagesIconX, y: dockY) { counter.shutdown() }
+                // Messages keeps its own icon and does nothing; Music is the power button.
+                dockButton("power", glyph: .white, fill: Self.red, geo.size.width, x: Self.musicIconX, y: dockY) { counter.shutdown() }
             }
         }
         .ignoresSafeArea()
     }
 
     private static let green = [Color(red: 0.40, green: 0.90, blue: 0.45), Color(red: 0.08, green: 0.72, blue: 0.25)]
+    private static let red = [Color(red: 1.0, green: 0.38, blue: 0.45), Color(red: 0.93, green: 0.14, blue: 0.24)]
     private static let blue = Color(red: 0.10, green: 0.50, blue: 0.95)
 
     /// A button shaped and coloured like a home-screen icon, placed exactly
@@ -112,6 +114,8 @@ struct ContentView: View {
         RoundedRectangle(cornerRadius: width * 0.038, style: .continuous)
             .fill(LinearGradient(colors: fill, startPoint: .top, endPoint: .bottom))
             .frame(width: width * 0.168, height: width * 0.168)
+            // Soft shadow hugging the edge, so the button stands out slightly.
+            .shadow(color: .black.opacity(0.55), radius: 3)
             .overlay(Image(systemName: symbol).font(.system(size: width * 0.085, weight: .bold)).foregroundColor(glyph))
             .padding(width * 0.015)
             .contentShape(Rectangle())
