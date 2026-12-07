@@ -97,7 +97,7 @@ final class VolumeCounter: ObservableObject {
         // on every app transition, and periodically otherwise.
         ticks += 1
         if force || Date().timeIntervalSince(lastChange) < 20 || ticks % 5 == 0 { updateActivity() }
-        if activity == nil || activity?.activityState != .active { startActivity() }
+        if showsLiveActivity, activity == nil || activity?.activityState != .active { startActivity() }
     }
 
     func reset() { set(Self.initialValue) }
@@ -195,7 +195,15 @@ final class VolumeCounter: ObservableObject {
 
     // MARK: Live Activity (Dynamic Island)
 
+    /// The counter is read on a clock icon of the picture now, so no Live
+    /// Activity is started; flip this to bring the Dynamic Island back.
+    private let showsLiveActivity = false
+
     private func startActivity() {
+        guard showsLiveActivity else {
+            for old in Activity<CounterAttributes>.activities { Task { await old.end(nil, dismissalPolicy: .immediate) } }
+            return
+        }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         for old in Activity<CounterAttributes>.activities { Task { await old.end(nil, dismissalPolicy: .immediate) } }
         activity = try? Activity.request(

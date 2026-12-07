@@ -4,8 +4,6 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
-    /// Briefly true after a reset, to bounce the simulated island.
-    @State private var pulse = false
     /// A picture the user picked to replace the bundled background.
     @State private var customBackground = UIImage(contentsOfFile: ContentView.customBackgroundFile.path)
     @State private var picking = false
@@ -34,9 +32,6 @@ struct ContentView: View {
                 customBackground = image
             }
         }
-        // The simulated island covers part of the status bar, so the app hides
-        // it and draws the clock itself.
-        .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .bottom)
         .onAppear {
@@ -55,41 +50,22 @@ struct ContentView: View {
 
     // MARK: Home screen picture
 
-    /// The only screen of the app: a home-screen picture with a simulated
-    /// island for the counter and a few of its icons acting as controls.
+    /// The only screen of the app: a home-screen picture with a few icons of
+    /// its own, one of which shows the counter, and two dock icons as controls.
     private var homeScreen: some View {
         GeometryReader { geo in
             ZStack(alignment: .top) {
                 (customBackground.map(Image.init(uiImage:)) ?? Image("Background"))
                     .resizable().interpolation(.high).scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
-                StatusBarClock()
-                    .position(x: geo.size.width * 0.185, y: 30)
-                SimulatedIsland(count: counter.count, seconds: counter.seconds)
-                    .scaleEffect(pulse ? 1.25 : 1, anchor: .top)
-                    .frame(width: geo.size.width, alignment: .center)
-                    .padding(.top, 11)
                 lcdIcons(in: geo.size)
-                // Dock icons of the picture are the controls. Each keeps its
-                // own artwork; only the reset one gets a small corner badge. The
-                // second icon of the dock does nothing.
-                // Phone, without a badge: leaves for the real Phone app. The
-                // counter keeps running behind, in the real island.
-                dockControl(nil, column: 0, in: geo.size) { openPhone() }
-                dockControl("arrow.counterclockwise", glyph: Self.blue, fill: .white, column: 2, in: geo.size) {
-                    counter.reset()
-                    // A double tap in the hand and a bounce of the island tell
-                    // the reset apart from a normal count.
-                    UINotificationFeedbackGenerator().notificationOccurred(.success)
-                    withAnimation(.easeOut(duration: 0.15)) { pulse = true }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.5)) { pulse = false }
-                    }
-                }
-                // The last dock icon, which the picture shows as Photos and
-                // without a badge: pick another background picture. A long
-                // press goes back to the bundled one.
-                dockControl(nil, column: 3, in: geo.size, onLongPress: {
+                // Two dock icons of the picture are the controls, each marked
+                // by a soft shadow. Phone leaves for the real Phone app while
+                // the counter keeps running; the last one picks another
+                // background picture, and a long press on it goes back to the
+                // bundled one.
+                dockControl(column: 0, in: geo.size) { openPhone() }
+                dockControl(column: 3, in: geo.size, onLongPress: {
                     try? FileManager.default.removeItem(at: Self.customBackgroundFile)
                     customBackground = nil
                 }) { picking = true }
@@ -98,20 +74,16 @@ struct ContentView: View {
         .ignoresSafeArea()
     }
 
-    private static let blue = Color(red: 0.10, green: 0.50, blue: 0.95)
 
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
-    /// First three slots of the bottom row of icons, which the picture leaves empty.
-    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135]
+    /// The four slots of the bottom row of icons, which the picture leaves empty.
+    private static let lastRowX: [CGFloat] = [0.1564, 0.3855, 0.6135, 0.8426]
     private static let lastRowY: CGFloat = 0.702
     private static let lastRowLabelY: CGFloat = 0.754
     private static let dockIconX: [CGFloat] = [0.1716, 0.3898, 0.6091, 0.8274]
     private static let dockIconY: CGFloat = 0.9205
     private static let dockIconSide: CGFloat = 0.154      // of the width
-    private static let badgeOffsetX: CGFloat = 0.0673     // of the width, from the icon centre
-    private static let badgeY: CGFloat = 0.8875
-    private static let badgeSide: CGFloat = 0.072         // of the width
 
     private static let lcd = Color(red: 0.74, green: 0.76, blue: 0.70)
     private static let ink = Color(red: 0.10, green: 0.12, blue: 0.10)
@@ -120,9 +92,9 @@ struct ContentView: View {
     private static let lcdRed = Color(red: 0.85, green: 0.15, blue: 0.15)
     private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
 
-    /// Three home-screen sized icons in the empty bottom row of the picture, with
-    /// the fixed readings of the watch LCD: one clock per alarm and the MIN
-    /// and MAX temperatures. They are decoration only and do nothing.
+    /// Four home-screen sized icons in the empty bottom row of the picture:
+    /// one clock per alarm and the MIN and MAX temperatures, which are fixed
+    /// decoration, and a clock whose ring shows the counter.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -134,6 +106,8 @@ struct ContentView: View {
                 .position(x: left + scale * Self.lastRowX[0], y: y)
             lcdIcon(side) { AlarmClockFace(fromHour: 10, toHour: 1, color: Self.lcdRed, textColor: Self.darkRed, upsideDownBell: true, side: side) }
                 .position(x: left + scale * Self.lastRowX[1], y: y)
+            lcdIcon(side) { CounterClockFace(offset: counter.count - VolumeCounter.initialValue, side: side) }
+                .position(x: left + scale * Self.lastRowX[3], y: y)
             appName("Wake up", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Sleep", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Temp", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
@@ -201,109 +175,23 @@ struct ContentView: View {
         }
     }
 
-    /// A tappable dock icon of the picture, optionally with a notification-style
-    /// badge on its top-right corner, where iOS draws the unread count.
-    private func dockControl(_ symbol: String?, glyph: Color = .clear, fill: Color = .clear, column: Int, in size: CGSize,
-                             onLongPress: @escaping () -> Void = {}, action: @escaping () -> Void) -> some View {
+    /// A tappable dock icon of the picture, with a soft shadow hugging its
+    /// edge to tell it apart from the icons that do nothing.
+    private func dockControl(column: Int, in size: CGSize, onLongPress: @escaping () -> Void = {},
+                             action: @escaping () -> Void) -> some View {
         // The picture is scaled to fill and centred, like the Image above.
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
         let left = (size.width - scale) / 2, top = (size.height - pictureHeight) / 2
-        let iconX = left + scale * Self.dockIconX[column]
-        let iconY = top + pictureHeight * Self.dockIconY
         let side = scale * Self.dockIconSide
-        let badge = scale * Self.badgeSide
-        return ZStack {
-            Color.clear
-                .frame(width: side * 1.25, height: side * 1.35)
-                .contentShape(Rectangle())
-                .onTapGesture(perform: action)
-                .onLongPressGesture(minimumDuration: 1, perform: onLongPress)
-                .position(x: iconX, y: iconY)
-            if let symbol {
-                Circle().fill(fill)
-                    .frame(width: badge, height: badge)
-                    .shadow(color: .black.opacity(0.25), radius: 1.5, y: 1)
-                    .overlay(Image(systemName: symbol).font(.system(size: badge * 0.56, weight: .bold)).foregroundColor(glyph))
-                    .position(x: iconX + scale * Self.badgeOffsetX, y: top + pictureHeight * Self.badgeY)
-                    .allowsHitTesting(false)
-            }
-        }
-    }
-}
-
-/// The phone's real time, drawn where the status bar shows it. The status bar
-/// itself is hidden, because its right side would sit under the simulated island.
-struct StatusBarClock: View {
-    private static let formatter: DateFormatter = {
-        let f = DateFormatter()
-        // Follow the 12 or 24 hour setting, without the am/pm suffix.
-        let uses12 = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current)?.contains("a") ?? false
-        f.dateFormat = uses12 ? "h:mm" : "H:mm"
-        return f
-    }()
-
-    var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            Text(Self.formatter.string(from: context.date))
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundColor(.white)
-                .fixedSize()
-        }
-    }
-}
-
-/// A black pill drawn over the real Dynamic Island cutout: a stopwatch glyph
-/// and the counter, together on the right of the camera so the clock on the
-/// left of the status bar stays free.
-struct SimulatedIsland: View {
-    let count: Int
-    let seconds: Int
-
-    /// Size of the hardware cutout, in points.
-    private let cutout = CGSize(width: 126, height: 37)
-    private var minutes: Int { count % 100 }
-    private var minuteColor: Color {
-        // 30 is the default value: plain white marks it (black in the app).
-        if minutes == 30 { return .white }
-        if minutes >= 37 { return Color(red: 0.25, green: 0.85, blue: 0.35) }
-        if minutes <= 25 { return Color(red: 1.0, green: 0.30, blue: 0.28) }
-        return Color(red: 0.95, green: 0.80, blue: 0.20)
-    }
-
-    var body: some View {
-        HStack(spacing: 0) {
-            // Invisible counterweight so the cutout stays centred on screen
-            // although the pill only grows to the right.
-            content.hidden()
-            HStack(spacing: 0) {
-                Color.clear.frame(width: cutout.width - 20, height: cutout.height)
-                content
-            }
-            .padding(.horizontal, 12)
-            .background(Capsule().fill(Color.black))
-        }
-    }
-
-    private var content: some View {
-        HStack(spacing: 3) {
-            Image(systemName: "stopwatch.fill").font(.system(size: 12)).foregroundColor(.orange)
-            label
-        }
-    }
-
-    private var label: some View {
-        HStack(spacing: 0) {
-            Text(String(format: "%02d", count / 100))
-            Text(":")
-            Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
-            Text(":")
-            Text(String(format: "%02d", seconds))
-            Text(" h").font(.system(size: 9, weight: .bold)).foregroundColor(.white.opacity(0.8))
-        }
-        .font(.system(size: 13, weight: .bold).monospacedDigit())
-        .foregroundColor(.white)
-        .lineLimit(1)
-        .fixedSize()
+        return RoundedRectangle(cornerRadius: side * 0.235, style: .continuous)
+            .stroke(Color.black.opacity(0.6), lineWidth: 3.5)
+            .blur(radius: 2.5)
+            .frame(width: side, height: side)
+            .padding(side * 0.15)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: action)
+            .onLongPressGesture(minimumDuration: 1, perform: onLongPress)
+            .position(x: left + scale * Self.dockIconX[column], y: top + pictureHeight * Self.dockIconY)
     }
 }
