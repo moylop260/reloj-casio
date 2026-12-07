@@ -3,10 +3,13 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var counter = VolumeCounter()
     @Environment(\.scenePhase) private var phase
-    /// Width over height of the bundled picture, and where its Phone icon
-    /// is centred, as fractions of the picture.
+    /// Width over height of the bundled picture, and where its dock icons
+    /// are centred, as fractions of the picture.
     private static let pictureRatio: CGFloat = 1272.0 / 2816.0
-    private static let phoneIcon = CGPoint(x: 0.138, y: 0.943)
+    private static let dockIconY: CGFloat = 0.943
+    /// Phone icon: back to the watch. Messages icon: reset the counter.
+    private static let phoneIconX: CGFloat = 0.138
+    private static let messagesIconX: CGFloat = 0.623
 
     /// Hidden mode: only the bundled background picture and a simulated island.
     @State private var hidden = false
@@ -73,19 +76,26 @@ struct ContentView: View {
                 SimulatedIsland(count: counter.count, seconds: counter.seconds)
                     .frame(width: geo.size.width, alignment: .center)
                     .padding(.top, 11)
-                // The Phone icon painted in the picture doubles as the way back
-                // to the watch: an invisible button sits right on top of it.
+                // Icons painted in the picture double as buttons: an invisible
+                // hit area sits right on top of each one.
                 let pictureHeight = geo.size.width / Self.pictureRatio
-                let side = geo.size.width * 0.2
-                Color.clear
-                    .contentShape(Rectangle())
-                    .frame(width: side, height: side)
-                    .onTapGesture { hidden = false }
-                    .position(x: geo.size.width * Self.phoneIcon.x,
-                              y: pictureHeight * Self.phoneIcon.y - (pictureHeight - geo.size.height) / 2)
+                let dockY = pictureHeight * Self.dockIconY - (pictureHeight - geo.size.height) / 2
+                hitArea(geo.size.width, x: Self.phoneIconX, y: dockY) { hidden = false }
+                hitArea(geo.size.width, x: Self.messagesIconX, y: dockY) {
+                    counter.reset()
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                }
             }
         }
         .ignoresSafeArea()
+    }
+
+    private func hitArea(_ width: CGFloat, x: CGFloat, y: CGFloat, action: @escaping () -> Void) -> some View {
+        Color.clear
+            .contentShape(Rectangle())
+            .frame(width: width * 0.2, height: width * 0.2)
+            .onTapGesture(perform: action)
+            .position(x: width * x, y: y)
     }
 
     private func icon(_ name: String, _ color: Color) -> some View {
