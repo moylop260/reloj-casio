@@ -13,9 +13,21 @@ struct ClockText: View {
     let state: CounterAttributes.ContentState
     let font: Font
 
+    private var minutes: Int { state.count % 100 }
+
+    /// Same thresholds as the watch face in the app, in brighter shades so
+    /// they stay readable on the island's black background.
+    private var minuteColor: Color {
+        if minutes >= 37 { return Color(red: 0.25, green: 0.85, blue: 0.35) }
+        if minutes <= 25 { return Color(red: 1.0, green: 0.30, blue: 0.28) }
+        return Color(red: 0.95, green: 0.80, blue: 0.20)
+    }
+
     var body: some View {
         HStack(spacing: 0) {
-            Text(String(format: "%02d:%02d:", state.count / 100, state.count % 100))
+            Text(String(format: "%02d:", state.count / 100))
+            Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
+            Text(":")
             Text("00").hidden()
                 .overlay(alignment: .trailing) {
                     Text(timerInterval: state.secondsBase...state.secondsBase.addingTimeInterval(36000), countsDown: false)
