@@ -131,9 +131,11 @@ struct SimulatedIsland: View {
 
     private var label: some View {
         HStack(spacing: 0) {
-            Text(String(format: "%02d:", count / 100))
+            Text(String(format: "%02d", count / 100)).foregroundColor(Color(red: 0.35, green: 0.65, blue: 1.0))
+            Text(":")
             Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
-            Text(String(format: ":%02d", seconds))
+            Text(":")
+            Text(String(format: "%02d", seconds)).foregroundColor(Color(red: 1.0, green: 0.45, blue: 0.75))
         }
         .font(.system(size: 13, weight: .bold).monospacedDigit())
         .foregroundColor(.white)

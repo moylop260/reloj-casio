@@ -23,9 +23,13 @@ struct ClockText: View {
         return Color(red: 0.95, green: 0.80, blue: 0.20)
     }
 
+    private let hourColor = Color(red: 0.35, green: 0.65, blue: 1.0)
+    private let secondColor = Color(red: 1.0, green: 0.45, blue: 0.75)
+
     var body: some View {
         HStack(spacing: 0) {
-            Text(String(format: "%02d:", state.count / 100))
+            Text(String(format: "%02d", state.count / 100)).foregroundColor(hourColor)
+            Text(":")
             Text(String(format: "%02d", minutes)).foregroundColor(minuteColor)
             Text(":")
             Text("00").hidden()
@@ -33,6 +37,7 @@ struct ClockText: View {
                     Text(timerInterval: state.secondsBase...state.secondsBase.addingTimeInterval(36000), countsDown: false)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 200, alignment: .trailing)
+                        .foregroundColor(secondColor)
                 }
                 .clipped()
         }
