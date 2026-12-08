@@ -91,6 +91,13 @@ cd android
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+To hand the app to someone else, build it signed with your own key instead.
+Create a keystore with `keytool -genkeypair`, describe it in
+`android/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`,
+`keyPassword`; the file is not part of this repository) and run
+`./gradlew assembleRelease`. The signed package is
+`app/build/outputs/apk/release/app-release.apk`.
+
 This is a personal side-loaded app. Opening the Phone app relies on a private
 system call, which is not App Store friendly.
 
