@@ -12,7 +12,7 @@ val keystore = Properties().apply {
 }
 
 // The version of the app; `bump2version` rewrites this line.
-val appVersion = "1.0.1"
+val appVersion = "1.0.2"
 
 android {
     namespace = "com.moy.contador"

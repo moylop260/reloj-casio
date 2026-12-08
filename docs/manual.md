@@ -1,6 +1,6 @@
 ---
 title: Reloj Casio
-subtitle: User manual · Android · version 1.0.1
+subtitle: User manual · Android · version 1.0.2
 lang: en
 ---
 
