@@ -181,9 +181,9 @@ class HomeView(
     /**
      * A home-screen clock icon in the usual style: a white dial on black
      * that shows the time of day. Its thin red seconds hand does not run:
-     * it shows the counter, two and a half seconds for each unit, so it
-     * rests on 12 at zero, sits on the 1 at +2 and on the 11 at -2, and is
-     * back on 12 after twenty-four units. The hand is green above zero, red below it and
+     * it shows the counter, two seconds for each unit, so it rests on 12 at
+     * zero, sits on the 2 at +5 and on the 10 at -5, and is back on 12
+     * after thirty units. The hand is green above zero, red below it and
      * orange at zero.
      */
     private fun drawClockIcon(canvas: Canvas, cx: Float, cy: Float, side: Float) {
@@ -196,7 +196,7 @@ class HomeView(
         }
         val now = Calendar.getInstance()
         val minutes = now.get(Calendar.MINUTE) + now.get(Calendar.SECOND) / 60f
-        val seconds = Math.floorMod(counter.offset, 24) * 2.5f
+        val seconds = Math.floorMod(counter.offset, 30) * 2f
         val hours = now.get(Calendar.HOUR) + minutes / 60
         fun hand(turns: Float, length: Float, width: Float, color: Int) {
             canvas.save()

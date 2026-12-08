@@ -38,26 +38,28 @@ pequeña vibración.
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Recién reiniciado">
-<img src="img/up.jpg" width="22%" alt="Después de 4 hacia abajo">
-<img src="img/down.jpg" width="22%" alt="Después de 6 hacia arriba">
+<img src="img/up.jpg" width="22%" alt="Después de 5 hacia abajo">
+<img src="img/down.jpg" width="22%" alt="Después de 5 hacia arriba">
 </p>
 
 *Izquierda: recién reiniciado, aguja en el 12, carita neutra, 312
-deslizamientos. Centro: después de 4 hacia abajo, aguja verde en el 2.
-Derecha: después de 6 hacia arriba, aguja roja en el 9 y carita con cubrebocas
-sobre rojo.*
+deslizamientos. Centro: después de 5 hacia abajo, aguja verde en el 2.
+Derecha: después de 5 hacia arriba, aguja roja en el 10 y carita con
+cubrebocas sobre rojo.*
 
 ### 1 · Alarm: el contador en la aguja delgada
 
 El reloj marca la hora real con sus dos agujas negras. La aguja delgada de
 color no avanza sola: marca el contador. Descansa en el **12** cuando está en
-cero y se mueve 2.5 segundos por cada cuenta, así que cada **dos cuentas**
-llega al siguiente número: +2 queda en el 1, +4 en el 2, y −2 queda en el 11.
-Con una cuenta impar queda a la mitad entre dos números.
+cero y se mueve **2 segundos por cada cuenta**: +5 queda en el 2 (10
+segundos), +15 en el 6 (30 segundos), y −5 queda en el 10 (50 segundos).
+Léela como segundos y divide entre dos para saber el contador.
 
 La aguja es **verde** cuando el contador es positivo, **roja** cuando es
-negativo y **naranja** en cero. Después de 24 cuentas vuelve al 12, así que
-−30 se ve igual que −6: solo el color y la carita de Emojis los distinguen.
+negativo y **naranja** en cero. Después de 30 cuentas vuelve al 12, así que
++35 se ve igual que +5: solo la carita de Emojis los distingue. Con el
+divisor en 6, la carita 🤬 aparece por primera vez en +28, con la aguja en el
+segundo 56.
 
 ### 2 · Emojis: el resumen, y empezar de nuevo
 

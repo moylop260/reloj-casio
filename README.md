@@ -38,9 +38,8 @@ you drive by swiping on the screen.
   divisor, without touching the counter, and is answered with a thank-you.
 - The first icon drawn in the bottom row is a clock showing the time of
   day, except for its seconds hand, which shows the counter instead: it
-  rests on 12 at zero and moves two and a half seconds for each count, so
-  +2 is on the 1 and -2 on the 11, and it is back on 12 after twenty-four
-  counts. The
+  rests on 12 at zero and moves two seconds for each count, so +5 is on
+  the 2 and -5 on the 10, and it is back on 12 after thirty counts. The
   hand is green above the start, red below it and orange at the start.
   Tapping it opens a dial with two alarms, full screen, and a tap
   anywhere closes it.

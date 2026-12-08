@@ -37,25 +37,26 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Just reset">
-<img src="img/up.jpg" width="22%" alt="After 4 swipes down">
-<img src="img/down.jpg" width="22%" alt="After 6 swipes up">
+<img src="img/up.jpg" width="22%" alt="After 5 swipes down">
+<img src="img/down.jpg" width="22%" alt="After 5 swipes up">
 </p>
 
-*Left: just reset, hand on the 12, plain face, 312 swipes. Middle: after 4
-swipes down, green hand on the 2. Right: after 6 swipes up, red hand on the
-9 and a masked face on red.*
+*Left: just reset, hand on the 12, plain face, 312 swipes. Middle: after 5
+swipes down, green hand on the 2. Right: after 5 swipes up, red hand on the
+10 and a masked face on red.*
 
 ### 1 · Alarm: the counter on the thin hand
 
 The clock shows the real time with its two black hands. The thin coloured
 hand does not run: it shows the counter. It rests on the **12** at zero and
-moves two and a half seconds for each count, so every **two counts** take it
-to the next number: +2 is on the 1, +4 on the 2, and −2 is on the 11. An odd
-count leaves it halfway between two numbers.
+moves **two seconds for each count**: +5 is on the 2 (10 seconds), +15 on
+the 6 (30 seconds), and −5 is on the 10 (50 seconds). Read it as seconds and
+halve it to get the counter.
 
 The hand is **green** when the counter is above zero, **red** when it is
-below and **orange** at zero. After 24 counts it is back on the 12, so −30
-looks like −6: only the colour and the face of Emojis tell them apart.
+below and **orange** at zero. After 30 counts it is back on the 12, so +35
+looks like +5: only the face of Emojis tells them apart. With the divisor at
+6, the 🤬 face first shows at +28, with the hand on 56 seconds.
 
 ### 2 · Emojis: the summary, and starting over
 
