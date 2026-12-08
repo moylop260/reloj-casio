@@ -1,0 +1,143 @@
+---
+title: Reloj Casio
+subtitle: User manual · Android
+lang: en
+---
+
+## What it is
+
+An app that looks like the home screen of the phone but is really a
+**counter**. You swipe to add or subtract, and the icons at the bottom show
+the result discreetly.
+
+<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="The home screen with its seven buttons numbered"></p>
+
+### Gestures
+
+| Gesture             | What it does                                     |
+|---------------------|--------------------------------------------------|
+| **Swipe up**        | Adds 1 to the counter                            |
+| **Swipe down**      | Subtracts 1 from the counter                     |
+| **Swipe sideways**  | Leaves the counter alone, but spends one swipe   |
+
+You can swipe anywhere on the screen. Every swipe gives a short buzz.
+
+### Buttons
+
+| #  | Button       | What it does                                              |
+|----|--------------|-----------------------------------------------------------|
+| 1  | **Alarm**    | Opens the alarms dial, large                              |
+| 2  | **Temp**     | Shows the counter; tapping it resets everything           |
+| 3  | **Ánimo**    | A face that sums up how the counter is doing              |
+| 4  | **Phone**    | Opens the real dialer of the phone                        |
+| 5  | **Gmail**    | Red badge: the swipes you have left                       |
+| 6  | **Messages** | Red badge: the divisor; tapping it lets you change it     |
+| 7  | **Photos**   | Changes the background picture                            |
+
+## The counter: Temp and Ánimo
+
+<p align="center">
+<img src="img/home.jpg" width="22%" alt="Just reset">
+<img src="img/up.jpg" width="22%" alt="After 14 swipes up">
+<img src="img/down.jpg" width="22%" alt="After 15 swipes down">
+</p>
+
+*Left: just reset, 0°, plain face, 312 swipes. Middle: after 14 swipes up,
++14°, happy face on green. Right: after 15 swipes down, −15°, sick face on
+red.*
+
+### 2 · Temp: the counter
+
+The number in degrees is the counter: it starts at **0°**, goes up with every
+swipe up and down with every swipe down. The column of the thermometer
+follows the number and is completely full or empty at ±12.
+
+> **Tapping Temp resets everything:** the counter goes back to 0°, the swipes
+> to 312 and the divisor to 6. It buzzes to confirm.
+
+### 3 · Ánimo: the summary
+
+The face does not follow the counter itself but the **score**: the counter
+divided by the divisor (button 6), rounded to the nearest whole number. With
+a divisor of 6, +14° is a score of +2.
+
+| Score | −4 or less | −3 | −2 | −1 | 0 and +1 | +2 | +3 and +4 | +5 or more |
+|-------|:----------:|:--:|:--:|:--:|:--------:|:--:|:---------:|:----------:|
+| Face  | 🥶         | 😨 | 🤧 | 😷 | 🙂       | ☺️ | 🥵        | 🤬         |
+
+The icon is **green** when the score is positive, **red** when it is negative
+and **white** at zero. The gold stars under the face show how far the score
+has moved within that same face.
+
+## The red badges and the other buttons
+
+### 5 · Gmail: swipes left
+
+You start with **312**. Every swipe, in any direction, spends 1, and every
+five swipes spend 1 more. That is why 296 are left after 14 swipes.
+
+> The number **does not update by itself**: the count keeps running inside,
+> but the badge only shows the new value when you **tap the Gmail icon**.
+
+### 6 · Messages: the divisor
+
+The number the counter is divided by to get the score of Ánimo. It starts at
+**6** and goes down by itself as swipes are spent: one less for every 52
+spent, down to 1.
+
+Tapping the icon opens a box with an empty field: type the number you want
+and press **OK**. Changing the divisor does not move the counter; the swipes
+become 52 times the number you typed.
+
+<p align="center">
+<img src="img/divisor.jpg" width="22%" alt="The box to change the divisor">
+<img src="img/alarms.jpg" width="22%" alt="The alarms dial">
+</p>
+
+*Left: the box to change the divisor. Right: the alarms dial.*
+
+### 1 · Alarm
+
+Opens the alarms dial full screen: the green band runs from 2 to 6 and the
+red one from 10 to 1. **Tap anywhere** to close it. Swipes do not count while
+it is open.
+
+### 4 · Phone
+
+Opens the real dialer of the phone.
+
+### 7 · Photos: change the background
+
+Tap it to pick another background picture, for instance a screenshot of your
+own home screen. Hold it for one second to go back to the original one.
+
+## Installing
+
+**Requires** a phone with Android 10 or later.
+
+1. Download the `.apk` file to the phone.
+2. Open it from the download notification or from **Files → Downloads**.
+3. If Android says apps from that source cannot be installed, tap
+   **Settings**, turn on **Allow from this source** and go back.
+4. Tap **Install**.
+5. If Play Protect warns about an unrecognised app, tap **More details →
+   Install anyway**. It shows up because the app does not come from the
+   store.
+6. Open **Reloj Casio**.
+
+## Quick reference
+
+| I want to…                      | I…                                         |
+|---------------------------------|--------------------------------------------|
+| Add or subtract                 | Swipe up or down                           |
+| See how much I have             | Read the number on **Temp**                |
+| See how I am doing overall      | Look at the face on **Ánimo**              |
+| See how many swipes are left    | Tap **Gmail** and read its red badge       |
+| Change the divisor              | Tap **Messages**, type the number, OK      |
+| Start over                      | Tap **Temp**                               |
+| See the alarms                  | Tap **Alarm**; tap again to close          |
+| Change the background           | Tap **Photos**; hold it to restore         |
+
+> **About the background:** the bundled picture is a generic Android home
+> screen. If you use a screenshot of your own phone, the icons of the app
+> stay where they are and may not line up with the ones in your screenshot.

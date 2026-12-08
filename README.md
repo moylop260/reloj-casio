@@ -98,6 +98,18 @@ Create a keystore with `keytool -genkeypair`, describe it in
 `./gradlew assembleRelease`. The signed package is
 `app/build/outputs/apk/release/app-release.apk`.
 
+## User manual
+
+The user manual is written in Markdown: [`docs/manual.md`](docs/manual.md),
+with a Spanish translation in [`docs/manual.es.md`](docs/manual.es.md). To
+print it as a PDF, with [pandoc](https://pandoc.org) and Chrome installed:
+
+```sh
+docs/build-manual.sh      # every language, or `docs/build-manual.sh es`
+```
+
+The PDFs are written to `build/`.
+
 ## Releases
 
 Both apps share one version number, kept in `project.yml` for iOS and in
