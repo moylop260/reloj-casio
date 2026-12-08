@@ -27,11 +27,9 @@ you drive by swiping on the screen.
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to
   the bundled one).
-- The red badge on the second dock icon is that budget of swipes: 52 for
-  each unit of the divisor, so 312 after a reset. Every swipe in any
-  direction takes one from it, plus one more for every five swipes.
-  The badge does not follow the budget as it changes: it is repainted only
-  when that icon is tapped.
+- The budget of swipes is not shown anywhere: 52 for each unit of the
+  divisor, so 312 after a reset. Every swipe in any direction takes one
+  from it, plus one more for every five swipes.
 - The red badge on the third dock icon is the divisor. Tapping that icon
   opens a conversation in the style of the text messages app of the phone,
   like a satisfaction survey: whatever number is sent there becomes the
@@ -41,8 +39,10 @@ you drive by swiping on the screen.
   rests on 12 at zero and moves two seconds for each count, so +5 is on
   the 2 and -5 on the 10, and it is back on 12 after thirty counts. The
   hand is green above the start, red below it and orange at the start.
-  Tapping it opens a dial with two alarms, full screen, and a tap
-  anywhere closes it.
+  Tapping it opens a list of alarms in the style of the clock app of the
+  phone, with one alarm at 10:01 a.m. turned on and one at 2:06 p.m. turned
+  off. Its switches can be flipped but nothing is saved, and a tap anywhere
+  else closes it.
 - Every change gives a light haptic tap. The app makes no sound.
 - The counter value survives closing the app.
 

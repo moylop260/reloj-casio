@@ -10,7 +10,7 @@ An app that looks like the home screen of the phone but is really a
 **counter**. You swipe to add or subtract, and the icons at the bottom show
 the result discreetly.
 
-<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="The home screen with its six buttons numbered"></p>
+<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="The home screen with its five buttons numbered"></p>
 
 ### Gestures
 
@@ -18,7 +18,7 @@ the result discreetly.
 |---------------------|--------------------------------------------------|
 | **Swipe down**      | Adds 1 to the counter                            |
 | **Swipe up**        | Subtracts 1 from the counter                     |
-| **Swipe sideways**  | Leaves the counter alone, but spends one swipe   |
+| **Swipe sideways**  | Leaves the counter alone, but spends one swipe of the hidden budget |
 
 You can swipe anywhere on the screen. Every swipe gives a short buzz.
 
@@ -26,12 +26,13 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 
 | #  | Button       | What it does                                                        |
 |----|--------------|---------------------------------------------------------------------|
-| 1  | **Alarm**    | Real time; its thin hand shows the counter; opens the alarms dial   |
+| 1  | **Alarm**    | Real time; its thin hand shows the counter; opens the list of alarms |
 | 2  | **Emojis**   | A face that sums up how the counter is doing; tapping it resets everything |
 | 3  | **Phone**    | Opens the real dialer of the phone                                  |
-| 4  | **Gmail**    | Red badge: the swipes you have left                                 |
-| 5  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it        |
-| 6  | **Photos**   | Changes the background picture                                      |
+| 4  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it        |
+| 5  | **Photos**   | Changes the background picture                                      |
+
+The other icons of the picture, Gmail among them, do nothing.
 
 ## The counter: Alarm and Emojis
 
@@ -41,7 +42,7 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 <img src="img/down.jpg" width="22%" alt="After 5 swipes up">
 </p>
 
-*Left: just reset, hand on the 12, plain face, 312 swipes. Middle: after 5
+*Left: just reset, hand on the 12 and a plain face. Middle: after 5
 swipes down, green hand on the 2. Right: after 5 swipes up, red hand on the
 10 and a masked face on red.*
 
@@ -60,11 +61,11 @@ looks like +5: only the face of Emojis tells them apart. With the divisor at
 
 ### 2 · Emojis: the summary, and starting over
 
-> **Tapping Emojis resets everything:** the counter goes back to zero, the
-> swipes to 312 and the divisor to 6. It buzzes to confirm.
+> **Tapping Emojis resets everything:** the counter goes back to zero and
+> the divisor to 6. It buzzes to confirm.
 
 The face does not follow the counter itself but the **score**: the counter
-divided by the divisor (button 5), rounded to the nearest whole number. With
+divided by the divisor (button 4), rounded to the nearest whole number. With
 a divisor of 6, a counter of +14 is a score of +2.
 
 | Score | −4 or less | −3 | −2 | −1 | 0 and +1 | +2 | +3 and +4 | +5 or more |
@@ -75,21 +76,14 @@ The icon is **green** when the score is positive, **red** when it is negative
 and **white** at zero. The gold stars under the face show how far the score
 has moved within that same face.
 
-## The red badges and the other buttons
+## The red badge and the other buttons
 
-### 4 · Gmail: swipes left
-
-You start with **312**. Every swipe, in any direction, spends 1, and every
-five swipes spend 1 more. That is why 296 are left after 14 swipes.
-
-> The number **does not update by itself**: the count keeps running inside,
-> but the badge only shows the new value when you **tap the Gmail icon**.
-
-### 5 · Messages: the divisor
+### 4 · Messages: the divisor
 
 The number the counter is divided by to get the score of Emojis. It starts at
-**6** and goes down by itself as swipes are spent: one less for every 52
-spent, down to 1.
+**6** and goes down by itself as you swipe, down to 1. Behind it there is a
+hidden budget of 312 swipes: every swipe, in any direction, spends 1, every
+five swipes spend 1 more, and the divisor loses one for every 52 spent.
 
 Tapping the icon opens a conversation that looks like a survey by text
 message, asking for a level of satisfaction from 1 to 12: send a number and
@@ -97,27 +91,29 @@ it answers "Recibido, gracias". That number is the new divisor. The range in
 the question is only wording: any number is taken. Go back with the arrow at
 the top.
 
-Changing the divisor does not move the counter; the swipes become 52 times
-the number you sent.
+Changing the divisor does not move the counter; the hidden budget becomes 52
+times the number you sent.
 
 <p align="center">
 <img src="img/chat.jpg" width="22%" alt="The chat that changes the divisor">
-<img src="img/alarms.jpg" width="22%" alt="The alarms dial">
+<img src="img/alarms.jpg" width="22%" alt="The list of alarms">
 </p>
 
-*Left: the chat that changes the divisor. Right: the alarms dial.*
+*Left: the chat that changes the divisor. Right: the list of alarms.*
 
-### 1 · Alarm: the alarms dial
+### 1 · Alarm: the list of alarms
 
-Tapping it opens the alarms dial full screen: the green band runs from 2 to 6 and the
-red one from 10 to 1. **Tap anywhere** to close it. Swipes do not count while
-it is open.
+Tapping it opens a list of alarms that looks like the one of the Clock app
+of the phone, with two alarms: **10:01 a.m.**, turned on, and **2:06 p.m.**,
+turned off. The switches can be flipped, but nothing is saved: the list
+opens the same way every time. **Tap anywhere else** to close it. Swipes do
+not count while it is open.
 
 ### 3 · Phone
 
 Opens the real dialer of the phone.
 
-### 6 · Photos: change the background
+### 5 · Photos: change the background
 
 Tap it to pick another background picture, for instance a screenshot of your
 own home screen. Hold it for one second to go back to the original one.
@@ -143,10 +139,9 @@ own home screen. Hold it for one second to go back to the original one.
 | Add or subtract                 | Swipe down to add, up to subtract          |
 | See how much I have             | Read the thin hand of **Alarm**            |
 | See how I am doing overall      | Look at the face on **Emojis**             |
-| See how many swipes are left    | Tap **Gmail** and read its red badge       |
 | Change the divisor              | Tap **Messages** and send a number         |
 | Start over                      | Tap **Emojis**                             |
-| See the alarms                  | Tap **Alarm**; tap again to close          |
+| See the alarms                  | Tap **Alarm**; tap outside the switches to close |
 | Change the background           | Tap **Photos**; hold it to restore         |
 
 > **About the background:** the bundled picture is a generic Android home

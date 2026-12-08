@@ -27,13 +27,6 @@ class Counter(private val prefs: SharedPreferences) {
     /** Swipes made since then. */
     private var swipes = prefs.getInt(SWIPES, 0)
 
-    /**
-     * The budget as last painted on its badge: the badge does not follow
-     * the budget, it is repainted only on request.
-     */
-    var shownSwipesLeft = prefs.getInt(SHOWN, INITIAL_DIVISOR * SWIPES_PER_DIVISOR_STEP)
-        private set
-
     /** Counts above (positive) or below (negative) the starting value. */
     val offset get() = count - INITIAL_VALUE
 
@@ -77,14 +70,8 @@ class Counter(private val prefs: SharedPreferences) {
         save()
     }
 
-    fun repaintSwipesLeft() {
-        shownSwipesLeft = swipesLeft
-        save()
-    }
-
     private fun save() {
-        prefs.edit().putInt(COUNT, count).putInt(BUDGET, budget).putInt(SWIPES, swipes)
-            .putInt(SHOWN, shownSwipesLeft).apply()
+        prefs.edit().putInt(COUNT, count).putInt(BUDGET, budget).putInt(SWIPES, swipes).apply()
     }
 
     companion object {
@@ -94,6 +81,5 @@ class Counter(private val prefs: SharedPreferences) {
         private const val COUNT = "count"
         private const val BUDGET = "budget"
         private const val SWIPES = "swipes"
-        private const val SHOWN = "shownSwipesLeft"
     }
 }

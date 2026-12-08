@@ -8,9 +8,6 @@ struct ContentView: View {
     @State private var customBackground = UIImage(contentsOfFile: ContentView.customBackgroundFile.path)
     @State private var picking = false
     @State private var picked: PhotosPickerItem?
-    /// The budget of swipes as last painted on its badge: the badge does not
-    /// follow the budget, it is repainted only on a tap of its icon.
-    @AppStorage("shownSwipesLeft") private var shownSwipesLeft = Counter.initialDivisor * Counter.swipesPerDivisorStep
     @State private var showingAlarms = false
     @State private var showingSurvey = false
 
@@ -21,7 +18,7 @@ struct ContentView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             homeScreen
-            if showingAlarms { alarms }
+            if showingAlarms { AlarmsScreen { showingAlarms = false } }
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 30).onEnded { g in
@@ -73,11 +70,6 @@ struct ContentView: View {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 }
-                badge("\(shownSwipesLeft)", x: Self.dockIconX[1], y: Self.dockIconY, in: geo.size)
-                dockControl(column: 1, in: geo.size, marked: false) {
-                    shownSwipesLeft = counter.swipesLeft
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                }
                 badge("\(counter.divisor)", x: Self.dockIconX[2], y: Self.dockIconY, in: geo.size)
                 // The third dock icon, whose badge is the divisor, changes it
                 // through a survey by text message.
@@ -93,26 +85,6 @@ struct ContentView: View {
     }
 
 
-    /// The dial with the two alarms, alone on the screen. A tap anywhere
-    /// goes back to the home-screen picture. Swipes do not count meanwhile.
-    private var alarms: some View {
-        GeometryReader { geo in
-            let side = min(geo.size.width, geo.size.height) * 0.9
-            ZStack {
-                Color.black
-                lcdIcon(side) {
-                    AlarmClockFace(spans: [
-                        AlarmSpan(fromHour: 2, toHour: 6, color: Self.lcdGreen),
-                        AlarmSpan(fromHour: 10, toHour: 1, color: Self.lcdRed),
-                    ], side: side)
-                }
-            }
-            .contentShape(Rectangle())
-            .onTapGesture { showingAlarms = false }
-        }
-        .ignoresSafeArea()
-    }
-
     // Geometry of the bundled picture, as fractions of its width and height.
     private static let pictureRatio: CGFloat = 1320.0 / 2868.0
     /// First three slots of the bottom row of icons, which the picture leaves empty.
@@ -123,14 +95,9 @@ struct ContentView: View {
     private static let dockIconY: CGFloat = 0.9205
     private static let dockIconSide: CGFloat = 0.154      // of the width
 
-    private static let lcd = Color(red: 0.74, green: 0.76, blue: 0.70)
-    private static let ink = Color(red: 0.10, green: 0.12, blue: 0.10)
-    private static let lcdRed = Color(red: 0.85, green: 0.15, blue: 0.15)
-    private static let lcdGreen = Color(red: 0.05, green: 0.50, blue: 0.15)
-
     /// Home-screen sized icons in the empty bottom row of the picture: a
-    /// clock that shows the counter on its seconds hand and opens the dial
-    /// with the two alarms, and a mood face that follows the factor of the
+    /// clock that shows the counter on its seconds hand and opens a list of
+    /// alarms, and a mood face that follows the factor of the
     /// counter over its divisor and resets the counter.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
@@ -159,13 +126,6 @@ struct ContentView: View {
             .shadow(color: .black.opacity(0.35), radius: 2)
             .fixedSize()
             .position(x: x, y: y)
-    }
-
-    private func lcdIcon<Content: View>(_ side: CGFloat, @ViewBuilder content: () -> Content) -> some View {
-        RoundedRectangle(cornerRadius: side * 0.235, style: .continuous)
-            .fill(Self.lcd)
-            .frame(width: side, height: side)
-            .overlay(content())
     }
 
     /// Leaves for the real Phone app. iOS has no public way to open it without
@@ -206,8 +166,7 @@ struct ContentView: View {
     }
 
     /// A red badge on the icon centred at `x`, `y` of the picture, like the
-    /// ones of unread messages. The one on the second dock icon covers the
-    /// badge of the picture. Like the real badges it keeps its right edge
+    /// ones of unread messages. Like the real badges it keeps its right edge
     /// and grows to the left.
     private func badge(_ text: String, x: CGFloat, y: CGFloat, in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)

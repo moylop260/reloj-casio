@@ -26,8 +26,8 @@ import kotlin.math.sin
 
 /**
  * The only screen of the app: a home-screen picture with a few icons of its
- * own in its empty bottom row, one of which shows the counter, badges on two
- * dock icons and a few dock icons as controls. Swipes drive the counter.
+ * own in its empty bottom row, one of which shows the counter, a badge on a
+ * dock icon and a few dock icons as controls. Swipes drive the counter.
  */
 @SuppressLint("ViewConstructor")
 class HomeView(
@@ -41,10 +41,13 @@ class HomeView(
 
     private var background: Bitmap? = null
     private var showingAlarms = false
+    /** Whether each alarm of the list is on, for as long as the list is open. */
+    private val alarmOn = BooleanArray(ALARMS.size)
+    /** Where the switch of each alarm was last drawn. */
+    private val alarmSwitch = Array(ALARMS.size) { RectF() }
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val box = RectF()
-    private val condensed = Typeface.create("sans-serif-condensed", Typeface.BOLD)
     private val regular = Typeface.create("sans-serif", Typeface.NORMAL)
     private val medium = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 
@@ -86,9 +89,7 @@ class HomeView(
     override fun onDraw(canvas: Canvas) {
         canvas.drawColor(Color.BLACK)
         if (showingAlarms) {
-            val big = min(width, height) * 0.9f
-            drawTile(canvas, width / 2f, height / 2f, big, LCD, LCD)
-            drawAlarms(canvas, width / 2f, height / 2f, big)
+            drawAlarms(canvas)
             return
         }
         background?.let {
@@ -106,7 +107,6 @@ class HomeView(
         // background picture: both are marked by a soft shadow.
         drawDockMark(canvas, dockX(0))
         drawDockMark(canvas, dockX(DOCK_X.lastIndex))
-        drawBadge(canvas, counter.shownSwipesLeft.toString(), dockX(1), dockY)
         drawBadge(canvas, counter.divisor.toString(), dockX(2), dockY)
         // The clock icon shows the time of day: keep its hands moving.
         postInvalidateDelayed(1000)
@@ -245,32 +245,124 @@ class HomeView(
     }
 
     /**
-     * A clock for two alarms: each one is a tinted span of the ring with its
-     * hours written large in white. The other hours are small and plain,
-     * and a single bell sits in the middle.
+     * The list of alarms of the Clock app, as it looks with two alarms set:
+     * one in the morning, turned on, and one in the afternoon, turned off.
+     * Only the switches work, and what they are left at is forgotten as
+     * soon as the list closes.
      */
-    private fun drawAlarms(canvas: Canvas, cx: Float, cy: Float, side: Float) {
-        val radius = side * 0.365f
-        fun ring(color: Int, cap: Paint.Cap): Paint {
+    private fun drawAlarms(canvas: Canvas) {
+        val dp = resources.displayMetrics.density
+        @Suppress("DEPRECATION")
+        val barTop = rootWindowInsets?.systemWindowInsetTop?.toFloat() ?: 0f
+        @Suppress("DEPRECATION")
+        val barBottom = rootWindowInsets?.systemWindowInsetBottom?.toFloat() ?: 0f
+        val wide = width.toFloat()
+        fun label(color: Int, sp: Float, face: Typeface = regular): Paint {
+            val p = text(color, sp * dp, face)
+            p.textAlign = Paint.Align.LEFT
+            return p
+        }
+        fun stroke(color: Int, widthDp: Float = 2f): Paint {
             fill(color)
             paint.style = Paint.Style.STROKE
-            paint.strokeWidth = side * 0.21f
-            paint.strokeCap = cap
+            paint.strokeWidth = widthDp * dp
+            paint.strokeCap = Paint.Cap.ROUND
+            paint.strokeJoin = Paint.Join.ROUND
             return paint
         }
-        box.set(cx - radius, cy - radius, cx + radius, cy + radius)
-        canvas.drawOval(box, ring(0x14000000, Paint.Cap.BUTT))
-        // Three o'clock is angle zero; each hour is 30 degrees clockwise.
-        for ((from, to, color) in ALARMS) {
-            canvas.drawArc(box, from * 30f - 90, ((to - from + 12) % 12) * 30f, false, ring(color, Paint.Cap.ROUND))
+        canvas.drawColor(CLOCK_BG)
+        canvas.drawText("Alarma", 24 * dp, barTop + 44 * dp, label(CLOCK_TEXT, 22f))
+        for (dot in -1..1) canvas.drawCircle(wide - 28 * dp, barTop + 36 * dp + dot * 7 * dp, 2 * dp, fill(CLOCK_TEXT))
+
+        var cardTop = barTop + 76 * dp
+        for ((index, alarm) in ALARMS.withIndex()) {
+            val on = alarmOn[index]
+            val ink = if (on) CLOCK_TEXT else CLOCK_MUTED
+            box.set(16 * dp, cardTop, wide - 16 * dp, cardTop + 128 * dp)
+            canvas.drawRoundRect(box, 28 * dp, 28 * dp, fill(CLOCK_CARD))
+            val time = label(ink, 52f)
+            val afterTime = 40 * dp + time.measureText(alarm.first)
+            canvas.drawText(alarm.first, 40 * dp, cardTop + 70 * dp, time)
+            canvas.drawText(alarm.second, afterTime + 6 * dp, cardTop + 70 * dp, label(ink, 22f))
+            canvas.drawText(if (on) "Todos los días" else "No programada", 40 * dp, cardTop + 102 * dp, label(ink, 14f))
+            // The arrow that would unfold the card.
+            val arrowX = wide - 50 * dp
+            val arrowY = cardTop + 34 * dp
+            canvas.drawCircle(arrowX, arrowY, 14 * dp, fill(CLOCK_CHIP))
+            canvas.drawLine(arrowX - 5 * dp, arrowY - 2 * dp, arrowX, arrowY + 3 * dp, stroke(CLOCK_TEXT))
+            canvas.drawLine(arrowX, arrowY + 3 * dp, arrowX + 5 * dp, arrowY - 2 * dp, stroke(CLOCK_TEXT))
+            // The switch.
+            val track = alarmSwitch[index]
+            track.set(wide - 92 * dp, cardTop + 74 * dp, wide - 40 * dp, cardTop + 106 * dp)
+            if (on) {
+                canvas.drawRoundRect(track, 16 * dp, 16 * dp, fill(CLOCK_PRIMARY))
+                canvas.drawCircle(track.right - 16 * dp, track.centerY(), 12 * dp, fill(CLOCK_ON_PRIMARY))
+            } else {
+                canvas.drawRoundRect(track, 16 * dp, 16 * dp, fill(CLOCK_CHIP))
+                box.set(track.left + dp, track.top + dp, track.right - dp, track.bottom - dp)
+                canvas.drawRoundRect(box, 15 * dp, 15 * dp, stroke(CLOCK_MUTED))
+                canvas.drawCircle(track.left + 16 * dp, track.centerY(), 8 * dp, fill(CLOCK_MUTED))
+            }
+            cardTop += 136 * dp
         }
-        for (hour in 1..12) {
-            val onSpan = ALARMS.any { (from, to, _) -> (hour - from + 12) % 12 <= (to - from + 12) % 12 }
-            val angle = Math.toRadians(hour * 30.0 - 90)
-            val p = if (onSpan) text(Color.WHITE, side * 0.18f, condensed) else text(INK, side * 0.1f, regular)
-            drawCentred(canvas, hour.toString(), cx + radius * cos(angle).toFloat(), cy + radius * sin(angle).toFloat(), p)
+
+        // The bar at the bottom, with the tab of the alarms selected.
+        val navTop = height - barBottom - 80 * dp
+        box.set(0f, navTop, wide, height.toFloat())
+        canvas.drawRect(box, fill(CLOCK_NAV))
+        val tabs = listOf("Alarma", "Reloj", "Temporizador", "Cronómetro", "Hora de dormir")
+        val tabWide = wide / tabs.size
+        for ((index, name) in tabs.withIndex()) {
+            val x = tabWide * (index + 0.5f)
+            val y = navTop + 28 * dp
+            val selected = index == 0
+            if (selected) {
+                box.set(x - 32 * dp, y - 16 * dp, x + 32 * dp, y + 16 * dp)
+                canvas.drawRoundRect(box, 16 * dp, 16 * dp, fill(CLOCK_CONTAINER))
+            }
+            val ink = if (selected) CLOCK_ON_CONTAINER else CLOCK_SOFT
+            val r = 8 * dp
+            when (index) {
+                0 -> {  // an alarm clock: a dial with two bells
+                    canvas.drawCircle(x, y + dp, r, stroke(ink))
+                    canvas.drawLine(x, y + dp, x, y - 4 * dp, stroke(ink))
+                    canvas.drawLine(x, y + dp, x + 3 * dp, y + 3 * dp, stroke(ink))
+                    canvas.drawLine(x - 10 * dp, y - 6 * dp, x - 6 * dp, y - 10 * dp, stroke(ink))
+                    canvas.drawLine(x + 10 * dp, y - 6 * dp, x + 6 * dp, y - 10 * dp, stroke(ink))
+                }
+                1 -> {  // a clock
+                    canvas.drawCircle(x, y, r + dp, stroke(ink))
+                    canvas.drawLine(x, y, x, y - 5 * dp, stroke(ink))
+                    canvas.drawLine(x, y, x + 4 * dp, y + 2 * dp, stroke(ink))
+                }
+                2 -> {  // an hourglass
+                    canvas.drawLine(x - 6 * dp, y - 9 * dp, x + 6 * dp, y - 9 * dp, stroke(ink))
+                    canvas.drawLine(x - 6 * dp, y + 9 * dp, x + 6 * dp, y + 9 * dp, stroke(ink))
+                    canvas.drawLine(x - 6 * dp, y - 9 * dp, x + 6 * dp, y + 9 * dp, stroke(ink))
+                    canvas.drawLine(x + 6 * dp, y - 9 * dp, x - 6 * dp, y + 9 * dp, stroke(ink))
+                }
+                3 -> {  // a stopwatch
+                    canvas.drawCircle(x, y + 2 * dp, r, stroke(ink))
+                    canvas.drawLine(x - 3 * dp, y - 10 * dp, x + 3 * dp, y - 10 * dp, stroke(ink))
+                    canvas.drawLine(x, y + 2 * dp, x, y - 3 * dp, stroke(ink))
+                }
+                else -> {  // a bed
+                    canvas.drawLine(x - 10 * dp, y - 7 * dp, x - 10 * dp, y + 8 * dp, stroke(ink))
+                    canvas.drawLine(x - 10 * dp, y + 4 * dp, x + 10 * dp, y + 4 * dp, stroke(ink))
+                    canvas.drawLine(x + 10 * dp, y - dp, x + 10 * dp, y + 8 * dp, stroke(ink))
+                    canvas.drawLine(x - 4 * dp, y - dp, x + 10 * dp, y - dp, stroke(ink))
+                    canvas.drawCircle(x - 6 * dp, y - dp, 2 * dp, fill(ink))
+                }
+            }
+            drawCentred(canvas, name, x, navTop + 56 * dp,
+                text(if (selected) CLOCK_TEXT else CLOCK_SOFT, 12 * dp, if (selected) medium else regular), tabWide - 4 * dp)
         }
-        drawCentred(canvas, "🔔", cx, cy, text(INK, side * 0.18f, regular))
+
+        // The round button that would add an alarm.
+        val addY = navTop - 64 * dp
+        canvas.drawCircle(wide / 2, addY, 40 * dp, fill(CLOCK_CONTAINER))
+        canvas.drawLine(wide / 2 - 11 * dp, addY, wide / 2 + 11 * dp, addY, stroke(CLOCK_ON_CONTAINER, 2.5f))
+        canvas.drawLine(wide / 2, addY - 11 * dp, wide / 2, addY + 11 * dp, stroke(CLOCK_ON_CONTAINER, 2.5f))
     }
 
     // MARK: Touch
@@ -292,8 +384,15 @@ class HomeView(
                 val dy = event.y - downY
                 val held = event.eventTime - downAt
                 when {
-                    // A tap anywhere closes the alarms; swipes do not count meanwhile.
-                    showingAlarms -> showingAlarms = false
+                    // On the alarms a tap on a switch flips it and a tap
+                    // anywhere else closes them; swipes do not count meanwhile.
+                    showingAlarms -> {
+                        val flipped = alarmSwitch.indexOfFirst { abs(downX - it.centerX()) < it.width() && abs(downY - it.centerY()) < it.height() }
+                        if (flipped >= 0) {
+                            alarmOn[flipped] = !alarmOn[flipped]
+                            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                        } else showingAlarms = false
+                    }
                     hypot(dx, dy) < SWIPE_DISTANCE * resources.displayMetrics.density -> tap(downX, downY, held >= LONG_PRESS)
                     // A swipe down adds and a swipe up subtracts. A sideways
                     // swipe leaves the count alone and only spends budget.
@@ -311,7 +410,11 @@ class HomeView(
     private fun tap(x: Float, y: Float, long: Boolean) {
         fun on(cx: Float, cy: Float) = abs(x - cx) < side * 0.625f && abs(y - cy) < side * 0.625f
         when {
-            on(rowX(0), rowY) -> showingAlarms = true
+            on(rowX(0), rowY) -> {
+                // The alarms always open as they were set, not as they were left.
+                ALARMS.forEachIndexed { index, alarm -> alarmOn[index] = alarm.third }
+                showingAlarms = true
+            }
             on(rowX(1), rowY) -> {
                 counter.reset()
                 // The confirmation buzz only exists from Android 11 on.
@@ -320,11 +423,6 @@ class HomeView(
                 performHapticFeedback(confirm)
             }
             on(dockX(0), dockY) -> onOpenPhone()
-            // The badge of the second dock icon is repainted only here.
-            on(dockX(1), dockY) -> {
-                counter.repaintSwipesLeft()
-                performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-            }
             // The third dock icon, whose badge is the divisor, changes it.
             on(dockX(2), dockY) -> onEditDivisor()
             // The last one picks another background picture, and a long
@@ -352,19 +450,30 @@ class HomeView(
         const val SWIPE_DISTANCE = 30f   // dp
         const val LONG_PRESS = 1000L     // ms
 
-        val LCD = Color.rgb(189, 194, 179)
-        val INK = Color.rgb(26, 31, 26)
         val BADGE = Color.rgb(235, 77, 66)
         val HAND_ABOVE = Color.rgb(26, 168, 56)
         val HAND_BELOW = Color.rgb(230, 31, 31)
         val HAND_ZERO = Color.rgb(255, 148, 0)
         val STAR = Color.rgb(242, 158, 0)
 
-        /** The two alarms: from an hour, clockwise to an hour, in a colour. */
+        /** The alarms of the list: the time, its half of the day, and whether it is on. */
         val ALARMS = listOf(
-            Triple(2, 6, Color.argb(230, 13, 128, 38)),
-            Triple(10, 1, Color.argb(230, 217, 38, 38)),
+            Triple("10:01", "a. m.", true),
+            Triple("2:06", "p. m.", false),
         )
+
+        // The dark look of the Clock app.
+        val CLOCK_BG = Color.rgb(18, 19, 22)
+        val CLOCK_CARD = Color.rgb(31, 32, 37)
+        val CLOCK_CHIP = Color.rgb(48, 49, 56)
+        val CLOCK_NAV = Color.rgb(27, 28, 33)
+        val CLOCK_TEXT = Color.rgb(227, 226, 230)
+        val CLOCK_SOFT = Color.rgb(196, 198, 208)
+        val CLOCK_MUTED = Color.rgb(142, 144, 153)
+        val CLOCK_PRIMARY = Color.rgb(168, 199, 250)
+        val CLOCK_ON_PRIMARY = Color.rgb(6, 46, 111)
+        val CLOCK_CONTAINER = Color.rgb(0, 74, 119)
+        val CLOCK_ON_CONTAINER = Color.rgb(194, 231, 255)
 
         /** Where each mood starts, from the worst to the best, with its face. */
         val MOODS = listOf(
