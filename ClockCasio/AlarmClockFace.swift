@@ -59,10 +59,20 @@ struct AlarmClockFace: View {
 }
 
 /// A home-screen clock icon in the usual style: a white dial on black that
-/// shows the time of day, with a thin red seconds hand.
+/// shows the time of day. Its thin red seconds hand does not run: it shows
+/// `offset`, five seconds for each unit, so it rests on 12 at zero, sits on
+/// the 1 at +1 and on the 11 at -1, and is back on 12 after twelve units.
+/// The hand is green above zero, red below it and orange at zero.
 struct ClockIcon: View {
     let date: Date
+    let offset: Int
     let side: CGFloat
+
+    private var handColor: Color {
+        if offset > 0 { return Color(red: 0.10, green: 0.66, blue: 0.22) }
+        if offset < 0 { return Color(red: 0.90, green: 0.12, blue: 0.12) }
+        return Color(red: 1.0, green: 0.58, blue: 0.0)
+    }
 
     private func hand(_ turns: Double, length: CGFloat, width: CGFloat, color: Color) -> some View {
         Capsule().fill(color)
@@ -73,8 +83,8 @@ struct ClockIcon: View {
 
     var body: some View {
         let parts = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
-        let seconds = Double(parts.second ?? 0)
-        let minutes = Double(parts.minute ?? 0) + seconds / 60
+        let minutes = Double(parts.minute ?? 0) + Double(parts.second ?? 0) / 60
+        let seconds = Double((offset % 12 + 12) % 12) * 5
         let hours = Double((parts.hour ?? 0) % 12) + minutes / 60
         ZStack {
             RoundedRectangle(cornerRadius: side * 0.235, style: .continuous).fill(Color.black)
@@ -88,8 +98,8 @@ struct ClockIcon: View {
             }
             hand(hours / 12, length: 0.2, width: 0.04, color: .black)
             hand(minutes / 60, length: 0.31, width: 0.03, color: .black)
-            hand(seconds / 60, length: 0.34, width: 0.012, color: Color(red: 0.95, green: 0.25, blue: 0.2))
-            Circle().fill(Color(red: 0.95, green: 0.25, blue: 0.2)).frame(width: side * 0.045, height: side * 0.045)
+            hand(seconds / 60, length: 0.34, width: 0.02, color: handColor)
+            Circle().fill(handColor).frame(width: side * 0.055, height: side * 0.055)
         }
         .frame(width: side, height: side)
     }

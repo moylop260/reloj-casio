@@ -26,40 +26,48 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 
 | #  | Button       | What it does                                              |
 |----|--------------|-----------------------------------------------------------|
-| 1  | **Alarm**    | Opens the alarms dial, large                              |
-| 2  | **Temp**     | Shows the counter; tapping it resets everything           |
+| 1  | **Alarm**    | Real time; its thin hand shows the counter; opens the alarms dial |
+| 2  | **Temp**     | Tapping it resets everything                              |
 | 3  | **Ánimo**    | A face that sums up how the counter is doing              |
 | 4  | **Phone**    | Opens the real dialer of the phone                        |
 | 5  | **Gmail**    | Red badge: the swipes you have left                       |
 | 6  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it |
 | 7  | **Photos**   | Changes the background picture                            |
 
-## The counter: Temp and Ánimo
+## The counter: Alarm and Ánimo
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Just reset">
-<img src="img/up.jpg" width="22%" alt="After 14 swipes up">
+<img src="img/up.jpg" width="22%" alt="After 4 swipes up">
 <img src="img/down.jpg" width="22%" alt="After 15 swipes down">
 </p>
 
-*Left: just reset, 0°, plain face, 312 swipes. Middle: after 14 swipes up,
-+14°, happy face on green. Right: after 15 swipes down, −15°, sick face on
-red.*
+*Left: just reset, hand on the 12, plain face, 312 swipes. Middle: after 4
+swipes up, green hand on the 4. Right: after 15 swipes down, red hand on the
+9 and a sick face on red.*
 
-### 2 · Temp: the counter
+### 1 · Alarm: the counter on the thin hand
 
-The number in degrees is the counter: it starts at **0°**, goes up with every
-swipe up and down with every swipe down. The column of the thermometer
-follows the number and is completely full or empty at ±12.
+The clock shows the real time with its two black hands. The thin coloured
+hand does not run: it shows the counter. It rests on the **12** at zero and
+moves one number for each count: +1 is on the 1 (5 seconds), +2 on the 2,
+and −1 is on the 11 (55 seconds).
 
-> **Tapping Temp resets everything:** the counter goes back to 0°, the swipes
-> to 312 and the divisor to 6. It buzzes to confirm.
+The hand is **green** when the counter is above zero, **red** when it is
+below and **orange** at zero. After twelve counts it is back on the 12, so
+−15 looks like −3: only the colour and the face of Ánimo tell them apart.
+
+### 2 · Temp: start over
+
+> **Tapping Temp resets everything:** the counter goes back to zero, the
+> swipes to 312 and the divisor to 6. It buzzes to confirm. The thermometer
+> itself never changes.
 
 ### 3 · Ánimo: the summary
 
 The face does not follow the counter itself but the **score**: the counter
 divided by the divisor (button 6), rounded to the nearest whole number. With
-a divisor of 6, +14° is a score of +2.
+a divisor of 6, a counter of +14 is a score of +2.
 
 | Score | −4 or less | −3 | −2 | −1 | 0 and +1 | +2 | +3 and +4 | +5 or more |
 |-------|:----------:|:--:|:--:|:--:|:--------:|:--:|:---------:|:----------:|
@@ -101,9 +109,9 @@ the number you sent.
 
 *Left: the chat that changes the divisor. Right: the alarms dial.*
 
-### 1 · Alarm
+### 1 · Alarm: the alarms dial
 
-Opens the alarms dial full screen: the green band runs from 2 to 6 and the
+Tapping it opens the alarms dial full screen: the green band runs from 2 to 6 and the
 red one from 10 to 1. **Tap anywhere** to close it. Swipes do not count while
 it is open.
 
@@ -135,7 +143,7 @@ own home screen. Hold it for one second to go back to the original one.
 | I want to…                      | I…                                         |
 |---------------------------------|--------------------------------------------|
 | Add or subtract                 | Swipe up or down                           |
-| See how much I have             | Read the number on **Temp**                |
+| See how much I have             | Read the thin hand of **Alarm**            |
 | See how I am doing overall      | Look at the face on **Ánimo**              |
 | See how many swipes are left    | Tap **Gmail** and read its red badge       |
 | Change the divisor              | Tap **Messages** and send a number         |

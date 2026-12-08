@@ -111,7 +111,7 @@ class HomeView(
         drawDockMark(canvas, dockX(DOCK_X.lastIndex))
         drawBadge(canvas, counter.shownSwipesLeft.toString(), dockX(1), dockY)
         drawBadge(canvas, counter.divisor.toString(), dockX(2), dockY)
-        // The clock icon shows the time of day: keep its seconds hand moving.
+        // The clock icon shows the time of day: keep its hands moving.
         postInvalidateDelayed(1000)
     }
 
@@ -183,7 +183,11 @@ class HomeView(
 
     /**
      * A home-screen clock icon in the usual style: a white dial on black
-     * that shows the time of day, with a thin red seconds hand.
+     * that shows the time of day. Its thin red seconds hand does not run:
+     * it shows the counter, five seconds for each unit, so it rests on 12 at
+     * zero, sits on the 1 at +1 and on the 11 at -1, and is back on 12
+     * after twelve units. The hand is green above zero, red below it and
+     * orange at zero.
      */
     private fun drawClockIcon(canvas: Canvas, cx: Float, cy: Float, side: Float) {
         drawTile(canvas, cx, cy, side, Color.BLACK, Color.BLACK)
@@ -194,8 +198,8 @@ class HomeView(
                 cy + side * 0.33f * sin(angle).toFloat(), text(Color.BLACK, side * 0.105f, medium))
         }
         val now = Calendar.getInstance()
-        val seconds = now.get(Calendar.SECOND).toFloat()
-        val minutes = now.get(Calendar.MINUTE) + seconds / 60
+        val minutes = now.get(Calendar.MINUTE) + now.get(Calendar.SECOND) / 60f
+        val seconds = Math.floorMod(counter.offset, 12) * 5f
         val hours = now.get(Calendar.HOUR) + minutes / 60
         fun hand(turns: Float, length: Float, width: Float, color: Int) {
             canvas.save()
@@ -206,39 +210,37 @@ class HomeView(
         }
         hand(hours / 12, 0.2f, 0.04f, Color.BLACK)
         hand(minutes / 60, 0.31f, 0.03f, Color.BLACK)
-        hand(seconds / 60, 0.34f, 0.012f, SECONDS)
-        canvas.drawCircle(cx, cy, side * 0.0225f, fill(SECONDS))
+        val handColor = when {
+            counter.offset > 0 -> HAND_ABOVE
+            counter.offset < 0 -> HAND_BELOW
+            else -> HAND_ZERO
+        }
+        hand(seconds / 60, 0.34f, 0.02f, handColor)
+        canvas.drawCircle(cx, cy, side * 0.0275f, fill(handColor))
     }
 
     /**
-     * The counter as a thermometer whose zero sits halfway up the tube.
-     * Each count above the starting value raises the column one step over
-     * the middle, and each count below it lowers the column one step under
-     * the middle. Twelve counts away the column reaches the end of the tube
-     * and stays there. The distance from the start is written next to it
-     * as signed degrees.
+     * A plain thermometer for the icon that resets the counter: its column
+     * stands still at the zero mark, halfway up the tube, and tells nothing.
      */
     private fun drawThermometer(canvas: Canvas, cx: Float, cy: Float, side: Float) {
-        val offset = counter.offset
-        val steps = min(abs(offset), THERMOMETER_RANGE)
-        val tubeX = cx - side * 0.25f
+        val tubeX = cx - side * 0.04f
         val tubeWidth = side * 0.15f
         val tubeTop = cy - side * 0.36f
         val tubeBottom = cy + side * 0.12f
         val middle = (tubeTop + tubeBottom) / 2
         val bulbY = cy + side * 0.27f
         val bulb = side * 0.27f
-        val direction = if (offset > 0) 1 else -1
-        val level = middle - direction * steps.toFloat() / THERMOMETER_RANGE * (tubeBottom - tubeTop) / 2
+        val level = middle
         // The glass.
         box.set(tubeX - tubeWidth / 2, tubeTop - tubeWidth / 2, tubeX + tubeWidth / 2, bulbY)
         canvas.drawRoundRect(box, tubeWidth / 2, tubeWidth / 2, fill(GLASS))
         canvas.drawCircle(tubeX, bulbY, bulb / 2, fill(Color.WHITE))
-        // The column, from the bulb up to the level.
+        // The column, from the bulb up to the middle.
         canvas.drawCircle(tubeX, bulbY, bulb * 0.37f, fill(INK))
         box.set(tubeX - tubeWidth * 0.25f, level - tubeWidth * 0.25f, tubeX + tubeWidth * 0.25f, bulbY)
         canvas.drawRoundRect(box, tubeWidth * 0.25f, tubeWidth * 0.25f, fill(INK))
-        // The scale: a long mark at zero and short ones every three counts.
+        // The scale: a long mark at zero and short ones around it.
         for (mark in -4..4) {
             val zero = mark == 0
             val wide = side * (if (zero) 0.1f else 0.05f)
@@ -248,9 +250,6 @@ class HomeView(
             box.set(x - wide / 2, y - high / 2, x + wide / 2, y + high / 2)
             canvas.drawRect(box, fill(if (zero) INK else INK_SOFT))
         }
-        val sign = if (offset > 0) "+" else if (offset < 0) "−" else ""
-        drawCentred(canvas, "$sign${abs(offset)}°", cx + side * 0.2f, cy,
-            text(INK, side * 0.46f, condensed), side * 0.52f)
     }
 
     /**
@@ -387,14 +386,15 @@ class HomeView(
 
         const val SWIPE_DISTANCE = 30f   // dp
         const val LONG_PRESS = 1000L     // ms
-        const val THERMOMETER_RANGE = 12
 
         val LCD = Color.rgb(189, 194, 179)
         val INK = Color.rgb(26, 31, 26)
         val INK_SOFT = Color.argb(140, 26, 31, 26)
         val GLASS = Color.argb(230, 255, 255, 255)
         val BADGE = Color.rgb(235, 77, 66)
-        val SECONDS = Color.rgb(242, 64, 51)
+        val HAND_ABOVE = Color.rgb(26, 168, 56)
+        val HAND_BELOW = Color.rgb(230, 31, 31)
+        val HAND_ZERO = Color.rgb(255, 148, 0)
         val STAR = Color.rgb(242, 158, 0)
 
         /** The two alarms: from an hour, clockwise to an hour, in a colour. */

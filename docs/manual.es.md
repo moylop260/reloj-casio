@@ -27,41 +27,49 @@ pequeña vibración.
 
 | #  | Botón        | Qué hace                                                |
 |----|--------------|---------------------------------------------------------|
-| 1  | **Alarm**    | Abre el reloj de alarmas en grande                      |
-| 2  | **Temp**     | Muestra el contador; al tocarlo, reinicia todo          |
+| 1  | **Alarm**    | Hora real; su aguja delgada marca el contador; abre el reloj de alarmas |
+| 2  | **Temp**     | Al tocarlo, reinicia todo                               |
 | 3  | **Ánimo**    | Carita que resume cómo va el contador                   |
 | 4  | **Teléfono** | Abre el marcador real del teléfono                      |
 | 5  | **Gmail**    | Globo rojo: los deslizamientos que quedan               |
 | 6  | **Mensajes** | Globo rojo: el divisor; al tocarlo, abre un chat para cambiarlo |
 | 7  | **Fotos**    | Cambia la imagen de fondo                               |
 
-## El contador: Temp y Ánimo
+## El contador: Alarm y Ánimo
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Recién reiniciado">
-<img src="img/up.jpg" width="22%" alt="Después de 14 hacia arriba">
+<img src="img/up.jpg" width="22%" alt="Después de 4 hacia arriba">
 <img src="img/down.jpg" width="22%" alt="Después de 15 hacia abajo">
 </p>
 
-*Izquierda: recién reiniciado, 0°, carita neutra, 312 deslizamientos. Centro:
-después de 14 hacia arriba, +14°, carita contenta sobre verde. Derecha:
-después de 15 hacia abajo, −15°, carita enferma sobre rojo.*
+*Izquierda: recién reiniciado, aguja en el 12, carita neutra, 312
+deslizamientos. Centro: después de 4 hacia arriba, aguja verde en el 4.
+Derecha: después de 15 hacia abajo, aguja roja en el 9 y carita enferma sobre
+rojo.*
 
-### 2 · Temp: el contador
+### 1 · Alarm: el contador en la aguja delgada
 
-El número con grados es el contador: empieza en **0°**, sube con cada
-deslizamiento hacia arriba y baja con cada uno hacia abajo. La columna del
-termómetro acompaña al número y se llena o se vacía por completo al llegar a
-±12.
+El reloj marca la hora real con sus dos agujas negras. La aguja delgada de
+color no avanza sola: marca el contador. Descansa en el **12** cuando está en
+cero y se mueve un número por cada cuenta: +1 queda en el 1 (5 segundos), +2
+en el 2, y −1 queda en el 11 (55 segundos).
 
-> **Tocar Temp reinicia todo:** el contador vuelve a 0°, los deslizamientos a
-> 312 y el divisor a 6. Vibra para confirmar.
+La aguja es **verde** cuando el contador es positivo, **roja** cuando es
+negativo y **naranja** en cero. Después de doce cuentas vuelve al 12, así que
+−15 se ve igual que −3: solo el color y la carita de Ánimo los distinguen.
+
+### 2 · Temp: empezar de nuevo
+
+> **Tocar Temp reinicia todo:** el contador vuelve a cero, los deslizamientos
+> a 312 y el divisor a 6. Vibra para confirmar. El termómetro en sí nunca
+> cambia.
 
 ### 3 · Ánimo: el resumen
 
 La carita no sigue al contador directamente, sino al **puntaje**: el contador
 dividido entre el divisor (botón 6), redondeado al entero más cercano. Con
-divisor 6, +14° da un puntaje de +2.
+divisor 6, un contador de +14 da un puntaje de +2.
 
 | Puntaje | −4 o menos | −3 | −2 | −1 | 0 y +1 | +2 | +3 y +4 | +5 o más |
 |---------|:----------:|:--:|:--:|:--:|:------:|:--:|:-------:|:--------:|
@@ -104,9 +112,9 @@ por el número que enviaste.
 
 *Izquierda: el chat que cambia el divisor. Derecha: el reloj de alarmas.*
 
-### 1 · Alarm
+### 1 · Alarm: el reloj de alarmas
 
-Abre el reloj de alarmas a pantalla completa: la franja verde va de las 2 a
+Al tocarlo abre el reloj de alarmas a pantalla completa: la franja verde va de las 2 a
 las 6 y la roja de las 10 a la 1. **Toca cualquier parte** de la pantalla
 para cerrarlo. Mientras está abierto, los deslizamientos no cuentan.
 
@@ -139,7 +147,7 @@ original.
 | Quiero…                                | Hago…                                               |
 |----------------------------------------|-----------------------------------------------------|
 | Sumar o restar                         | Deslizar hacia arriba o hacia abajo                 |
-| Ver cuánto llevo                       | Mirar el número de **Temp**                         |
+| Ver cuánto llevo                       | Mirar la aguja delgada de **Alarm**                 |
 | Ver cómo voy en general                | Mirar la carita de **Ánimo**                        |
 | Ver cuántos deslizamientos me quedan   | Tocar **Gmail** y leer su globo rojo                |
 | Cambiar el divisor                     | Tocar **Mensajes** y enviar un número               |
