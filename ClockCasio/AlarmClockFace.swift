@@ -60,8 +60,9 @@ struct AlarmClockFace: View {
 
 /// A home-screen clock icon in the usual style: a white dial on black that
 /// shows the time of day. Its thin red seconds hand does not run: it shows
-/// `offset`, five seconds for each unit, so it rests on 12 at zero, sits on
-/// the 1 at +1 and on the 11 at -1, and is back on 12 after twelve units.
+/// `offset`, two and a half seconds for each unit, so it rests on 12 at
+/// zero, sits on the 1 at +2 and on the 11 at -2, and is back on 12 after
+/// twenty-four units.
 /// The hand is green above zero, red below it and orange at zero.
 struct ClockIcon: View {
     let date: Date
@@ -84,7 +85,7 @@ struct ClockIcon: View {
     var body: some View {
         let parts = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
         let minutes = Double(parts.minute ?? 0) + Double(parts.second ?? 0) / 60
-        let seconds = Double((offset % 12 + 12) % 12) * 5
+        let seconds = Double((offset % 24 + 24) % 24) * 2.5
         let hours = Double((parts.hour ?? 0) % 12) + minutes / 60
         ZStack {
             RoundedRectangle(cornerRadius: side * 0.235, style: .continuous).fill(Color.black)

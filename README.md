@@ -2,7 +2,7 @@
 
 A tiny iPhone tally counter that hides in plain sight.
 
-The app shows a picture of a home screen and draws three icons of its own in
+The app shows a picture of a home screen and draws two icons of its own in
 the empty bottom row. One of them is a clock whose seconds hand is the counter, which
 you drive by swiping on the screen.
 
@@ -11,18 +11,18 @@ you drive by swiping on the screen.
 - **Swipe up** adds 1, **swipe down** subtracts 1. A swipe to the left or
   to the right leaves the counter alone and only spends the budget of swipes
   described below.
-- Tapping the thermometer resets the counter. That is all it does: its
-  column stands still and tells nothing.
 - The factor is the distance of the counter from the start divided by a
   divisor, rounded to the nearest whole number (an exact half rounds towards
   zero). The divisor starts at 6 on every reset and loses one for every 52
   points of a budget of swipes, down to 1.
-- A third icon is a mood face that follows the factor, from cold to hot:
+- The second icon, named Emojis, is a mood face that follows the factor,
+  from cold to hot:
   a mask at -1, sneezing at -2, fearful at -3 and a blue cold face from -4
   down; a slight smile at 0 and 1, a blushing smile at 2, a hot face at 3
   and 4, and a red face with symbols on its mouth from 5 up. Under the
   face, one star per point of the factor gone into the current mood. The
   icon is green behind the face above zero, red below it and white at zero.
+  Tapping it resets the counter.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to
@@ -36,10 +36,11 @@ you drive by swiping on the screen.
   opens a conversation in the style of the text messages app of the phone,
   like a satisfaction survey: whatever number is sent there becomes the
   divisor, without touching the counter, and is answered with a thank-you.
-- The other icon drawn in the bottom row is a clock showing the time of
+- The first icon drawn in the bottom row is a clock showing the time of
   day, except for its seconds hand, which shows the counter instead: it
-  rests on 12 at zero and moves five seconds for each count, so +1 is on
-  the 1 and -1 on the 11, and it is back on 12 after twelve counts. The
+  rests on 12 at zero and moves two and a half seconds for each count, so
+  +2 is on the 1 and -2 on the 11, and it is back on 12 after twenty-four
+  counts. The
   hand is green above the start, red below it and orange at the start.
   Tapping it opens a dial with two alarms, full screen, and a tap
   anywhere closes it.

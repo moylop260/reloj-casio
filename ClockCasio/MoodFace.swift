@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A face that tells at a glance how the counter is doing, on a scale that
-/// runs from cold to hot like the thermometer next to it: four stages of
+/// runs from cold to hot: four stages of
 /// feeling worse below zero, down to freezing, and four stages of warming up
 /// from zero, up to boiling over. It follows the factor of the counter, not
 /// the counter itself. A row of stars counts the points gone into the

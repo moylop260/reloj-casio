@@ -98,13 +98,10 @@ class HomeView(
             canvas.drawBitmap(it, null, box, paint)
         }
         drawClockIcon(canvas, rowX(0), rowY, side)
-        drawTile(canvas, rowX(1), rowY, side, LCD, LCD)
-        drawThermometer(canvas, rowX(1), rowY, side)
-        drawMood(canvas, rowX(2), rowY, side)
+        drawMood(canvas, rowX(1), rowY, side)
         val labelY = top + pictureHeight * ROW_LABEL_Y
         drawLabel(canvas, "Alarm", rowX(0), labelY)
-        drawLabel(canvas, "Temp", rowX(1), labelY)
-        drawLabel(canvas, "Ánimo", rowX(2), labelY)
+        drawLabel(canvas, "Emojis", rowX(1), labelY)
         // Phone leaves for the dialer and the last icon picks another
         // background picture: both are marked by a soft shadow.
         drawDockMark(canvas, dockX(0))
@@ -184,9 +181,9 @@ class HomeView(
     /**
      * A home-screen clock icon in the usual style: a white dial on black
      * that shows the time of day. Its thin red seconds hand does not run:
-     * it shows the counter, five seconds for each unit, so it rests on 12 at
-     * zero, sits on the 1 at +1 and on the 11 at -1, and is back on 12
-     * after twelve units. The hand is green above zero, red below it and
+     * it shows the counter, two and a half seconds for each unit, so it
+     * rests on 12 at zero, sits on the 1 at +2 and on the 11 at -2, and is
+     * back on 12 after twenty-four units. The hand is green above zero, red below it and
      * orange at zero.
      */
     private fun drawClockIcon(canvas: Canvas, cx: Float, cy: Float, side: Float) {
@@ -199,7 +196,7 @@ class HomeView(
         }
         val now = Calendar.getInstance()
         val minutes = now.get(Calendar.MINUTE) + now.get(Calendar.SECOND) / 60f
-        val seconds = Math.floorMod(counter.offset, 12) * 5f
+        val seconds = Math.floorMod(counter.offset, 24) * 2.5f
         val hours = now.get(Calendar.HOUR) + minutes / 60
         fun hand(turns: Float, length: Float, width: Float, color: Int) {
             canvas.save()
@@ -220,41 +217,8 @@ class HomeView(
     }
 
     /**
-     * A plain thermometer for the icon that resets the counter: its column
-     * stands still at the zero mark, halfway up the tube, and tells nothing.
-     */
-    private fun drawThermometer(canvas: Canvas, cx: Float, cy: Float, side: Float) {
-        val tubeX = cx - side * 0.04f
-        val tubeWidth = side * 0.15f
-        val tubeTop = cy - side * 0.36f
-        val tubeBottom = cy + side * 0.12f
-        val middle = (tubeTop + tubeBottom) / 2
-        val bulbY = cy + side * 0.27f
-        val bulb = side * 0.27f
-        val level = middle
-        // The glass.
-        box.set(tubeX - tubeWidth / 2, tubeTop - tubeWidth / 2, tubeX + tubeWidth / 2, bulbY)
-        canvas.drawRoundRect(box, tubeWidth / 2, tubeWidth / 2, fill(GLASS))
-        canvas.drawCircle(tubeX, bulbY, bulb / 2, fill(Color.WHITE))
-        // The column, from the bulb up to the middle.
-        canvas.drawCircle(tubeX, bulbY, bulb * 0.37f, fill(INK))
-        box.set(tubeX - tubeWidth * 0.25f, level - tubeWidth * 0.25f, tubeX + tubeWidth * 0.25f, bulbY)
-        canvas.drawRoundRect(box, tubeWidth * 0.25f, tubeWidth * 0.25f, fill(INK))
-        // The scale: a long mark at zero and short ones around it.
-        for (mark in -4..4) {
-            val zero = mark == 0
-            val wide = side * (if (zero) 0.1f else 0.05f)
-            val high = side * (if (zero) 0.022f else 0.012f)
-            val x = tubeX + tubeWidth / 2 + side * (if (zero) 0.065f else 0.04f)
-            val y = middle - mark / 4f * (tubeBottom - tubeTop) / 2
-            box.set(x - wide / 2, y - high / 2, x + wide / 2, y + high / 2)
-            canvas.drawRect(box, fill(if (zero) INK else INK_SOFT))
-        }
-    }
-
-    /**
      * A face that tells at a glance how the counter is doing, on a scale
-     * that runs from cold to hot like the thermometer next to it. It follows
+     * that runs from cold to hot. It follows
      * the factor of the counter, not the counter itself. The icon is green
      * behind the face above zero, red below it and white at zero, and a row
      * of stars counts the points gone into the current mood.
@@ -389,8 +353,6 @@ class HomeView(
 
         val LCD = Color.rgb(189, 194, 179)
         val INK = Color.rgb(26, 31, 26)
-        val INK_SOFT = Color.argb(140, 26, 31, 26)
-        val GLASS = Color.argb(230, 255, 255, 255)
         val BADGE = Color.rgb(235, 77, 66)
         val HAND_ABOVE = Color.rgb(26, 168, 56)
         val HAND_BELOW = Color.rgb(230, 31, 31)

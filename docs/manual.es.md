@@ -10,7 +10,7 @@ Una app que parece la pantalla de inicio del teléfono, pero en realidad es un
 **contador**. Deslizas el dedo para sumar o restar, y los iconos de abajo te
 muestran el resultado de forma discreta.
 
-<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="La pantalla de inicio con sus siete botones numerados"></p>
+<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="La pantalla de inicio con sus seis botones numerados"></p>
 
 ### Gestos
 
@@ -25,50 +25,47 @@ pequeña vibración.
 
 ### Botones
 
-| #  | Botón        | Qué hace                                                |
-|----|--------------|---------------------------------------------------------|
+| #  | Botón        | Qué hace                                                              |
+|----|--------------|-----------------------------------------------------------------------|
 | 1  | **Alarm**    | Hora real; su aguja delgada marca el contador; abre el reloj de alarmas |
-| 2  | **Temp**     | Al tocarlo, reinicia todo                               |
-| 3  | **Ánimo**    | Carita que resume cómo va el contador                   |
-| 4  | **Teléfono** | Abre el marcador real del teléfono                      |
-| 5  | **Gmail**    | Globo rojo: los deslizamientos que quedan               |
-| 6  | **Mensajes** | Globo rojo: el divisor; al tocarlo, abre un chat para cambiarlo |
-| 7  | **Fotos**    | Cambia la imagen de fondo                               |
+| 2  | **Emojis**   | Carita que resume cómo va el contador; al tocarla, reinicia todo      |
+| 3  | **Teléfono** | Abre el marcador real del teléfono                                    |
+| 4  | **Gmail**    | Globo rojo: los deslizamientos que quedan                             |
+| 5  | **Mensajes** | Globo rojo: el divisor; al tocarlo, abre un chat para cambiarlo       |
+| 6  | **Fotos**    | Cambia la imagen de fondo                                             |
 
-## El contador: Alarm y Ánimo
+## El contador: Alarm y Emojis
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Recién reiniciado">
 <img src="img/up.jpg" width="22%" alt="Después de 4 hacia arriba">
-<img src="img/down.jpg" width="22%" alt="Después de 15 hacia abajo">
+<img src="img/down.jpg" width="22%" alt="Después de 6 hacia abajo">
 </p>
 
 *Izquierda: recién reiniciado, aguja en el 12, carita neutra, 312
-deslizamientos. Centro: después de 4 hacia arriba, aguja verde en el 4.
-Derecha: después de 15 hacia abajo, aguja roja en el 9 y carita enferma sobre
-rojo.*
+deslizamientos. Centro: después de 4 hacia arriba, aguja verde en el 2.
+Derecha: después de 6 hacia abajo, aguja roja en el 9 y carita con cubrebocas
+sobre rojo.*
 
 ### 1 · Alarm: el contador en la aguja delgada
 
 El reloj marca la hora real con sus dos agujas negras. La aguja delgada de
 color no avanza sola: marca el contador. Descansa en el **12** cuando está en
-cero y se mueve un número por cada cuenta: +1 queda en el 1 (5 segundos), +2
-en el 2, y −1 queda en el 11 (55 segundos).
+cero y se mueve 2.5 segundos por cada cuenta, así que cada **dos cuentas**
+llega al siguiente número: +2 queda en el 1, +4 en el 2, y −2 queda en el 11.
+Con una cuenta impar queda a la mitad entre dos números.
 
 La aguja es **verde** cuando el contador es positivo, **roja** cuando es
-negativo y **naranja** en cero. Después de doce cuentas vuelve al 12, así que
-−15 se ve igual que −3: solo el color y la carita de Ánimo los distinguen.
+negativo y **naranja** en cero. Después de 24 cuentas vuelve al 12, así que
+−30 se ve igual que −6: solo el color y la carita de Emojis los distinguen.
 
-### 2 · Temp: empezar de nuevo
+### 2 · Emojis: el resumen, y empezar de nuevo
 
-> **Tocar Temp reinicia todo:** el contador vuelve a cero, los deslizamientos
-> a 312 y el divisor a 6. Vibra para confirmar. El termómetro en sí nunca
-> cambia.
-
-### 3 · Ánimo: el resumen
+> **Tocar Emojis reinicia todo:** el contador vuelve a cero, los
+> deslizamientos a 312 y el divisor a 6. Vibra para confirmar.
 
 La carita no sigue al contador directamente, sino al **puntaje**: el contador
-dividido entre el divisor (botón 6), redondeado al entero más cercano. Con
+dividido entre el divisor (botón 5), redondeado al entero más cercano. Con
 divisor 6, un contador de +14 da un puntaje de +2.
 
 | Puntaje | −4 o menos | −3 | −2 | −1 | 0 y +1 | +2 | +3 y +4 | +5 o más |
@@ -81,7 +78,7 @@ cuánto ha avanzado el puntaje dentro de esa misma carita.
 
 ## Los globos rojos y los demás botones
 
-### 5 · Gmail: deslizamientos que quedan
+### 4 · Gmail: deslizamientos que quedan
 
 Empiezas con **312**. Cada deslizamiento, en cualquier dirección, gasta 1, y
 cada cinco deslizamientos se gasta 1 extra. Por eso, tras 14 deslizamientos
@@ -90,10 +87,10 @@ quedan 296.
 > El número **no se actualiza solo**: la cuenta sigue por dentro, pero el
 > globo solo muestra el valor nuevo cuando **tocas el icono de Gmail**.
 
-### 6 · Mensajes: el divisor
+### 5 · Mensajes: el divisor
 
 Es el número entre el que se divide el contador para obtener el puntaje de
-Ánimo. Empieza en **6** y baja solo conforme se gastan los deslizamientos: un
+Emojis. Empieza en **6** y baja solo conforme se gastan los deslizamientos: un
 punto menos por cada 52 gastados, hasta llegar a 1.
 
 Al tocar el icono se abre una conversación que parece una encuesta por
@@ -118,11 +115,11 @@ Al tocarlo abre el reloj de alarmas a pantalla completa: la franja verde va de l
 las 6 y la roja de las 10 a la 1. **Toca cualquier parte** de la pantalla
 para cerrarlo. Mientras está abierto, los deslizamientos no cuentan.
 
-### 4 · Teléfono
+### 3 · Teléfono
 
 Abre el marcador de llamadas real del teléfono.
 
-### 7 · Fotos: cambiar el fondo
+### 6 · Fotos: cambiar el fondo
 
 Tócalo para elegir otra imagen de fondo, por ejemplo una captura de tu propia
 pantalla de inicio. Mantenlo presionado un segundo para volver al fondo
@@ -148,10 +145,10 @@ original.
 |----------------------------------------|-----------------------------------------------------|
 | Sumar o restar                         | Deslizar hacia arriba o hacia abajo                 |
 | Ver cuánto llevo                       | Mirar la aguja delgada de **Alarm**                 |
-| Ver cómo voy en general                | Mirar la carita de **Ánimo**                        |
+| Ver cómo voy en general                | Mirar la carita de **Emojis**                       |
 | Ver cuántos deslizamientos me quedan   | Tocar **Gmail** y leer su globo rojo                |
 | Cambiar el divisor                     | Tocar **Mensajes** y enviar un número               |
-| Empezar de nuevo                       | Tocar **Temp**                                      |
+| Empezar de nuevo                       | Tocar **Emojis**                                    |
 | Ver las alarmas                        | Tocar **Alarm**; tocar otra vez para cerrar         |
 | Cambiar el fondo                       | Tocar **Fotos**; mantener presionado para restaurar |
 

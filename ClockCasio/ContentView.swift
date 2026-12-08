@@ -59,7 +59,7 @@ struct ContentView: View {
     // MARK: Home screen picture
 
     /// The only screen of the app: a home-screen picture with a few icons of
-    /// its own, one of which shows the counter, and two dock icons as controls.
+    /// its own, one of which shows the counter, and the dock icons as controls.
     private var homeScreen: some View {
         GeometryReader { geo in
             ZStack(alignment: .top) {
@@ -129,9 +129,8 @@ struct ContentView: View {
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
     /// clock that shows the counter on its seconds hand and opens the dial
-    /// with the two alarms, a plain thermometer that
-    /// shows the counter and resets it, and a mood face that follows the factor
-    /// of the counter over its divisor.
+    /// with the two alarms, and a mood face that follows the factor of the
+    /// counter over its divisor and resets the counter.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -143,13 +142,10 @@ struct ContentView: View {
                 ClockIcon(date: time.date, offset: counter.offset, side: side)
             }
             .position(x: left + scale * Self.lastRowX[0], y: y)
-            lcdIcon(side) { ThermometerFace(side: side) }
-                .position(x: left + scale * Self.lastRowX[1], y: y)
             MoodFace(offset: counter.factor, side: side)
-                .position(x: left + scale * Self.lastRowX[2], y: y)
-            appName("\u{C1}nimo", scale, x: left + scale * Self.lastRowX[2], y: top + pictureHeight * Self.lastRowLabelY)
+                .position(x: left + scale * Self.lastRowX[1], y: y)
+            appName("Emojis", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
-            appName("Temp", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
         }
         .allowsHitTesting(false)
     }

@@ -10,7 +10,7 @@ An app that looks like the home screen of the phone but is really a
 **counter**. You swipe to add or subtract, and the icons at the bottom show
 the result discreetly.
 
-<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="The home screen with its seven buttons numbered"></p>
+<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="The home screen with its six buttons numbered"></p>
 
 ### Gestures
 
@@ -24,49 +24,46 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 
 ### Buttons
 
-| #  | Button       | What it does                                              |
-|----|--------------|-----------------------------------------------------------|
-| 1  | **Alarm**    | Real time; its thin hand shows the counter; opens the alarms dial |
-| 2  | **Temp**     | Tapping it resets everything                              |
-| 3  | **Ánimo**    | A face that sums up how the counter is doing              |
-| 4  | **Phone**    | Opens the real dialer of the phone                        |
-| 5  | **Gmail**    | Red badge: the swipes you have left                       |
-| 6  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it |
-| 7  | **Photos**   | Changes the background picture                            |
+| #  | Button       | What it does                                                        |
+|----|--------------|---------------------------------------------------------------------|
+| 1  | **Alarm**    | Real time; its thin hand shows the counter; opens the alarms dial   |
+| 2  | **Emojis**   | A face that sums up how the counter is doing; tapping it resets everything |
+| 3  | **Phone**    | Opens the real dialer of the phone                                  |
+| 4  | **Gmail**    | Red badge: the swipes you have left                                 |
+| 5  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it        |
+| 6  | **Photos**   | Changes the background picture                                      |
 
-## The counter: Alarm and Ánimo
+## The counter: Alarm and Emojis
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Just reset">
 <img src="img/up.jpg" width="22%" alt="After 4 swipes up">
-<img src="img/down.jpg" width="22%" alt="After 15 swipes down">
+<img src="img/down.jpg" width="22%" alt="After 6 swipes down">
 </p>
 
 *Left: just reset, hand on the 12, plain face, 312 swipes. Middle: after 4
-swipes up, green hand on the 4. Right: after 15 swipes down, red hand on the
-9 and a sick face on red.*
+swipes up, green hand on the 2. Right: after 6 swipes down, red hand on the
+9 and a masked face on red.*
 
 ### 1 · Alarm: the counter on the thin hand
 
 The clock shows the real time with its two black hands. The thin coloured
 hand does not run: it shows the counter. It rests on the **12** at zero and
-moves one number for each count: +1 is on the 1 (5 seconds), +2 on the 2,
-and −1 is on the 11 (55 seconds).
+moves two and a half seconds for each count, so every **two counts** take it
+to the next number: +2 is on the 1, +4 on the 2, and −2 is on the 11. An odd
+count leaves it halfway between two numbers.
 
 The hand is **green** when the counter is above zero, **red** when it is
-below and **orange** at zero. After twelve counts it is back on the 12, so
-−15 looks like −3: only the colour and the face of Ánimo tell them apart.
+below and **orange** at zero. After 24 counts it is back on the 12, so −30
+looks like −6: only the colour and the face of Emojis tell them apart.
 
-### 2 · Temp: start over
+### 2 · Emojis: the summary, and starting over
 
-> **Tapping Temp resets everything:** the counter goes back to zero, the
-> swipes to 312 and the divisor to 6. It buzzes to confirm. The thermometer
-> itself never changes.
-
-### 3 · Ánimo: the summary
+> **Tapping Emojis resets everything:** the counter goes back to zero, the
+> swipes to 312 and the divisor to 6. It buzzes to confirm.
 
 The face does not follow the counter itself but the **score**: the counter
-divided by the divisor (button 6), rounded to the nearest whole number. With
+divided by the divisor (button 5), rounded to the nearest whole number. With
 a divisor of 6, a counter of +14 is a score of +2.
 
 | Score | −4 or less | −3 | −2 | −1 | 0 and +1 | +2 | +3 and +4 | +5 or more |
@@ -79,7 +76,7 @@ has moved within that same face.
 
 ## The red badges and the other buttons
 
-### 5 · Gmail: swipes left
+### 4 · Gmail: swipes left
 
 You start with **312**. Every swipe, in any direction, spends 1, and every
 five swipes spend 1 more. That is why 296 are left after 14 swipes.
@@ -87,9 +84,9 @@ five swipes spend 1 more. That is why 296 are left after 14 swipes.
 > The number **does not update by itself**: the count keeps running inside,
 > but the badge only shows the new value when you **tap the Gmail icon**.
 
-### 6 · Messages: the divisor
+### 5 · Messages: the divisor
 
-The number the counter is divided by to get the score of Ánimo. It starts at
+The number the counter is divided by to get the score of Emojis. It starts at
 **6** and goes down by itself as swipes are spent: one less for every 52
 spent, down to 1.
 
@@ -115,11 +112,11 @@ Tapping it opens the alarms dial full screen: the green band runs from 2 to 6 an
 red one from 10 to 1. **Tap anywhere** to close it. Swipes do not count while
 it is open.
 
-### 4 · Phone
+### 3 · Phone
 
 Opens the real dialer of the phone.
 
-### 7 · Photos: change the background
+### 6 · Photos: change the background
 
 Tap it to pick another background picture, for instance a screenshot of your
 own home screen. Hold it for one second to go back to the original one.
@@ -144,10 +141,10 @@ own home screen. Hold it for one second to go back to the original one.
 |---------------------------------|--------------------------------------------|
 | Add or subtract                 | Swipe up or down                           |
 | See how much I have             | Read the thin hand of **Alarm**            |
-| See how I am doing overall      | Look at the face on **Ánimo**              |
+| See how I am doing overall      | Look at the face on **Emojis**             |
 | See how many swipes are left    | Tap **Gmail** and read its red badge       |
 | Change the divisor              | Tap **Messages** and send a number         |
-| Start over                      | Tap **Temp**                               |
+| Start over                      | Tap **Emojis**                             |
 | See the alarms                  | Tap **Alarm**; tap again to close          |
 | Change the background           | Tap **Photos**; hold it to restore         |
 
