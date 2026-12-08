@@ -86,9 +86,10 @@ The number the counter is divided by to get the score of Ánimo. It starts at
 spent, down to 1.
 
 Tapping the icon opens a conversation that looks like a survey by text
-message: send a number **from 1 to 6** and it answers "Recibido, gracias".
-That number is the new divisor. Anything else gets the question again and
-changes nothing. Go back with the arrow at the top.
+message, asking for a level of satisfaction from 1 to 12: send a number and
+it answers "Recibido, gracias". That number is the new divisor. The range in
+the question is only wording: any number is taken. Go back with the arrow at
+the top.
 
 Changing the divisor does not move the counter; the swipes become 52 times
 the number you sent.
@@ -137,7 +138,7 @@ own home screen. Hold it for one second to go back to the original one.
 | See how much I have             | Read the number on **Temp**                |
 | See how I am doing overall      | Look at the face on **Ánimo**              |
 | See how many swipes are left    | Tap **Gmail** and read its red badge       |
-| Change the divisor              | Tap **Messages** and send a number, 1 to 6 |
+| Change the divisor              | Tap **Messages** and send a number         |
 | Start over                      | Tap **Temp**                               |
 | See the alarms                  | Tap **Alarm**; tap again to close          |
 | Change the background           | Tap **Photos**; hold it to restore         |

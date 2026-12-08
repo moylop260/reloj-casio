@@ -1,14 +1,15 @@
 import SwiftUI
 
 /// A conversation in the style of the Messages app that asks for a number,
-/// as a survey by text message would, and thanks for every valid answer.
+/// as a survey by text message would, and thanks for the answer. The range
+/// in the question is only wording: any number is taken.
 struct SurveyChat: View {
-    /// The numbers the survey takes.
-    static let answers = 1...6
-    private static let question = "Encuesta: responde con un n\u{FA}mero del \(answers.lowerBound) al \(answers.upperBound)."
+    private static let question = "Encuesta: responde nivel de satisfacci\u{F3}n del 1 al 12"
+    /// The longest answer, in digits.
+    private static let maxDigits = 4
     private static let thanks = "Recibido, gracias"
 
-    /// Called with every valid answer, as soon as it is sent.
+    /// Called with every number sent, as soon as it is sent.
     let onAnswer: (Int) -> Void
     let onClose: () -> Void
 
@@ -99,6 +100,9 @@ struct SurveyChat: View {
                 TextField("iMessage", text: $draft)
                     .keyboardType(.numberPad)
                     .focused($typing)
+                    .onChange(of: draft) { text in
+                        if text.count > Self.maxDigits { draft = String(text.prefix(Self.maxDigits)) }
+                    }
                     .foregroundColor(.black)
                 if !draft.isEmpty {
                     Button(action: send) {
@@ -116,17 +120,15 @@ struct SurveyChat: View {
         .padding(.vertical, 6)
     }
 
-    /// Sends the draft. A number of the survey is taken and thanked for;
-    /// anything else gets the question again.
+    /// Sends the draft: whatever number it is, it is taken and thanked for.
     private func send() {
         let text = draft.trimmingCharacters(in: .whitespaces)
         guard !text.isEmpty else { return }
         draft = ""
         messages.append(Message(text: text, mine: true))
-        let answer = Int(text).flatMap { Self.answers.contains($0) ? $0 : nil }
-        if let answer { onAnswer(answer) }
+        if let answer = Int(text) { onAnswer(answer) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
-            messages.append(Message(text: answer == nil ? Self.question : Self.thanks, mine: false))
+            messages.append(Message(text: Self.thanks, mine: false))
         }
     }
 }

@@ -89,9 +89,10 @@ Es el número entre el que se divide el contador para obtener el puntaje de
 punto menos por cada 52 gastados, hasta llegar a 1.
 
 Al tocar el icono se abre una conversación que parece una encuesta por
-mensaje de texto: envía un número **del 1 al 6** y te responde "Recibido,
-gracias". Ese número es el nuevo divisor. Con cualquier otra cosa te repite
-la pregunta y no cambia nada. Regresa con la flecha de arriba.
+mensaje de texto, que pide un nivel de satisfacción del 1 al 12: envía un
+número y te responde "Recibido, gracias". Ese número es el nuevo divisor. El
+rango de la pregunta es solo texto: se acepta cualquier número. Regresa con
+la flecha de arriba.
 
 Cambiar el divisor no mueve el contador; los deslizamientos pasan a ser 52
 por el número que enviaste.
@@ -141,7 +142,7 @@ original.
 | Ver cuánto llevo                       | Mirar el número de **Temp**                         |
 | Ver cómo voy en general                | Mirar la carita de **Ánimo**                        |
 | Ver cuántos deslizamientos me quedan   | Tocar **Gmail** y leer su globo rojo                |
-| Cambiar el divisor                     | Tocar **Mensajes** y enviar un número del 1 al 6    |
+| Cambiar el divisor                     | Tocar **Mensajes** y enviar un número               |
 | Empezar de nuevo                       | Tocar **Temp**                                      |
 | Ver las alarmas                        | Tocar **Alarm**; tocar otra vez para cerrar         |
 | Cambiar el fondo                       | Tocar **Fotos**; mantener presionado para restaurar |

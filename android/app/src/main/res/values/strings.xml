@@ -3,7 +3,7 @@
     <string name="app_name">Reloj Casio</string>
     <!-- The survey by text message that sets the divisor. -->
     <string name="survey_sender">Encuesta</string>
-    <string name="survey_question">Encuesta: responde con un número del %1$d al %2$d.</string>
+    <string name="survey_question">Encuesta: responde nivel de satisfacción del 1 al 12</string>
     <string name="survey_thanks">Recibido, gracias</string>
     <string name="survey_hint">Mensaje de texto</string>
     <string name="survey_back">Atrás</string>

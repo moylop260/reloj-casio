@@ -23,8 +23,9 @@ import android.widget.TextView
 
 /**
  * A conversation in the style of a text messages app that asks for a number,
- * as a survey by text message would, and thanks for every valid answer.
- * [onAnswer] gets each valid answer as soon as it is sent.
+ * as a survey by text message would, and thanks for the answer. The range
+ * in the question is only wording: any number is taken. [onAnswer] gets
+ * each number as soon as it is sent.
  */
 class SurveyChat(context: Context, private val onAnswer: (Int) -> Unit) :
     Dialog(context, android.R.style.Theme_Material_Light_NoActionBar) {
@@ -32,7 +33,6 @@ class SurveyChat(context: Context, private val onAnswer: (Int) -> Unit) :
     private val density = context.resources.displayMetrics.density
     private fun dp(value: Int) = (value * density).toInt()
 
-    private val question = context.getString(R.string.survey_question, ANSWERS.first, ANSWERS.last)
     private val list = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(12), dp(12), dp(12), dp(12))
@@ -87,7 +87,7 @@ class SurveyChat(context: Context, private val onAnswer: (Int) -> Unit) :
                 }
             }
         }
-        add(question, mine = false)
+        add(context.getString(R.string.survey_question), mine = false)
         field.requestFocus()
     }
 
@@ -158,25 +158,17 @@ class SurveyChat(context: Context, private val onAnswer: (Int) -> Unit) :
         scroll.post { scroll.smoothScrollTo(0, list.height) }
     }
 
-    /**
-     * Sends what is typed. A number of the survey is taken and thanked for;
-     * anything else gets the question again.
-     */
+    /** Sends what is typed: whatever number it is, it is taken and thanked for. */
     private fun send() {
         val text = field.text.toString().trim()
         if (text.isEmpty()) return
         field.text.clear()
         add(text, mine = true)
-        val answer = text.toIntOrNull()?.takeIf { it in ANSWERS }
-        answer?.let(onAnswer)
-        list.postDelayed({
-            add(if (answer == null) question else context.getString(R.string.survey_thanks), mine = false)
-        }, 700)
+        text.toIntOrNull()?.let(onAnswer)
+        list.postDelayed({ add(context.getString(R.string.survey_thanks), mine = false) }, 700)
     }
 
     private companion object {
-        /** The numbers the survey takes. */
-        val ANSWERS = 1..6
         val INK = Color.rgb(0x1F, 0x1F, 0x1F)
         val BLUE = Color.rgb(0x0B, 0x57, 0xD0)
     }
