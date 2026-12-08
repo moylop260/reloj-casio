@@ -28,7 +28,7 @@ pequeña vibración.
 | #  | Botón        | Qué hace                                                              |
 |----|--------------|-----------------------------------------------------------------------|
 | 1  | **Alarm**    | Hora real; su aguja delgada marca el contador; abre la lista de alarmas |
-| 2  | **Emojis**   | Carita que resume cómo va el contador; al tocarla, reinicia todo      |
+| 2  | **Emojis**   | Carita que resume cómo va el contador; al tocarla, reinicia todo (globo rojo: siempre 0) |
 | 3  | **Teléfono** | Abre el marcador real del teléfono                                    |
 | 4  | **Mensajes** | Globo rojo: el divisor; al tocarlo, abre un chat para cambiarlo       |
 | 5  | **Fotos**    | Cambia la imagen de fondo                                             |
@@ -64,7 +64,8 @@ segundo 56.
 ### 2 · Emojis: el resumen, y empezar de nuevo
 
 > **Tocar Emojis reinicia todo:** el contador vuelve a cero y el divisor a
-> 6. Vibra para confirmar.
+> 6. Vibra para confirmar. El globo rojo con un **0** en su esquina nunca
+> cambia: está ahí para recordarte que este es el icono que reinicia.
 
 La carita no sigue al contador directamente, sino al **puntaje**: el contador
 dividido entre el divisor (botón 4), redondeado al entero más cercano. Con

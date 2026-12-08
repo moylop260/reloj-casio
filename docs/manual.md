@@ -27,7 +27,7 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 | #  | Button       | What it does                                                        |
 |----|--------------|---------------------------------------------------------------------|
 | 1  | **Alarm**    | Real time; its thin hand shows the counter; opens the list of alarms |
-| 2  | **Emojis**   | A face that sums up how the counter is doing; tapping it resets everything |
+| 2  | **Emojis**   | A face that sums up how the counter is doing; tapping it resets everything (red badge: always 0) |
 | 3  | **Phone**    | Opens the real dialer of the phone                                  |
 | 4  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it        |
 | 5  | **Photos**   | Changes the background picture                                      |
@@ -62,7 +62,8 @@ looks like +5: only the face of Emojis tells them apart. With the divisor at
 ### 2 · Emojis: the summary, and starting over
 
 > **Tapping Emojis resets everything:** the counter goes back to zero and
-> the divisor to 6. It buzzes to confirm.
+> the divisor to 6. It buzzes to confirm. The red badge with a **0** on its
+> corner never changes: it is there to tell you this is the icon that resets.
 
 The face does not follow the counter itself but the **score**: the counter
 divided by the divisor (button 4), rounded to the nearest whole number. With

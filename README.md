@@ -22,7 +22,8 @@ you drive by swiping on the screen.
   and 4, and a red face with symbols on its mouth from 5 up. Under the
   face, one star per point of the factor gone into the current mood. The
   icon is green behind the face above zero, red below it and white at zero.
-  Tapping it resets the counter.
+  Tapping it resets the counter, and a red badge that always reads 0 marks
+  it as the one that does.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to

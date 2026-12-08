@@ -70,6 +70,8 @@ struct ContentView: View {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 }
+                // A badge that always reads zero tells the icon that resets apart.
+                badge("0", x: Self.lastRowX[1], y: Self.lastRowY, in: geo.size)
                 badge("\(counter.divisor)", x: Self.dockIconX[2], y: Self.dockIconY, in: geo.size)
                 // The third dock icon, whose badge is the divisor, changes it
                 // through a survey by text message.

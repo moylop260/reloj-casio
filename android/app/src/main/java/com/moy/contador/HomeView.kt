@@ -107,6 +107,8 @@ class HomeView(
         // background picture: both are marked by a soft shadow.
         drawDockMark(canvas, dockX(0))
         drawDockMark(canvas, dockX(DOCK_X.lastIndex))
+        // A badge that always reads zero tells the icon that resets apart.
+        drawBadge(canvas, "0", rowX(1), rowY)
         drawBadge(canvas, counter.divisor.toString(), dockX(2), dockY)
         // The clock icon shows the time of day: keep its hands moving.
         postInvalidateDelayed(1000)
