@@ -12,8 +12,7 @@ struct ContentView: View {
     /// follow the budget, it is repainted only on a tap of its icon.
     @AppStorage("shownSwipesLeft") private var shownSwipesLeft = Counter.initialDivisor * Counter.swipesPerDivisorStep
     @State private var showingAlarms = false
-    @State private var editingDivisor = false
-    @State private var divisorText = ""
+    @State private var showingSurvey = false
 
     private static let customBackgroundFile = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("picked-background.jpg")
@@ -39,12 +38,8 @@ struct ContentView: View {
                 customBackground = image
             }
         }
-        .alert("", isPresented: $editingDivisor) {
-            TextField("\(Counter.initialDivisor)", text: $divisorText).keyboardType(.numberPad)
-            Button("OK") {
-                if let value = Int(divisorText.trimmingCharacters(in: .whitespaces)) { counter.setDivisor(value) }
-            }
-            Button("Cancel", role: .cancel) {}
+        .fullScreenCover(isPresented: $showingSurvey) {
+            SurveyChat(onAnswer: counter.setDivisor) { showingSurvey = false }
         }
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .bottom)
@@ -83,11 +78,9 @@ struct ContentView: View {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 }
                 badge("\(counter.divisor)", x: Self.dockIconX[2], y: Self.dockIconY, in: geo.size)
-                // The third dock icon, whose badge is the divisor, changes it.
-                dockControl(column: 2, in: geo.size, marked: false) {
-                    divisorText = ""
-                    editingDivisor = true
-                }
+                // The third dock icon, whose badge is the divisor, changes it
+                // through a survey by text message.
+                dockControl(column: 2, in: geo.size, marked: false) { showingSurvey = true }
                 dockControl(column: 0, in: geo.size) { openPhone() }
                 dockControl(column: 3, in: geo.size, onLongPress: {
                     try? FileManager.default.removeItem(at: Self.customBackgroundFile)

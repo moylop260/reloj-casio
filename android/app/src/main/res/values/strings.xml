@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Reloj Casio</string>
+    <!-- The survey by text message that sets the divisor. -->
+    <string name="survey_sender">Encuesta</string>
+    <string name="survey_question">Encuesta: responde con un número del %1$d al %2$d.</string>
+    <string name="survey_thanks">Recibido, gracias</string>
+    <string name="survey_hint">Mensaje de texto</string>
+    <string name="survey_back">Atrás</string>
+    <string name="survey_send">Enviar</string>
 </resources>

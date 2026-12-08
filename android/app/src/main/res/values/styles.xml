@@ -6,6 +6,4 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
-    <!-- The prompts keep the device look, light or dark. -->
-    <style name="Prompt" parent="android:Theme.DeviceDefault.Dialog.Alert" />
 </resources>

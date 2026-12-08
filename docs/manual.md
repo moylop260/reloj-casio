@@ -31,7 +31,7 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 | 3  | **Ánimo**    | A face that sums up how the counter is doing              |
 | 4  | **Phone**    | Opens the real dialer of the phone                        |
 | 5  | **Gmail**    | Red badge: the swipes you have left                       |
-| 6  | **Messages** | Red badge: the divisor; tapping it lets you change it     |
+| 6  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it |
 | 7  | **Photos**   | Changes the background picture                            |
 
 ## The counter: Temp and Ánimo
@@ -85,16 +85,20 @@ The number the counter is divided by to get the score of Ánimo. It starts at
 **6** and goes down by itself as swipes are spent: one less for every 52
 spent, down to 1.
 
-Tapping the icon opens a box with an empty field: type the number you want
-and press **OK**. Changing the divisor does not move the counter; the swipes
-become 52 times the number you typed.
+Tapping the icon opens a conversation that looks like a survey by text
+message: send a number **from 1 to 6** and it answers "Recibido, gracias".
+That number is the new divisor. Anything else gets the question again and
+changes nothing. Go back with the arrow at the top.
+
+Changing the divisor does not move the counter; the swipes become 52 times
+the number you sent.
 
 <p align="center">
-<img src="img/divisor.jpg" width="22%" alt="The box to change the divisor">
+<img src="img/chat.jpg" width="22%" alt="The chat that changes the divisor">
 <img src="img/alarms.jpg" width="22%" alt="The alarms dial">
 </p>
 
-*Left: the box to change the divisor. Right: the alarms dial.*
+*Left: the chat that changes the divisor. Right: the alarms dial.*
 
 ### 1 · Alarm
 
@@ -133,7 +137,7 @@ own home screen. Hold it for one second to go back to the original one.
 | See how much I have             | Read the number on **Temp**                |
 | See how I am doing overall      | Look at the face on **Ánimo**              |
 | See how many swipes are left    | Tap **Gmail** and read its red badge       |
-| Change the divisor              | Tap **Messages**, type the number, OK      |
+| Change the divisor              | Tap **Messages** and send a number, 1 to 6 |
 | Start over                      | Tap **Temp**                               |
 | See the alarms                  | Tap **Alarm**; tap again to close          |
 | Change the background           | Tap **Photos**; hold it to restore         |

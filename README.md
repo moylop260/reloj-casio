@@ -37,7 +37,9 @@ you drive by swiping on the screen.
   The badge does not follow the budget as it changes: it is repainted only
   when that icon is tapped.
 - The red badge on the third dock icon is the divisor. Tapping that icon
-  sets the divisor to any whole number without touching the counter.
+  opens a conversation in the style of the text messages app of the phone,
+  like a survey: a number from 1 to 6 sent there becomes the divisor, without
+  touching the counter, and is answered with a thank-you.
 - The other icon drawn in the bottom row is a clock showing the time of
   day. Tapping it opens a dial with two alarms, full screen, and a tap
   anywhere closes it.

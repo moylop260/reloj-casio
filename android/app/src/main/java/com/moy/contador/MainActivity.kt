@@ -1,15 +1,11 @@
 package com.moy.contador
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.text.InputType
 import android.view.View
 import android.view.WindowManager
-import android.widget.EditText
-import android.widget.FrameLayout
 import java.io.File
 
 class MainActivity : Activity() {
@@ -45,24 +41,9 @@ class MainActivity : Activity() {
         }
     }
 
-    /** Asks for a whole number to use as the divisor: a bare field, no words. */
+    /** Opens the survey by text message whose answer becomes the divisor. */
     private fun editDivisor() {
-        val field = EditText(this).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER
-            hint = Counter.INITIAL_DIVISOR.toString()
-        }
-        val margin = (20 * resources.displayMetrics.density).toInt()
-        val box = FrameLayout(this).apply {
-            setPadding(margin, margin / 2, margin, 0)
-            addView(field)
-        }
-        AlertDialog.Builder(this, R.style.Prompt)
-            .setView(box)
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                field.text.toString().trim().toIntOrNull()?.let(home::setDivisor)
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        SurveyChat(this, home::setDivisor).show()
     }
 
     @Deprecated("Deprecated in the platform; kept to stay free of support libraries")

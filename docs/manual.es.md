@@ -32,7 +32,7 @@ pequeña vibración.
 | 3  | **Ánimo**    | Carita que resume cómo va el contador                   |
 | 4  | **Teléfono** | Abre el marcador real del teléfono                      |
 | 5  | **Gmail**    | Globo rojo: los deslizamientos que quedan               |
-| 6  | **Mensajes** | Globo rojo: el divisor; al tocarlo, lo cambias          |
+| 6  | **Mensajes** | Globo rojo: el divisor; al tocarlo, abre un chat para cambiarlo |
 | 7  | **Fotos**    | Cambia la imagen de fondo                               |
 
 ## El contador: Temp y Ánimo
@@ -88,16 +88,20 @@ Es el número entre el que se divide el contador para obtener el puntaje de
 Ánimo. Empieza en **6** y baja solo conforme se gastan los deslizamientos: un
 punto menos por cada 52 gastados, hasta llegar a 1.
 
-Al tocar el icono aparece un cuadro con un campo vacío: escribe el número que
-quieras y pulsa **OK**. Cambiar el divisor no mueve el contador; los
-deslizamientos pasan a ser 52 por el número que pusiste.
+Al tocar el icono se abre una conversación que parece una encuesta por
+mensaje de texto: envía un número **del 1 al 6** y te responde "Recibido,
+gracias". Ese número es el nuevo divisor. Con cualquier otra cosa te repite
+la pregunta y no cambia nada. Regresa con la flecha de arriba.
+
+Cambiar el divisor no mueve el contador; los deslizamientos pasan a ser 52
+por el número que enviaste.
 
 <p align="center">
-<img src="img/divisor.jpg" width="22%" alt="Cuadro para cambiar el divisor">
+<img src="img/chat.jpg" width="22%" alt="El chat que cambia el divisor">
 <img src="img/alarms.jpg" width="22%" alt="Reloj de alarmas">
 </p>
 
-*Izquierda: el cuadro para cambiar el divisor. Derecha: el reloj de alarmas.*
+*Izquierda: el chat que cambia el divisor. Derecha: el reloj de alarmas.*
 
 ### 1 · Alarm
 
@@ -137,7 +141,7 @@ original.
 | Ver cuánto llevo                       | Mirar el número de **Temp**                         |
 | Ver cómo voy en general                | Mirar la carita de **Ánimo**                        |
 | Ver cuántos deslizamientos me quedan   | Tocar **Gmail** y leer su globo rojo                |
-| Cambiar el divisor                     | Tocar **Mensajes**, escribir el número y OK         |
+| Cambiar el divisor                     | Tocar **Mensajes** y enviar un número del 1 al 6    |
 | Empezar de nuevo                       | Tocar **Temp**                                      |
 | Ver las alarmas                        | Tocar **Alarm**; tocar otra vez para cerrar         |
 | Cambiar el fondo                       | Tocar **Fotos**; mantener presionado para restaurar |
