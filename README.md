@@ -98,6 +98,21 @@ Create a keystore with `keytool -genkeypair`, describe it in
 `./gradlew assembleRelease`. The signed package is
 `app/build/outputs/apk/release/app-release.apk`.
 
+## Releases
+
+Both apps share one version number, kept in `project.yml` for iOS and in
+`android/app/build.gradle.kts` for Android. The Android version code is
+derived from it (1.2.3 becomes 10203). To release the next version, with
+[bump2version](https://github.com/c4urself/bump2version) installed:
+
+```sh
+bump2version patch   # or minor, or major
+git push origin main --tags
+```
+
+That rewrites the version in both places, commits it and tags it as
+`vX.Y.Z`. Then build and install each app as described above.
+
 This is a personal side-loaded app. Opening the Phone app relies on a private
 system call, which is not App Store friendly.
 
