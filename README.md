@@ -82,7 +82,7 @@ Add your own home-screen screenshot as
 repository either. The positions of the icons, as fractions of the picture,
 are constants at the end of `HomeView.kt`.
 
-Requires the Android SDK (platform 36) and a JDK 17 or later; Android 11 or
+Requires the Android SDK (platform 36) and a JDK 17 or later; Android 10 or
 later on the phone.
 
 ```sh

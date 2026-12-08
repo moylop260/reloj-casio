@@ -11,6 +11,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
@@ -349,7 +350,10 @@ class HomeView(
             on(rowX(0), rowY) -> showingAlarms = true
             on(rowX(1), rowY) -> {
                 counter.reset()
-                performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+                // The confirmation buzz only exists from Android 11 on.
+                val confirm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM
+                else HapticFeedbackConstants.LONG_PRESS
+                performHapticFeedback(confirm)
             }
             on(dockX(0), dockY) -> onOpenPhone()
             // The badge of the second dock icon is repainted only here.
