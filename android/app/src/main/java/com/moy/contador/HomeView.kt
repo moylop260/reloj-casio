@@ -542,8 +542,8 @@ class HomeView(
 
         /** The alarms of the list: the time, its half of the day, and whether it is on. */
         val ALARMS = listOf(
-            Triple("10:01", "a. m.", true),
-            Triple("2:06", "p. m.", false),
+            Triple("10:01", "a. m.", false),
+            Triple("2:06", "p. m.", true),
         )
 
         // The dark look of the Clock app.

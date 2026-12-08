@@ -122,7 +122,7 @@ por el número que enviaste.
 ### 1 · Alarm: la lista de alarmas
 
 Al tocarlo abre una lista de alarmas igual a la de la app Reloj del teléfono,
-con dos alarmas: **10:01 a.m.**, activada, y **2:06 p.m.**, desactivada. Los
+con dos alarmas: **10:01 a.m.**, desactivada, y **2:06 p.m.**, activada. Los
 interruptores se pueden mover, pero no se guarda nada: la lista abre igual
 cada vez. **Toca cualquier otra parte** para cerrarla. Mientras está abierta,
 los deslizamientos no cuentan.

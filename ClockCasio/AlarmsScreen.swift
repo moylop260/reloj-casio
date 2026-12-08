@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The list of alarms of the Clock app, as it looks with two alarms set:
-/// one in the morning, turned on, and one in the evening, turned off.
+/// one in the morning, turned off, and one in the afternoon, turned on.
 /// Only the switches work, and what they are left at is forgotten as soon
 /// as the list closes. A tap anywhere else calls `onClose`.
 struct AlarmsScreen: View {
@@ -15,8 +15,8 @@ struct AlarmsScreen: View {
     }
 
     private static let alarms = [
-        Alarm(time: "10:01", period: "a.m.", isOn: true),
-        Alarm(time: "2:06", period: "p.m.", isOn: false),
+        Alarm(time: "10:01", period: "a.m.", isOn: false),
+        Alarm(time: "2:06", period: "p.m.", isOn: true),
     ]
 
     /// Whether each alarm is on, for as long as the list is open.

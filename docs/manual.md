@@ -120,8 +120,8 @@ times the number you sent.
 ### 1 · Alarm: the list of alarms
 
 Tapping it opens a list of alarms that looks like the one of the Clock app
-of the phone, with two alarms: **10:01 a.m.**, turned on, and **2:06 p.m.**,
-turned off. The switches can be flipped, but nothing is saved: the list
+of the phone, with two alarms: **10:01 a.m.**, turned off, and **2:06 p.m.**,
+turned on. The switches can be flipped, but nothing is saved: the list
 opens the same way every time. **Tap anywhere else** to close it. Swipes do
 not count while it is open.
 
