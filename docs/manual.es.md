@@ -10,7 +10,7 @@ Una app que parece la pantalla de inicio del teléfono, pero en realidad es un
 **contador**. Deslizas el dedo para sumar o restar, y los iconos de abajo te
 muestran el resultado de forma discreta.
 
-<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="La pantalla de inicio con sus cinco botones numerados"></p>
+<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="La pantalla de inicio con sus seis botones numerados"></p>
 
 ### Gestos
 
@@ -28,24 +28,25 @@ pequeña vibración.
 | #  | Botón        | Qué hace                                                              |
 |----|--------------|-----------------------------------------------------------------------|
 | 1  | **Alarm**    | Hora real; su aguja delgada marca el contador; abre la lista de alarmas |
-| 2  | **Emojis**   | Carita que resume cómo va el contador; al tocarla, reinicia todo (globo rojo: siempre 0) |
+| 2  | **Clima**    | Un sol o una luna que resume cómo va el contador; abre el clima, donde el contador es la temperatura |
 | 3  | **Teléfono** | Abre el marcador real del teléfono                                    |
-| 4  | **Mensajes** | Globo rojo: el divisor; al tocarlo, abre un chat para cambiarlo       |
-| 5  | **Fotos**    | Cambia la imagen de fondo                                             |
+| 4  | **Gmail**    | Reinicia todo (globo rojo: siempre 0)                                 |
+| 5  | **Mensajes** | Globo rojo: el divisor; al tocarlo, abre un chat para cambiarlo       |
+| 6  | **Fotos**    | Cambia la imagen de fondo                                             |
 
-Los demás iconos de la imagen, Gmail entre ellos, no hacen nada.
+Los demás iconos de la imagen no hacen nada.
 
-## El contador: Alarm y Emojis
+## El contador: Alarm y Clima
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Recién reiniciado">
-<img src="img/up.jpg" width="22%" alt="Después de 5 hacia abajo">
-<img src="img/down.jpg" width="22%" alt="Después de 5 hacia arriba">
+<img src="img/up.jpg" width="22%" alt="Contador en +14">
+<img src="img/down.jpg" width="22%" alt="Contador en -7">
 </p>
 
-*Izquierda: recién reiniciado, aguja en el 12 y carita neutra. Centro: después de 5 hacia abajo, aguja verde en el 2.
-Derecha: después de 5 hacia arriba, aguja roja en el 10 y carita con
-cubrebocas sobre rojo.*
+*Izquierda: recién reiniciado, aguja en el 12 y sol amarillo liso. Centro:
+contador en +14, aguja verde en el segundo 28 y sol con diez rayos. Derecha:
+contador en −7, aguja roja en el segundo 46 y luna con un cráter.*
 
 ### 1 · Alarm: el contador en la aguja delgada
 
@@ -57,34 +58,47 @@ Léela como segundos y divide entre dos para saber el contador.
 
 La aguja es **verde** cuando el contador es positivo, **roja** cuando es
 negativo y **naranja** en cero. Después de 30 cuentas vuelve al 12, así que
-+35 se ve igual que +5: solo la carita de Emojis los distingue. Con el
-divisor en 6, la carita 🤬 aparece por primera vez en +28, con la aguja en el
-segundo 56.
++35 se ve igual que +5: solo Clima los distingue.
 
-### 2 · Emojis: el resumen, y empezar de nuevo
+### 2 · Clima: el resumen
 
-> **Tocar Emojis reinicia todo:** el contador vuelve a cero y el divisor a
+El icono no sigue al contador directamente, sino al **puntaje**: el contador
+dividido entre el divisor (botón 5), redondeado al entero más cercano. Con
+divisor 6, un contador de +14 da un puntaje de +2.
+
+| Puntaje     | Qué muestra el icono                                             |
+|-------------|------------------------------------------------------------------|
+| 0           | Un sol amarillo liso, sin rayos                                  |
+| Positivo    | Al sol le salen **cinco rayos por cada punto** y pasa de amarillo a naranja y a rojo; es rojo pleno desde +5 |
+| Negativo    | Una luna de noche con **un cráter grande por cada punto**, hasta siete |
+
+Desde +3 los rayos son demasiados para contarlos: guíate por el color.
+
+Al tocar el icono se abre una pantalla que parece una app del clima, y ahí
+los números son exactos: la **temperatura en grados centígrados es el
+contador** (calor si es positivo, frío si es negativo), la **"Sensación
+térmica"** es el puntaje y el **"Índice UV"** es el divisor. Toca cualquier
+parte para cerrarla. Mientras está abierta, los deslizamientos no cuentan.
+
+<p align="center">
+<img src="img/weather.jpg" width="22%" alt="El clima con el contador en +14">
+<img src="img/weather-cold.jpg" width="22%" alt="El clima con el contador en -7">
+</p>
+
+*El clima con el contador en +14 y en −7.*
+
+### 4 · Gmail: empezar de nuevo
+
+> **Tocar Gmail reinicia todo:** el contador vuelve a cero y el divisor a
 > 6. Vibra para confirmar. El globo rojo con un **0** en su esquina nunca
 > cambia: está ahí para recordarte que este es el icono que reinicia.
 
-La carita no sigue al contador directamente, sino al **puntaje**: el contador
-dividido entre el divisor (botón 4), redondeado al entero más cercano. Con
-divisor 6, un contador de +14 da un puntaje de +2.
-
-| Puntaje | −4 o menos | −3 | −2 | −1 | 0 y +1 | +2 | +3 y +4 | +5 o más |
-|---------|:----------:|:--:|:--:|:--:|:------:|:--:|:-------:|:--------:|
-| Carita  | 🥶         | 😨 | 🤧 | 😷 | 🙂     | ☺️ | 🥵      | 🤬       |
-
-El fondo del icono es **verde** si el puntaje es positivo, **rojo** si es
-negativo y **blanco** en cero. Las estrellitas doradas bajo la carita indican
-cuánto ha avanzado el puntaje dentro de esa misma carita.
-
 ## El globo rojo y los demás botones
 
-### 4 · Mensajes: el divisor
+### 5 · Mensajes: el divisor
 
 Es el número entre el que se divide el contador para obtener el puntaje de
-Emojis. Empieza en **6** y baja solo conforme deslizas, hasta llegar a 1.
+Clima. Empieza en **6** y baja solo conforme deslizas, hasta llegar a 1.
 Detrás hay un presupuesto oculto de 312 deslizamientos: cada deslizamiento,
 en cualquier dirección, gasta 1, cada cinco deslizamientos se gasta 1 extra,
 y el divisor pierde un punto por cada 52 gastados.
@@ -117,7 +131,7 @@ los deslizamientos no cuentan.
 
 Abre el marcador de llamadas real del teléfono.
 
-### 5 · Fotos: cambiar el fondo
+### 6 · Fotos: cambiar el fondo
 
 Tócalo para elegir otra imagen de fondo, por ejemplo una captura de tu propia
 pantalla de inicio. Mantenlo presionado un segundo para volver al fondo
@@ -143,9 +157,10 @@ original.
 |----------------------------------------|-----------------------------------------------------|
 | Sumar o restar                         | Deslizar hacia abajo suma; hacia arriba resta       |
 | Ver cuánto llevo                       | Mirar la aguja delgada de **Alarm**                 |
-| Ver cómo voy en general                | Mirar la carita de **Emojis**                       |
+| Ver cómo voy en general                | Mirar el sol o la luna de **Clima**                 |
+| Ver los números exactos                | Tocar **Clima**; tocar cualquier parte para cerrar  |
 | Cambiar el divisor                     | Tocar **Mensajes** y enviar un número               |
-| Empezar de nuevo                       | Tocar **Emojis**                                    |
+| Empezar de nuevo                       | Tocar **Gmail**                                     |
 | Ver las alarmas                        | Tocar **Alarm**; tocar fuera de los interruptores para cerrar |
 | Cambiar el fondo                       | Tocar **Fotos**; mantener presionado para restaurar |
 

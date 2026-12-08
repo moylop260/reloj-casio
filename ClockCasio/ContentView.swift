@@ -9,6 +9,7 @@ struct ContentView: View {
     @State private var picking = false
     @State private var picked: PhotosPickerItem?
     @State private var showingAlarms = false
+    @State private var showingWeather = false
     @State private var showingSurvey = false
 
     private static let customBackgroundFile = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -19,10 +20,13 @@ struct ContentView: View {
             Color.black.ignoresSafeArea()
             homeScreen
             if showingAlarms { AlarmsScreen { showingAlarms = false } }
+            if showingWeather {
+                WeatherScreen(offset: counter.offset, factor: counter.factor, divisor: counter.divisor) { showingWeather = false }
+            }
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 30).onEnded { g in
-            guard !showingAlarms else { return }
+            guard !showingAlarms, !showingWeather else { return }
             let dy = g.translation.height
             // A swipe down adds and a swipe up subtracts. A sideways swipe
             // leaves the count alone and only spends budget.
@@ -66,12 +70,14 @@ struct ContentView: View {
                     .frame(width: geo.size.width, height: geo.size.height).clipped()
                 lcdIcons(in: geo.size)
                 iconButton(slot: 0, in: geo.size) { showingAlarms = true }
-                iconButton(slot: 1, in: geo.size) {
+                iconButton(slot: 1, in: geo.size) { showingWeather = true }
+                // The second dock icon resets everything, and a badge that
+                // always reads zero tells it apart.
+                dockControl(column: 1, in: geo.size, marked: false) {
                     counter.reset()
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 }
-                // A badge that always reads zero tells the icon that resets apart.
-                badge("0", x: Self.lastRowX[1], y: Self.lastRowY, in: geo.size)
+                badge("0", x: Self.dockIconX[1], y: Self.dockIconY, in: geo.size)
                 badge("\(counter.divisor)", x: Self.dockIconX[2], y: Self.dockIconY, in: geo.size)
                 // The third dock icon, whose badge is the divisor, changes it
                 // through a survey by text message.
@@ -99,8 +105,8 @@ struct ContentView: View {
 
     /// Home-screen sized icons in the empty bottom row of the picture: a
     /// clock that shows the counter on its seconds hand and opens a list of
-    /// alarms, and a mood face that follows the factor of the
-    /// counter over its divisor and resets the counter.
+    /// alarms, and a weather icon that tells the factor of the counter over
+    /// its divisor without a number and opens a weather screen.
     private func lcdIcons(in size: CGSize) -> some View {
         let scale = max(size.width, size.height * Self.pictureRatio)
         let pictureHeight = scale / Self.pictureRatio
@@ -112,9 +118,9 @@ struct ContentView: View {
                 ClockIcon(date: time.date, offset: counter.offset, side: side)
             }
             .position(x: left + scale * Self.lastRowX[0], y: y)
-            MoodFace(offset: counter.factor, side: side)
+            WeatherIcon(factor: counter.factor, side: side)
                 .position(x: left + scale * Self.lastRowX[1], y: y)
-            appName("Emojis", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
+            appName("Clima", scale, x: left + scale * Self.lastRowX[1], y: top + pictureHeight * Self.lastRowLabelY)
             appName("Alarm", scale, x: left + scale * Self.lastRowX[0], y: top + pictureHeight * Self.lastRowLabelY)
         }
         .allowsHitTesting(false)

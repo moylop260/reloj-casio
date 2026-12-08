@@ -10,7 +10,7 @@ An app that looks like the home screen of the phone but is really a
 **counter**. You swipe to add or subtract, and the icons at the bottom show
 the result discreetly.
 
-<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="The home screen with its five buttons numbered"></p>
+<p align="center"><img src="img/home-numbered.jpg" width="32%" alt="The home screen with its six buttons numbered"></p>
 
 ### Gestures
 
@@ -27,24 +27,25 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 | #  | Button       | What it does                                                        |
 |----|--------------|---------------------------------------------------------------------|
 | 1  | **Alarm**    | Real time; its thin hand shows the counter; opens the list of alarms |
-| 2  | **Emojis**   | A face that sums up how the counter is doing; tapping it resets everything (red badge: always 0) |
+| 2  | **Clima**    | A sun or a moon that sums up how the counter is doing; opens the weather, where the counter is the temperature |
 | 3  | **Phone**    | Opens the real dialer of the phone                                  |
-| 4  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it        |
-| 5  | **Photos**   | Changes the background picture                                      |
+| 4  | **Gmail**    | Resets everything (red badge: always 0)                             |
+| 5  | **Messages** | Red badge: the divisor; tapping it opens a chat to change it        |
+| 6  | **Photos**   | Changes the background picture                                      |
 
-The other icons of the picture, Gmail among them, do nothing.
+The other icons of the picture do nothing.
 
-## The counter: Alarm and Emojis
+## The counter: Alarm and Clima
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Just reset">
-<img src="img/up.jpg" width="22%" alt="After 5 swipes down">
-<img src="img/down.jpg" width="22%" alt="After 5 swipes up">
+<img src="img/up.jpg" width="22%" alt="Counter at +14">
+<img src="img/down.jpg" width="22%" alt="Counter at -7">
 </p>
 
-*Left: just reset, hand on the 12 and a plain face. Middle: after 5
-swipes down, green hand on the 2. Right: after 5 swipes up, red hand on the
-10 and a masked face on red.*
+*Left: just reset, hand on the 12 and a plain yellow sun. Middle: counter at
++14, green hand on 28 seconds and a sun with ten rays. Right: counter at −7,
+red hand on 46 seconds and a moon with one crater.*
 
 ### 1 · Alarm: the counter on the thin hand
 
@@ -56,32 +57,46 @@ halve it to get the counter.
 
 The hand is **green** when the counter is above zero, **red** when it is
 below and **orange** at zero. After 30 counts it is back on the 12, so +35
-looks like +5: only the face of Emojis tells them apart. With the divisor at
-6, the 🤬 face first shows at +28, with the hand on 56 seconds.
+looks like +5: only Clima tells them apart.
 
-### 2 · Emojis: the summary, and starting over
+### 2 · Clima: the summary
 
-> **Tapping Emojis resets everything:** the counter goes back to zero and
+The icon does not follow the counter itself but the **score**: the counter
+divided by the divisor (button 5), rounded to the nearest whole number. With
+a divisor of 6, a counter of +14 is a score of +2.
+
+| Score       | What the icon shows                                              |
+|-------------|------------------------------------------------------------------|
+| 0           | A plain yellow sun, without rays                                 |
+| Above zero  | The sun grows **five rays for each point** and turns from yellow to orange to red; it is fully red from +5 on |
+| Below zero  | A moon at night with **one large crater for each point**, up to seven |
+
+From +3 on the rays are too many to count: read the colour instead.
+
+Tapping the icon opens a screen that looks like a weather app, and there the
+numbers are exact: the **temperature in degrees Celsius is the counter**
+(warm above zero, cold below), **"Sensación térmica"** (feels like) is the
+score and **"Índice UV"** (UV index) is the divisor. Tap anywhere to close
+it. Swipes do not count while it is open.
+
+<p align="center">
+<img src="img/weather.jpg" width="22%" alt="The weather with the counter at +14">
+<img src="img/weather-cold.jpg" width="22%" alt="The weather with the counter at -7">
+</p>
+
+*The weather with the counter at +14 and at −7.*
+
+### 4 · Gmail: starting over
+
+> **Tapping Gmail resets everything:** the counter goes back to zero and
 > the divisor to 6. It buzzes to confirm. The red badge with a **0** on its
 > corner never changes: it is there to tell you this is the icon that resets.
 
-The face does not follow the counter itself but the **score**: the counter
-divided by the divisor (button 4), rounded to the nearest whole number. With
-a divisor of 6, a counter of +14 is a score of +2.
-
-| Score | −4 or less | −3 | −2 | −1 | 0 and +1 | +2 | +3 and +4 | +5 or more |
-|-------|:----------:|:--:|:--:|:--:|:--------:|:--:|:---------:|:----------:|
-| Face  | 🥶         | 😨 | 🤧 | 😷 | 🙂       | ☺️ | 🥵        | 🤬         |
-
-The icon is **green** when the score is positive, **red** when it is negative
-and **white** at zero. The gold stars under the face show how far the score
-has moved within that same face.
-
 ## The red badge and the other buttons
 
-### 4 · Messages: the divisor
+### 5 · Messages: the divisor
 
-The number the counter is divided by to get the score of Emojis. It starts at
+The number the counter is divided by to get the score of Clima. It starts at
 **6** and goes down by itself as you swipe, down to 1. Behind it there is a
 hidden budget of 312 swipes: every swipe, in any direction, spends 1, every
 five swipes spend 1 more, and the divisor loses one for every 52 spent.
@@ -114,7 +129,7 @@ not count while it is open.
 
 Opens the real dialer of the phone.
 
-### 5 · Photos: change the background
+### 6 · Photos: change the background
 
 Tap it to pick another background picture, for instance a screenshot of your
 own home screen. Hold it for one second to go back to the original one.
@@ -139,9 +154,10 @@ own home screen. Hold it for one second to go back to the original one.
 |---------------------------------|--------------------------------------------|
 | Add or subtract                 | Swipe down to add, up to subtract          |
 | See how much I have             | Read the thin hand of **Alarm**            |
-| See how I am doing overall      | Look at the face on **Emojis**             |
+| See how I am doing overall      | Look at the sun or moon of **Clima**       |
+| See the exact numbers           | Tap **Clima**; tap anywhere to close       |
 | Change the divisor              | Tap **Messages** and send a number         |
-| Start over                      | Tap **Emojis**                             |
+| Start over                      | Tap **Gmail**                              |
 | See the alarms                  | Tap **Alarm**; tap outside the switches to close |
 | Change the background           | Tap **Photos**; hold it to restore         |
 

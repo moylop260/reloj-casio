@@ -41,6 +41,7 @@ class HomeView(
 
     private var background: Bitmap? = null
     private var showingAlarms = false
+    private var showingWeather = false
     /** Whether each alarm of the list is on, for as long as the list is open. */
     private val alarmOn = BooleanArray(ALARMS.size)
     /** Where the switch of each alarm was last drawn. */
@@ -49,6 +50,7 @@ class HomeView(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val box = RectF()
     private val regular = Typeface.create("sans-serif", Typeface.NORMAL)
+    private val light = Typeface.create("sans-serif-light", Typeface.NORMAL)
     private val medium = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 
     init {
@@ -92,6 +94,10 @@ class HomeView(
             drawAlarms(canvas)
             return
         }
+        if (showingWeather) {
+            drawWeatherScreen(canvas)
+            return
+        }
         background?.let {
             box.set(left, top, left + scale, top + pictureHeight)
             paint.reset()
@@ -99,16 +105,16 @@ class HomeView(
             canvas.drawBitmap(it, null, box, paint)
         }
         drawClockIcon(canvas, rowX(0), rowY, side)
-        drawMood(canvas, rowX(1), rowY, side)
         val labelY = top + pictureHeight * ROW_LABEL_Y
         drawLabel(canvas, "Alarm", rowX(0), labelY)
-        drawLabel(canvas, "Emojis", rowX(1), labelY)
+        drawWeather(canvas, rowX(1), rowY, side)
+        drawLabel(canvas, "Clima", rowX(1), labelY)
         // Phone leaves for the dialer and the last icon picks another
         // background picture: both are marked by a soft shadow.
         drawDockMark(canvas, dockX(0))
         drawDockMark(canvas, dockX(DOCK_X.lastIndex))
-        // A badge that always reads zero tells the icon that resets apart.
-        drawBadge(canvas, "0", rowX(1), rowY)
+        // The second dock icon resets everything: a badge that always reads zero tells it apart.
+        drawBadge(canvas, "0", dockX(1), dockY)
         drawBadge(canvas, counter.divisor.toString(), dockX(2), dockY)
         // The clock icon shows the time of day: keep its hands moving.
         postInvalidateDelayed(1000)
@@ -143,6 +149,99 @@ class HomeView(
         fill(from)
         if (from != to) paint.shader = LinearGradient(0f, box.top, 0f, box.bottom, from, to, Shader.TileMode.CLAMP)
         canvas.drawRoundRect(box, side * CORNER, side * CORNER, paint)
+    }
+
+    /**
+     * A weather icon that tells the factor of the counter without a number.
+     * At zero it is a plain yellow sun. Above zero the sun grows five rays
+     * for each point and turns from yellow to orange to red. Below zero it
+     * is a moon at night, with one large crater for each point.
+     */
+    private fun drawWeather(canvas: Canvas, cx: Float, cy: Float, side: Float, tile: Boolean = true) {
+        val factor = counter.factor
+        if (factor < 0) {
+            if (tile) drawTile(canvas, cx, cy, side, 0xFF0A1230.toInt(), 0xFF243468.toInt())
+            val r = side * 0.33f
+            for ((x, y) in NIGHT_STARS) {
+                canvas.drawCircle(cx + side * (x - 0.5f), cy + side * (y - 0.5f), side * 0.017f, fill(0xFFE6EBFF.toInt()))
+            }
+            canvas.drawCircle(cx, cy, r, fill(0xFFE2E4EA.toInt()))
+            for (i in 0 until min(-factor, CRATERS.size)) {
+                val x = cx + CRATERS[i][0] * r
+                val y = cy + CRATERS[i][1] * r
+                val q = CRATERS[i][2] * r
+                canvas.drawCircle(x, y, q, fill(0xFFA0A4B0.toInt()))
+                canvas.drawCircle(x + q * 0.07f, y + q * 0.15f, q * 0.78f, fill(0xFFBABEC8.toInt()))
+            }
+            return
+        }
+        if (tile) drawTile(canvas, cx, cy, side, 0xFF3A94F0.toInt(), 0xFF78C4FA.toInt())
+        // Yellow at zero, orange halfway and red from five points on.
+        val t = min(factor, 5) / 5f
+        val colour = if (t <= 0.5f) Color.rgb(255, (204 - 64 * t * 2).toInt(), 0)
+        else Color.rgb((255 - 23 * (t * 2 - 1)).toInt(), (140 - 100 * (t * 2 - 1)).toInt(), (30 * (t * 2 - 1)).toInt())
+        val r = side * 0.2f
+        val rays = min(factor, MAX_RAY_POINTS) * 5
+        val few = rays <= 12
+        fill(colour)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = side * (if (few) 0.035f else 0.022f)
+        for (i in 0 until rays) {
+            val a = 2 * Math.PI * i / rays - Math.PI / 2
+            val from = r * 1.25f
+            val to = r * (if (few) 1.95f else 1.8f)
+            val dx = Math.cos(a).toFloat()
+            val dy = Math.sin(a).toFloat()
+            canvas.drawLine(cx + from * dx, cy + from * dy, cx + to * dx, cy + to * dy, paint)
+        }
+        canvas.drawCircle(cx, cy, r, fill(colour))
+    }
+
+    /**
+     * A skin of a weather app that tells the counter as a temperature in
+     * degrees Celsius: warm above the start, cold below it. The factor is
+     * the "feels like" temperature and the divisor is the UV index.
+     */
+    private fun drawWeatherScreen(canvas: Canvas) {
+        val dp = resources.displayMetrics.density
+        @Suppress("DEPRECATION")
+        val barTop = rootWindowInsets?.systemWindowInsetTop?.toFloat() ?: 0f
+        val wide = width.toFloat()
+        val cold = counter.offset < 0
+        fun label(alpha: Int, sp: Float, face: Typeface = regular): Paint {
+            val p = text(Color.argb(alpha, 255, 255, 255), sp * dp, face)
+            p.textAlign = Paint.Align.LEFT
+            return p
+        }
+        fill(Color.BLACK)
+        paint.shader = LinearGradient(
+            0f, 0f, 0f, height.toFloat(),
+            if (cold) 0xFF0A1230.toInt() else 0xFF2A78D6.toInt(), if (cold) 0xFF2B3D75.toInt() else 0xFF78BAF2.toInt(),
+            Shader.TileMode.CLAMP,
+        )
+        canvas.drawRect(0f, 0f, wide, height.toFloat(), paint)
+        canvas.drawText("Mi ubicaci\u00f3n", 24 * dp, barTop + 44 * dp, label(255, 22f))
+        canvas.drawText("Ahora", 24 * dp, barTop + 104 * dp, label(190, 16f))
+        val degrees = label(255, 92f, light)
+        val reading = "${counter.offset}\u00b0"
+        canvas.drawText(reading, 24 * dp, barTop + 196 * dp, degrees)
+        val after = 24 * dp + degrees.measureText(reading)
+        canvas.drawText("C", after + 2 * dp, barTop + 152 * dp, label(255, 30f))
+        drawWeather(canvas, wide - 92 * dp, barTop + 160 * dp, 150 * dp, tile = false)
+        val condition = if (counter.offset > 0) "Soleado" else if (cold) "Fr\u00edo" else "Despejado"
+        canvas.drawText(condition, 24 * dp, barTop + 236 * dp, label(255, 20f, medium))
+        canvas.drawText("Sensaci\u00f3n t\u00e9rmica: ${counter.factor}\u00b0", 24 * dp, barTop + 264 * dp, label(200, 16f))
+        val cardTop = barTop + 300 * dp
+        val gap = 12 * dp
+        val cardWide = (wide - 32 * dp - gap) / 2
+        val cards = listOf("Sensaci\u00f3n t\u00e9rmica" to "${counter.factor}\u00b0", "\u00cdndice UV" to counter.divisor.toString())
+        for ((index, card) in cards.withIndex()) {
+            val x = 16 * dp + index * (cardWide + gap)
+            box.set(x, cardTop, x + cardWide, cardTop + 112 * dp)
+            canvas.drawRoundRect(box, 24 * dp, 24 * dp, fill(Color.argb(40, 255, 255, 255)))
+            canvas.drawText(card.first, x + 16 * dp, cardTop + 32 * dp, label(200, 14f))
+            canvas.drawText(card.second, x + 16 * dp, cardTop + 84 * dp, label(255, 36f))
+        }
     }
 
     /** A name under an icon, in the style of the home-screen labels. */
@@ -216,34 +315,6 @@ class HomeView(
         }
         hand(seconds / 60, 0.34f, 0.02f, handColor)
         canvas.drawCircle(cx, cy, side * 0.0275f, fill(handColor))
-    }
-
-    /**
-     * A face that tells at a glance how the counter is doing, on a scale
-     * that runs from cold to hot. It follows
-     * the factor of the counter, not the counter itself. The icon is green
-     * behind the face above zero, red below it and white at zero, and a row
-     * of stars counts the points gone into the current mood.
-     */
-    private fun drawMood(canvas: Canvas, cx: Float, cy: Float, side: Float) {
-        val factor = counter.factor
-        val stage = MOODS.indexOfLast { factor >= it.first }
-        when {
-            factor > 0 -> drawTile(canvas, cx, cy, side, 0xFF5CCC66.toInt(), 0xFF21993D.toInt())
-            factor < 0 -> drawTile(canvas, cx, cy, side, 0xFFF26157.toInt(), 0xFFCC2929.toInt())
-            else -> drawTile(canvas, cx, cy, side, Color.WHITE, 0xFFE0E6F0.toInt())
-        }
-        drawCentred(canvas, MOODS[stage].second, cx, cy - side * 0.08f, text(Color.BLACK, side * 0.56f, regular))
-        // None on the count that enters the mood, one more for each count
-        // after that, away from zero. Below zero a mood is entered from its
-        // upper end.
-        val entry = if (factor > 0) max(MOODS[stage].first, 0)
-        else if (stage + 1 < MOODS.size) min(MOODS[stage + 1].first - 1, 0) else 0
-        val stars = min(abs(factor - entry), 10)
-        if (stars > 0) {
-            drawCentred(canvas, "★".repeat(stars), cx, cy + side * 0.36f,
-                text(STAR, side * 0.17f, regular), side * 0.84f)
-        }
     }
 
     /**
@@ -388,6 +459,8 @@ class HomeView(
                 when {
                     // On the alarms a tap on a switch flips it and a tap
                     // anywhere else closes them; swipes do not count meanwhile.
+                    // The weather closes on any touch; swipes do not count meanwhile.
+                    showingWeather -> showingWeather = false
                     showingAlarms -> {
                         val flipped = alarmSwitch.indexOfFirst { abs(downX - it.centerX()) < it.width() && abs(downY - it.centerY()) < it.height() }
                         if (flipped >= 0) {
@@ -417,7 +490,8 @@ class HomeView(
                 ALARMS.forEachIndexed { index, alarm -> alarmOn[index] = alarm.third }
                 showingAlarms = true
             }
-            on(rowX(1), rowY) -> {
+            on(rowX(1), rowY) -> showingWeather = true
+            on(dockX(1), dockY) -> {
                 counter.reset()
                 // The confirmation buzz only exists from Android 11 on.
                 val confirm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM
@@ -439,6 +513,14 @@ class HomeView(
     private companion object {
         // Geometry of the picture, as fractions of its width (x, sizes) and
         // of its height (y).
+        const val MAX_RAY_POINTS = 6
+        /** Centre and radius of each crater, as fractions of the radius of the moon. */
+        val CRATERS = arrayOf(
+            floatArrayOf(-0.30f, -0.28f, 0.24f), floatArrayOf(0.34f, -0.12f, 0.20f), floatArrayOf(-0.08f, 0.36f, 0.22f),
+            floatArrayOf(0.36f, 0.40f, 0.16f), floatArrayOf(-0.46f, 0.20f, 0.15f), floatArrayOf(0.06f, -0.50f, 0.14f),
+            floatArrayOf(0.02f, -0.02f, 0.13f),
+        )
+        val NIGHT_STARS = listOf(0.14f to 0.16f, 0.86f to 0.2f, 0.8f to 0.84f, 0.16f to 0.8f, 0.5f to 0.08f)
         val ROW_X = floatArrayOf(0.1454f, 0.3815f, 0.6176f)
         const val ROW_Y = 0.6858f
         const val ROW_LABEL_Y = 0.7392f
@@ -477,16 +559,5 @@ class HomeView(
         val CLOCK_CONTAINER = Color.rgb(0, 74, 119)
         val CLOCK_ON_CONTAINER = Color.rgb(194, 231, 255)
 
-        /** Where each mood starts, from the worst to the best, with its face. */
-        val MOODS = listOf(
-            Int.MIN_VALUE to "🥶",   // cold face, blue
-            -3 to "😨",              // fearful
-            -2 to "🤧",              // sneezing
-            -1 to "😷",              // medical mask
-            0 to "🙂",               // slightly smiling
-            2 to "☺️",               // smiling, blushing
-            3 to "🥵",               // hot face
-            5 to "🤬",               // red, with symbols on the mouth
-        )
     }
 }

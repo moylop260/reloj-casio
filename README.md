@@ -15,15 +15,16 @@ you drive by swiping on the screen.
   divisor, rounded to the nearest whole number (an exact half rounds towards
   zero). The divisor starts at 6 on every reset and loses one for every 52
   points of a budget of swipes, down to 1.
-- The second icon, named Emojis, is a mood face that follows the factor,
-  from cold to hot:
-  a mask at -1, sneezing at -2, fearful at -3 and a blue cold face from -4
-  down; a slight smile at 0 and 1, a blushing smile at 2, a hot face at 3
-  and 4, and a red face with symbols on its mouth from 5 up. Under the
-  face, one star per point of the factor gone into the current mood. The
-  icon is green behind the face above zero, red below it and white at zero.
-  Tapping it resets the counter, and a red badge that always reads 0 marks
-  it as the one that does.
+- The second icon, named Clima, is a weather icon that follows the factor.
+  At zero it is a plain yellow sun. Above zero the sun grows five rays for
+  each point and turns from yellow to orange to red, fully red from 5 up.
+  Below zero it is a moon at night with one large crater for each point, up
+  to seven. Tapping it opens a screen in the style of a weather app, where
+  the temperature in degrees Celsius is the distance of the counter from
+  the start, the "feels like" temperature is the factor and the UV index is
+  the divisor. A tap anywhere closes it.
+- The second dock icon resets the counter, and a red badge that always
+  reads 0 marks it as the one that does.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The
   first one leaves for the real Phone app.
   The last one picks another background picture (a long press goes back to
