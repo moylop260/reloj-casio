@@ -16,8 +16,8 @@ muestran el resultado de forma discreta.
 
 | Gesto                      | Qué hace                                          |
 |----------------------------|---------------------------------------------------|
-| **Deslizar hacia arriba**  | Suma 1 al contador                                |
-| **Deslizar hacia abajo**   | Resta 1 al contador                               |
+| **Deslizar hacia abajo**   | Suma 1 al contador                                |
+| **Deslizar hacia arriba**  | Resta 1 al contador                               |
 | **Deslizar a los lados**   | No mueve el contador, pero gasta un deslizamiento |
 
 Puedes deslizar en cualquier parte de la pantalla. Cada deslizamiento da una
@@ -38,13 +38,13 @@ pequeña vibración.
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Recién reiniciado">
-<img src="img/up.jpg" width="22%" alt="Después de 4 hacia arriba">
-<img src="img/down.jpg" width="22%" alt="Después de 6 hacia abajo">
+<img src="img/up.jpg" width="22%" alt="Después de 4 hacia abajo">
+<img src="img/down.jpg" width="22%" alt="Después de 6 hacia arriba">
 </p>
 
 *Izquierda: recién reiniciado, aguja en el 12, carita neutra, 312
-deslizamientos. Centro: después de 4 hacia arriba, aguja verde en el 2.
-Derecha: después de 6 hacia abajo, aguja roja en el 9 y carita con cubrebocas
+deslizamientos. Centro: después de 4 hacia abajo, aguja verde en el 2.
+Derecha: después de 6 hacia arriba, aguja roja en el 9 y carita con cubrebocas
 sobre rojo.*
 
 ### 1 · Alarm: el contador en la aguja delgada
@@ -143,7 +143,7 @@ original.
 
 | Quiero…                                | Hago…                                               |
 |----------------------------------------|-----------------------------------------------------|
-| Sumar o restar                         | Deslizar hacia arriba o hacia abajo                 |
+| Sumar o restar                         | Deslizar hacia abajo suma; hacia arriba resta       |
 | Ver cuánto llevo                       | Mirar la aguja delgada de **Alarm**                 |
 | Ver cómo voy en general                | Mirar la carita de **Emojis**                       |
 | Ver cuántos deslizamientos me quedan   | Tocar **Gmail** y leer su globo rojo                |

@@ -295,9 +295,10 @@ class HomeView(
                     // A tap anywhere closes the alarms; swipes do not count meanwhile.
                     showingAlarms -> showingAlarms = false
                     hypot(dx, dy) < SWIPE_DISTANCE * resources.displayMetrics.density -> tap(downX, downY, held >= LONG_PRESS)
-                    // A sideways swipe leaves the count alone and only spends budget.
+                    // A swipe down adds and a swipe up subtracts. A sideways
+                    // swipe leaves the count alone and only spends budget.
                     else -> {
-                        counter.step(if (abs(dy) > abs(dx)) (if (dy < 0) 1 else -1) else 0)
+                        counter.step(if (abs(dy) > abs(dx)) (if (dy > 0) 1 else -1) else 0)
                         performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                     }
                 }

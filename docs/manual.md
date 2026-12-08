@@ -16,8 +16,8 @@ the result discreetly.
 
 | Gesture             | What it does                                     |
 |---------------------|--------------------------------------------------|
-| **Swipe up**        | Adds 1 to the counter                            |
-| **Swipe down**      | Subtracts 1 from the counter                     |
+| **Swipe down**      | Adds 1 to the counter                            |
+| **Swipe up**        | Subtracts 1 from the counter                     |
 | **Swipe sideways**  | Leaves the counter alone, but spends one swipe   |
 
 You can swipe anywhere on the screen. Every swipe gives a short buzz.
@@ -37,12 +37,12 @@ You can swipe anywhere on the screen. Every swipe gives a short buzz.
 
 <p align="center">
 <img src="img/home.jpg" width="22%" alt="Just reset">
-<img src="img/up.jpg" width="22%" alt="After 4 swipes up">
-<img src="img/down.jpg" width="22%" alt="After 6 swipes down">
+<img src="img/up.jpg" width="22%" alt="After 4 swipes down">
+<img src="img/down.jpg" width="22%" alt="After 6 swipes up">
 </p>
 
 *Left: just reset, hand on the 12, plain face, 312 swipes. Middle: after 4
-swipes up, green hand on the 2. Right: after 6 swipes down, red hand on the
+swipes down, green hand on the 2. Right: after 6 swipes up, red hand on the
 9 and a masked face on red.*
 
 ### 1 · Alarm: the counter on the thin hand
@@ -139,7 +139,7 @@ own home screen. Hold it for one second to go back to the original one.
 
 | I want to…                      | I…                                         |
 |---------------------------------|--------------------------------------------|
-| Add or subtract                 | Swipe up or down                           |
+| Add or subtract                 | Swipe down to add, up to subtract          |
 | See how much I have             | Read the thin hand of **Alarm**            |
 | See how I am doing overall      | Look at the face on **Emojis**             |
 | See how many swipes are left    | Tap **Gmail** and read its red badge       |

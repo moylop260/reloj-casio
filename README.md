@@ -8,7 +8,7 @@ you drive by swiping on the screen.
 
 ## Behaviour
 
-- **Swipe up** adds 1, **swipe down** subtracts 1. A swipe to the left or
+- **Swipe down** adds 1, **swipe up** subtracts 1. A swipe to the left or
   to the right leaves the counter alone and only spends the budget of swipes
   described below.
 - The factor is the distance of the counter from the start divided by a
