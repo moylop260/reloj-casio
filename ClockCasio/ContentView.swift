@@ -25,7 +25,7 @@ struct ContentView: View {
             }
         }
         .contentShape(Rectangle())
-        .gesture(DragGesture(minimumDistance: 30).onEnded { g in
+        .gesture(DragGesture(minimumDistance: 16).onEnded { g in
             guard !showingAlarms, !showingWeather else { return }
             let dy = g.translation.height
             // A swipe down adds and a swipe up subtracts. A sideways swipe

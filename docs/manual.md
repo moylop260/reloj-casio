@@ -71,7 +71,8 @@ a divisor of 6, a counter of +14 is a score of +2.
 | Above zero  | The sun grows **five rays for each point** and turns from yellow to orange to red; it is fully red from +5 on |
 | Below zero  | A moon at night with **one large crater for each point**, up to seven |
 
-From +3 on the rays are too many to count: read the colour instead.
+The score is also written small in the corner of the icon, as a
+temperature: **2°** is a score of +2 and **-1°** a score of −1.
 
 Tapping the icon opens a screen that looks like a weather app, and there the
 numbers are exact: the **temperature in degrees Celsius is the counter**

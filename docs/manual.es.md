@@ -72,7 +72,8 @@ divisor 6, un contador de +14 da un puntaje de +2.
 | Positivo    | Al sol le salen **cinco rayos por cada punto** y pasa de amarillo a naranja y a rojo; es rojo pleno desde +5 |
 | Negativo    | Una luna de noche con **un cráter grande por cada punto**, hasta siete |
 
-Desde +3 los rayos son demasiados para contarlos: guíate por el color.
+El puntaje también va escrito en chiquito en la esquina del icono, como
+temperatura: **2°** es un puntaje de +2 y **-1°** un puntaje de −1.
 
 Al tocar el icono se abre una pantalla que parece una app del clima, y ahí
 los números son exactos: la **temperatura en grados centígrados es el

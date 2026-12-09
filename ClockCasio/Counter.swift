@@ -25,7 +25,7 @@ final class Counter: ObservableObject {
         ?? Counter.initialDivisor * Counter.swipesPerDivisorStep
     /// Swipes made since then.
     @Published private var swipes = UserDefaults.standard.integer(forKey: Counter.swipesKey)
-    private let haptic = UIImpactFeedbackGenerator(style: .light)
+    private let haptic = UIImpactFeedbackGenerator(style: .medium)
 
     /// Counts above (positive) or below (negative) the starting value.
     var offset: Int { count - Self.initialValue }
@@ -48,7 +48,7 @@ final class Counter: ObservableObject {
         set(count + delta)
         if swipesLeft > 0 { swipes += 1 }
         saveBudget()
-        haptic.impactOccurred(intensity: 0.4)
+        haptic.impactOccurred(intensity: 0.8)
         haptic.prepare()
     }
 

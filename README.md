@@ -19,7 +19,8 @@ you drive by swiping on the screen.
   At zero it is a plain yellow sun. Above zero the sun grows five rays for
   each point and turns from yellow to orange to red, fully red from 5 up.
   Below zero it is a moon at night with one large crater for each point, up
-  to seven. Tapping it opens a screen in the style of a weather app, where
+  to seven. The factor is also written small in its corner, as a
+  temperature. Tapping it opens a screen in the style of a weather app, where
   the temperature in degrees Celsius is the distance of the counter from
   the start, the "feels like" temperature is the factor and the UV index is
   the divisor. A tap anywhere closes it.

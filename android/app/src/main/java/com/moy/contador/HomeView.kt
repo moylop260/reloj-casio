@@ -159,6 +159,17 @@ class HomeView(
      */
     private fun drawWeather(canvas: Canvas, cx: Float, cy: Float, side: Float, tile: Boolean = true) {
         val factor = counter.factor
+        drawWeatherPicture(canvas, cx, cy, side, tile)
+        // On the icon the factor is also written small, as a temperature.
+        if (tile) {
+            val p = text(Color.WHITE, side * 0.2f, medium)
+            p.textAlign = Paint.Align.LEFT
+            canvas.drawText("$factor\u00b0", cx - side * 0.41f, cy - side * 0.25f, p)
+        }
+    }
+
+    private fun drawWeatherPicture(canvas: Canvas, cx: Float, cy: Float, side: Float, tile: Boolean) {
+        val factor = counter.factor
         if (factor < 0) {
             if (tile) drawTile(canvas, cx, cy, side, 0xFF0A1230.toInt(), 0xFF243468.toInt())
             val r = side * 0.33f
@@ -473,7 +484,7 @@ class HomeView(
                     // swipe leaves the count alone and only spends budget.
                     else -> {
                         counter.step(if (abs(dy) > abs(dx)) (if (dy > 0) 1 else -1) else 0)
-                        performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
                     }
                 }
                 invalidate()
@@ -531,7 +542,7 @@ class HomeView(
         /** The icons of the picture are round. */
         const val DOCK_CORNER = 0.5f
 
-        const val SWIPE_DISTANCE = 30f   // dp
+        const val SWIPE_DISTANCE = 16f   // dp
         const val LONG_PRESS = 1000L     // ms
 
         val BADGE = Color.rgb(235, 77, 66)

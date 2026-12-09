@@ -61,6 +61,15 @@ struct WeatherIcon: View {
             }
         }
         .frame(width: side, height: side)
+        // On the icon the factor is also written small, as a temperature.
+        .overlay(alignment: .topLeading) {
+            if tile {
+                Text("\(factor)°")
+                    .font(.system(size: side * 0.2, weight: .medium))
+                    .foregroundColor(.white)
+                    .padding(.leading, side * 0.09).padding(.top, side * 0.05)
+            }
+        }
         .background {
             if tile {
                 LinearGradient(
