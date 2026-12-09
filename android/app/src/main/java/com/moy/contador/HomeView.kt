@@ -483,8 +483,14 @@ class HomeView(
                     // A swipe down adds and a swipe up subtracts. A sideways
                     // swipe leaves the count alone and only spends budget.
                     else -> {
-                        counter.step(if (abs(dy) > abs(dx)) (if (dy > 0) 1 else -1) else 0)
+                        val delta = if (abs(dy) > abs(dx)) (if (dy > 0) 1 else -1) else 0
+                        counter.step(delta)
+                        // One tap says the tally moved. Three say it did not:
+                        // the swipe went sideways and only spent budget.
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                        if (delta == 0) for (tap in 1..2) {
+                            postDelayed({ performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY) }, tap * SIDE_TAP_GAP)
+                        }
                     }
                 }
                 invalidate()
@@ -543,6 +549,7 @@ class HomeView(
         const val DOCK_CORNER = 0.5f
 
         const val SWIPE_DISTANCE = 16f   // dp
+        const val SIDE_TAP_GAP = 90L     // ms
         const val LONG_PRESS = 1000L     // ms
 
         val BADGE = Color.rgb(235, 77, 66)

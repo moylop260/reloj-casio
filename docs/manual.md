@@ -20,7 +20,9 @@ the result discreetly.
 | **Swipe up**        | Subtracts 1 from the counter                     |
 | **Swipe sideways**  | Leaves the counter alone, but spends one swipe of the hidden budget |
 
-You can swipe anywhere on the screen. Every swipe gives a short buzz.
+You can swipe anywhere on the screen. A swipe up or down gives **one**
+short buzz; a swipe sideways gives **three** quick ones, so you can tell by
+touch that it did not move the counter.
 
 > **If the phone does not buzz:** the app is counting anyway, but the buzz
 > depends on a setting of the phone that has to be turned on.

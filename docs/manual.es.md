@@ -20,8 +20,9 @@ muestran el resultado de forma discreta.
 | **Deslizar hacia arriba**  | Resta 1 al contador                               |
 | **Deslizar a los lados**   | No mueve el contador, pero gasta un deslizamiento del presupuesto oculto |
 
-Puedes deslizar en cualquier parte de la pantalla. Cada deslizamiento da una
-pequeña vibración.
+Puedes deslizar en cualquier parte de la pantalla. Deslizar hacia arriba o
+hacia abajo da **una** pequeña vibración; deslizar a los lados da **tres**
+seguidas, para que sepas al tacto que no movió el contador.
 
 > **Si el teléfono no vibra:** la app sí está contando, pero la vibración
 > depende de un ajuste del teléfono que debe estar activado.

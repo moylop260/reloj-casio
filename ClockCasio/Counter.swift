@@ -48,7 +48,17 @@ final class Counter: ObservableObject {
         set(count + delta)
         if swipesLeft > 0 { swipes += 1 }
         saveBudget()
-        haptic.impactOccurred(intensity: 0.8)
+        // One tap says the tally moved. Three soft ones say it did not: the
+        // swipe went sideways and only spent budget.
+        if delta != 0 {
+            haptic.impactOccurred(intensity: 0.8)
+        } else {
+            for tap in 0..<3 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double(tap) * 0.09) { [haptic] in
+                    haptic.impactOccurred(intensity: 0.5)
+                }
+            }
+        }
         haptic.prepare()
     }
 
