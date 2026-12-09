@@ -23,6 +23,16 @@ muestran el resultado de forma discreta.
 Puedes deslizar en cualquier parte de la pantalla. Cada deslizamiento da una
 pequeña vibración.
 
+> **Si el teléfono no vibra:** la app sí está contando, pero la vibración
+> depende de un ajuste del teléfono que debe estar activado.
+>
+> - **iPhone:** Configuración → Sonidos y vibración → **Vibración del
+>   sistema**, y Configuración → Accesibilidad → Tocar → **Vibración**.
+> - **Android:** Ajustes → Sonido y vibración → Vibración y respuesta
+>   táctil → **Respuesta táctil**. El nombre cambia según la marca; en un
+>   Huawei es Ajustes → Sonidos y vibración → Más ajustes → **Respuesta
+>   táctil del sistema**.
+
 ### Botones
 
 | #  | Botón        | Qué hace                                                              |

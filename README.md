@@ -46,7 +46,8 @@ you drive by swiping on the screen.
   phone, with one alarm at 10:01 a.m. turned off and one at 2:06 p.m. turned
   on. Its switches can be flipped but nothing is saved, and a tap anywhere
   else closes it.
-- Every change gives a light haptic tap. The app makes no sound.
+- Every change gives a haptic tap, as long as the system haptics of the
+  phone are turned on. The app makes no sound.
 - The counter value survives closing the app.
 
 ## Background picture

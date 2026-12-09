@@ -22,6 +22,16 @@ the result discreetly.
 
 You can swipe anywhere on the screen. Every swipe gives a short buzz.
 
+> **If the phone does not buzz:** the app is counting anyway, but the buzz
+> depends on a setting of the phone that has to be turned on.
+>
+> - **iPhone:** Settings → Sounds & Haptics → **System Haptics**, and
+>   Settings → Accessibility → Touch → **Vibration**.
+> - **Android:** Settings → Sound & vibration → Vibration & haptics →
+>   **Touch feedback**. The name changes with the brand of the phone; on a
+>   Huawei it is Settings → Sounds & vibration → More settings → **System
+>   haptics**.
+
 ### Buttons
 
 | #  | Button       | What it does                                                        |
