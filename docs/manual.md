@@ -90,7 +90,8 @@ Tapping the icon opens a screen that looks like a weather app, and there the
 numbers are exact: the **temperature in degrees Celsius is the counter**
 (warm above zero, cold below), **"Sensación térmica"** (feels like) is the
 score and **"Índice UV"** (UV index) is the divisor. Tap anywhere to close
-it. Swipes do not count while it is open.
+it. Swipes keep counting while it is open, so you can watch the numbers
+change.
 
 <p align="center">
 <img src="img/weather.jpg" width="22%" alt="The weather with the counter at +14">

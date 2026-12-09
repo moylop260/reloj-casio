@@ -26,7 +26,9 @@ struct ContentView: View {
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 16).onEnded { g in
-            guard !showingAlarms, !showingWeather else { return }
+            // Swipes keep counting over the weather, so its numbers can be
+            // watched as they change, but not over the alarms.
+            guard !showingAlarms else { return }
             let dy = g.translation.height
             // A swipe down adds and a swipe up subtracts. A sideways swipe
             // leaves the count alone and only spends budget.

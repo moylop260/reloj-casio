@@ -23,7 +23,8 @@ you drive by swiping on the screen.
   temperature. Tapping it opens a screen in the style of a weather app, where
   the temperature in degrees Celsius is the distance of the counter from
   the start, the "feels like" temperature is the factor and the UV index is
-  the divisor. A tap anywhere closes it.
+  the divisor. A tap anywhere closes it, and swipes keep counting while
+  it is open.
 - The second dock icon resets the counter, and a red badge that always
   reads 0 marks it as the one that does.
 - Two dock icons of the picture, marked by a soft shadow, act as buttons. The

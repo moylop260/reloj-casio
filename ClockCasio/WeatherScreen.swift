@@ -3,7 +3,7 @@ import SwiftUI
 /// A skin of the Weather app that tells the counter as a temperature in
 /// degrees Celsius: warm above the start, cold below it. The factor is the
 /// "feels like" temperature and the divisor is the UV index. A tap anywhere
-/// calls `onClose`.
+/// calls `onClose`; swipes keep counting meanwhile.
 struct WeatherScreen: View {
     let offset: Int
     let factor: Int

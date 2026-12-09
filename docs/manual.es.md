@@ -90,7 +90,8 @@ Al tocar el icono se abre una pantalla que parece una app del clima, y ahí
 los números son exactos: la **temperatura en grados centígrados es el
 contador** (calor si es positivo, frío si es negativo), la **"Sensación
 térmica"** es el puntaje y el **"Índice UV"** es el divisor. Toca cualquier
-parte para cerrarla. Mientras está abierta, los deslizamientos no cuentan.
+parte para cerrarla. Mientras está abierta, los deslizamientos siguen
+contando, así puedes ver cómo cambian los números.
 
 <p align="center">
 <img src="img/weather.jpg" width="22%" alt="El clima con el contador en +14">

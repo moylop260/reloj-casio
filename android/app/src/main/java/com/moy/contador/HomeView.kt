@@ -472,8 +472,9 @@ class HomeView(
                 when {
                     // On the alarms a tap on a switch flips it and a tap
                     // anywhere else closes them; swipes do not count meanwhile.
-                    // The weather closes on any touch; swipes do not count meanwhile.
-                    showingWeather -> showingWeather = false
+                    // The weather closes on a tap. Swipes keep counting over
+                    // it, so its numbers can be watched as they change.
+                    showingWeather && hypot(dx, dy) < SWIPE_DISTANCE * resources.displayMetrics.density -> showingWeather = false
                     showingAlarms -> {
                         val flipped = alarmSwitch.indexOfFirst { abs(downX - it.centerX()) < it.width() && abs(downY - it.centerY()) < it.height() }
                         if (flipped >= 0) {
