@@ -10,13 +10,14 @@ struct AlarmsScreen: View {
     private struct Alarm: Identifiable {
         let time: String
         let period: String
+        let name: String
         let isOn: Bool
         var id: String { time + period }
     }
 
     private static let alarms = [
-        Alarm(time: "10:01", period: "a.m.", isOn: false),
-        Alarm(time: "2:06", period: "p.m.", isOn: true),
+        Alarm(time: "10:01", period: "a.m.", name: "Wake-UP", isOn: false),
+        Alarm(time: "2:06", period: "p.m.", name: "Lie-DN", isOn: true),
     ]
 
     /// Whether each alarm is on, for as long as the list is open.
@@ -87,7 +88,7 @@ struct AlarmsScreen: View {
                         Text(alarm.time).font(.system(size: 60, weight: .light))
                         Text(alarm.period).font(.system(size: 32, weight: .light))
                     }
-                    Text("Alarma").font(.system(size: 15))
+                    Text(alarm.name).font(.system(size: 15))
                 }
                 .foregroundColor(isOn.wrappedValue ? .white : Self.grey)
                 Spacer()

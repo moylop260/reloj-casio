@@ -362,13 +362,15 @@ class HomeView(
         for ((index, alarm) in ALARMS.withIndex()) {
             val on = alarmOn[index]
             val ink = if (on) CLOCK_TEXT else CLOCK_MUTED
-            box.set(16 * dp, cardTop, wide - 16 * dp, cardTop + 128 * dp)
+            box.set(16 * dp, cardTop, wide - 16 * dp, cardTop + 150 * dp)
             canvas.drawRoundRect(box, 28 * dp, 28 * dp, fill(CLOCK_CARD))
+            canvas.drawText(ALARM_NAMES[index], 40 * dp, cardTop + 38 * dp, label(ink, 14f, medium))
+            // Every label shares one paint, so the time is set up last.
             val time = label(ink, 52f)
             val afterTime = 40 * dp + time.measureText(alarm.first)
-            canvas.drawText(alarm.first, 40 * dp, cardTop + 70 * dp, time)
-            canvas.drawText(alarm.second, afterTime + 6 * dp, cardTop + 70 * dp, label(ink, 22f))
-            canvas.drawText(if (on) "Todos los días" else "No programada", 40 * dp, cardTop + 102 * dp, label(ink, 14f))
+            canvas.drawText(alarm.first, 40 * dp, cardTop + 92 * dp, time)
+            canvas.drawText(alarm.second, afterTime + 6 * dp, cardTop + 92 * dp, label(ink, 22f))
+            canvas.drawText(if (on) "Todos los días" else "No programada", 40 * dp, cardTop + 124 * dp, label(ink, 14f))
             // The arrow that would unfold the card.
             val arrowX = wide - 50 * dp
             val arrowY = cardTop + 34 * dp
@@ -377,7 +379,7 @@ class HomeView(
             canvas.drawLine(arrowX, arrowY + 3 * dp, arrowX + 5 * dp, arrowY - 2 * dp, stroke(CLOCK_TEXT))
             // The switch.
             val track = alarmSwitch[index]
-            track.set(wide - 92 * dp, cardTop + 74 * dp, wide - 40 * dp, cardTop + 106 * dp)
+            track.set(wide - 92 * dp, cardTop + 96 * dp, wide - 40 * dp, cardTop + 128 * dp)
             if (on) {
                 canvas.drawRoundRect(track, 16 * dp, 16 * dp, fill(CLOCK_PRIMARY))
                 canvas.drawCircle(track.right - 16 * dp, track.centerY(), 12 * dp, fill(CLOCK_ON_PRIMARY))
@@ -387,7 +389,7 @@ class HomeView(
                 canvas.drawRoundRect(box, 15 * dp, 15 * dp, stroke(CLOCK_MUTED))
                 canvas.drawCircle(track.left + 16 * dp, track.centerY(), 8 * dp, fill(CLOCK_MUTED))
             }
-            cardTop += 136 * dp
+            cardTop += 158 * dp
         }
 
         // The bar at the bottom, with the tab of the alarms selected.
@@ -559,6 +561,8 @@ class HomeView(
         val STAR = Color.rgb(242, 158, 0)
 
         /** The alarms of the list: the time, its half of the day, and whether it is on. */
+        /** The name each alarm was given. */
+        val ALARM_NAMES = listOf("Wake-UP", "Lie-DN")
         val ALARMS = listOf(
             Triple("10:01", "a. m.", false),
             Triple("2:06", "p. m.", true),

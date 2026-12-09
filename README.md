@@ -43,8 +43,8 @@ you drive by swiping on the screen.
   the 2 and -5 on the 10, and it is back on 12 after thirty counts. The
   hand is green above the start, red below it and orange at the start.
   Tapping it opens a list of alarms in the style of the clock app of the
-  phone, with one alarm at 10:01 a.m. turned off and one at 2:06 p.m. turned
-  on. Its switches can be flipped but nothing is saved, and a tap anywhere
+  phone, with one alarm at 10:01 a.m. named Wake-UP and turned off, and one at
+  2:06 p.m. named Lie-DN and turned on. Its switches can be flipped but nothing is saved, and a tap anywhere
   else closes it.
 - Every swipe up or down gives one haptic tap and every sideways swipe
   three soft ones, as long as the system haptics of the
